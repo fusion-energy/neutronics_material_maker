@@ -1,8 +1,8 @@
 {
     "Rexolite 1422": {
         "elements": {
-            "C": 0.077421,
-            "H": 0.922579
+            "C": 0.922579,
+            "H": 0.077421
         },
         "density": 1.06,
         "density_unit": "g/cm3",
