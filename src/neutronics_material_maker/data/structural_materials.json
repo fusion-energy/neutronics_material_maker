@@ -107,7 +107,7 @@
         "density": 19.3,
         "density_unit": "g/cm3",
         "comment": "neutronics handbook",
-        "percent_type": "ao",
+        "percent_type": "wo",
         "comment": "https://physics.nist.gov/cgi-bin/Star/compos.pl?mode=text&matno=074"
     },
     "tungsten": {
