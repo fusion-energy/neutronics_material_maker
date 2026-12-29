@@ -518,7 +518,8 @@ def make_serpent_material(mat) -> str:
     else:
         name = mat.name
 
-    mat_card = [f"mat {name} {mat.openmc_material.get_mass_density()}"]
+    # serpent reads a negative density as g/cm3 and a positive one as atoms/barn-cm
+    mat_card = [f"mat {name} {-mat.openmc_material.get_mass_density()}"]
     if mat.temperature_to_neutronics_code is True:
         if mat.temperature is not None:
             mat_card[0] = mat_card[0] + f" tmp {mat.temperature}"

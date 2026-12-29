@@ -129,7 +129,7 @@ class test_object_properties(unittest.TestCase):
 
         test_mat = nmm.Material.from_library("Iron")
         serpent_density = test_mat.serpent_material.split("\n")[0].split()[2]
-        assert float(serpent_density) == pytest.approx(7.874)
+        assert float(serpent_density) == pytest.approx(-7.874)
 
         test_mat = nmm.Material.from_library("Iron", material_id=45)
         mcnp_density = test_mat.mcnp_material.split("\n")[0].split()[3]
@@ -296,6 +296,40 @@ class test_object_properties(unittest.TestCase):
         assert "-" in line_by_line_material[10]
         assert "-" in line_by_line_material[11]
 
+    def test_serpent_material_density_is_negative(self):
+        """Serpent reads a negative density as g/cm3 and a positive density as
+        atoms/barn-cm, so the mass density needs a minus sign whichever units
+        or method were used to make the material"""
+        iron = nmm.Material.from_library("Iron")
+        iron_in_kg_m3 = nmm.Material(
+            name="iron_kg_m3",
+            elements={"Fe": 1.0},
+            percent_type="ao",
+            density=7874,
+            density_unit="kg/m3",
+        )
+        iron_in_atoms = nmm.Material(
+            name="iron_atoms",
+            elements={"Fe": 1.0},
+            percent_type="ao",
+            density=0.0849,
+            density_unit="atom/b-cm",
+        )
+        hot_water = nmm.Material.from_library("H2O", temperature=573, pressure=15e6)
+        mixture = nmm.Material.from_mixture(
+            name="mixture",
+            materials=[iron, nmm.Material.from_library("eurofer")],
+            fracs=[0.4, 0.6],
+            percent_type="vo",
+        )
+
+        for mat in [iron, iron_in_kg_m3, iron_in_atoms, hot_water, mixture]:
+            serpent_density = float(mat.serpent_material.split("\n")[0].split()[2])
+            assert serpent_density < 0
+            assert -serpent_density == pytest.approx(
+                mat.openmc_material.get_mass_density()
+            )
+
     def test_serpent_material_lines_contain_underscore(self):
         test_material = nmm.Material(
             chemical_equation="Nb3Sn",
@@ -311,7 +345,7 @@ class test_object_properties(unittest.TestCase):
 
         assert line_by_line_material[0].split()[0] == "mat"
         assert line_by_line_material[0].split()[1] == "test2"
-        assert float(line_by_line_material[0].split()[2]) == pytest.approx(3.2)
+        assert float(line_by_line_material[0].split()[2]) == pytest.approx(-3.2)
 
         assert "-" in line_by_line_material[1]
         assert "-" in line_by_line_material[2]
@@ -348,7 +382,7 @@ class test_object_properties(unittest.TestCase):
         assert len(line_by_line_material) == 12
         assert line_by_line_material[0].split()[0] == "mat"
         assert line_by_line_material[0].split()[1] == "Nb3Sn"
-        assert float(line_by_line_material[0].split()[2]) == pytest.approx(3)
+        assert float(line_by_line_material[0].split()[2]) == pytest.approx(-3)
         assert "      041093.30c  7.50000000e-01" in line_by_line_material
         assert "      050120.30c  8.14500000e-02" in line_by_line_material
         assert "      050119.30c  2.14750000e-02" in line_by_line_material
@@ -373,7 +407,7 @@ class test_object_properties(unittest.TestCase):
         assert len(line_by_line_material) == 12
         assert line_by_line_material[0].split()[0] == "mat"
         assert line_by_line_material[0].split()[1] == "Nb3Sn"
-        assert float(line_by_line_material[0].split()[2]) == pytest.approx(3.3333)
+        assert float(line_by_line_material[0].split()[2]) == pytest.approx(-3.3333)
         assert "      041093.30c  7.5000e-01" in line_by_line_material
         assert "      050120.30c  8.1450e-02" in line_by_line_material
         assert "      050119.30c  2.1475e-02" in line_by_line_material
