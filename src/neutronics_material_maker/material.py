@@ -762,7 +762,9 @@ class Material:
         """
 
         if isinstance(self.density, dict):
-            self.density = self._density_from_dict()
+            self.density = self._density_from_dict() * self._enriched_mass_ratio(
+                openmc_material
+            )
 
         elif isinstance(self.density, float):
             density = self.density
@@ -832,14 +834,31 @@ class Material:
 
         return openmc_material
 
+    def _enriched_mass_ratio(self, openmc_material) -> float:
+        """The mass of the enriched material over that of the natural one, for
+        the same number of atoms. Isotopes of an element take up the same
+        space, so this is also the ratio of the densities."""
+
+        if self.enrichment is None or self.percent_type != "ao":
+            return 1.0
+
+        enriched_mass = natural_mass = 0.0
+        for isotope, atoms, _ in openmc_material.nuclides:
+            element = re.split(r"(\d+)", isotope)[0]
+            enriched_mass += atoms * openmc.data.atomic_mass(isotope)
+            natural_mass += atoms * openmc.data.atomic_weight(element)
+        return enriched_mass / natural_mass
+
     def _density_from_dict(self) -> float:
         """Calculates the density, in units of density_unit, of a material with
-        an equation of state or a linear fit as its density"""
+        an equation of state or a linear fit as its density. This is the density
+        with natural isotopes"""
 
+        # the pressure makes no difference to a linear fit
         if (
             "default" in self.density
             and self.temperature is None
-            and self.pressure is None
+            and (self.pressure is None or "linear" in self.density)
         ):
             return self.density["default"]
 

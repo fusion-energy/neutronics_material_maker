@@ -20,7 +20,8 @@ their library and their own name.
     my_mat = nmm.Material.from_library(name='eurofer', library='nmm')
 
 Some of the densities depend on the temperature, or on the temperature and the
-pressure, which are then needed as well.
+pressure, which are then needed as well. The densities of the lithium materials
+are for natural lithium, and follow the enrichment.
 
 .. raw:: html
 
