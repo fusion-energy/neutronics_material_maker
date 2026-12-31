@@ -118,7 +118,9 @@ class Material:
             finds the density of a fluid from its temperature and pressure, for
             any fluid in fluids.json, and {"linear": {"density": 9.99,
             "temperature": 273.15, "slope": -0.0017}} is a density at a
-            temperature in Kelvin and its change per Kelvin.
+            temperature in Kelvin and its change per Kelvin. A linear density
+            can also have a "min_temperature" and a "max_temperature", and
+            there is a warning when the material is outside them.
         density_unit: the units of density "g/cm3", "g/cc", "kg/m3",
             "atom/b-cm", "atom/cm3"
         atoms_per_unit_cell: The number of atoms in a unit cell of the
@@ -845,6 +847,14 @@ class Material:
 
         if "linear" in self.density:
             fit = self.density["linear"]
+            lowest = fit.get("min_temperature", self.temperature)
+            highest = fit.get("max_temperature", self.temperature)
+            if not lowest <= self.temperature <= highest:
+                warnings.warn(
+                    f"the density equation of {self.name} is made for "
+                    f"{lowest} to {highest} K, and is extrapolated to "
+                    f"{self.temperature} K"
+                )
             return fit["density"] + fit["slope"] * (
                 self.temperature - fit["temperature"]
             )

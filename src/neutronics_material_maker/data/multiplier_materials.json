@@ -1,9 +1,9 @@
 {
     "Pb": {
         "chemical_equation": "Pb",
-        "density": {"linear": {"density": 10.678, "temperature": 600.6, "slope": -1.3174e-3}},
+        "density": {"linear": {"density": 10.678, "temperature": 600.6, "slope": -1.3174e-3, "min_temperature": 600.6, "max_temperature": 2022}},
         "density_unit": "g/cm3",
-        "comment": "https://www.sciencedirect.com/science/article/abs/pii/0022190261802261",
+        "comment": "density equation valid from the melting point to the boiling point. source https://doi.org/10.1016/0022-1902(61)80226-1",
         "percent_type": "ao"
     },
     "Be": {

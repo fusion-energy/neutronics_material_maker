@@ -1,4 +1,5 @@
 import sys
+import warnings
 
 import neutronics_material_maker as nmm
 import pytest
@@ -155,6 +156,26 @@ def test_linear_densities(name, density):
         )
     with pytest.raises(ValueError, match="temperature is needed"):
         nmm.Material.from_library(name).openmc_material
+
+
+@pytest.mark.parametrize(
+    "name, lowest, highest",
+    [
+        ("Pb", 600.6, 2022),
+        ("Pb842Li158", 513.15, 623.15),
+        ("lithium-lead", 513.15, 623.15),
+        ("FLiBe", 731.15, 1073.15),
+        ("Li", 473.15, 1873.15),
+    ],
+)
+def test_linear_densities_warn_outside_their_range(name, lowest, highest):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
+        for temperature in (lowest, highest):
+            nmm.Material.from_library(name, temperature=temperature).openmc_material
+    for temperature in (lowest - 1, highest + 1):
+        with pytest.warns(UserWarning, match=f"{name} is made for {lowest} to"):
+            nmm.Material.from_library(name, temperature=temperature).openmc_material
 
 
 def test_density_dictionary_needs_one_kind_of_density():

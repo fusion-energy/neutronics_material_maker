@@ -1,9 +1,9 @@
 {
     "Li": {
         "chemical_equation": "Li",
-        "density": {"linear": {"density": 0.515, "temperature": 473.15, "slope": -1.01e-4}},
+        "density": {"linear": {"density": 0.515, "temperature": 473.15, "slope": -1.01e-4, "min_temperature": 473.15, "max_temperature": 1873.15}},
         "density_unit": "g/cm3",
-        "comment": "http://aries.ucsd.edu/LIB/PROPS/PANOS/li.html",
+        "comment": "density equation valid in the range 200-1600 C. source http://aries.ucsd.edu/LIB/PROPS/PANOS/li.html",
         "percent_type": "ao",
         "enrichment_target":"Li6",
         "enrichment_type":"ao"
