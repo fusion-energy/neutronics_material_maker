@@ -44,5 +44,14 @@
         "percent_type": "ao",
         "enrichment_target":"Li6",
         "enrichment_type":"ao"
+    },
+    "Pb-17Li": {
+        "chemical_equation": "Pb83Li17",
+        "density": 9.84,
+        "density_unit": "g/cm3",
+        "comment": "eutectic Pb-17at.%Li with natural lithium; density at 300 C from Mas de les Valls et al., J. Nucl. Mater. 376 (2008) 353",
+        "percent_type": "ao",
+        "enrichment_target": "Li6",
+        "enrichment_type": "ao"
     }
 }

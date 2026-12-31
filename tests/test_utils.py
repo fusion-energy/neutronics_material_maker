@@ -209,7 +209,7 @@ class test_object_properties(unittest.TestCase):
         assert "Pb842Li158" in fusion
         assert "FLiNaBe" in fusion
         assert "WC" in fusion
-        assert "CuCrZr" in fusion
+        assert "CuCrZr-IG" in fusion
         assert "DD_plasma" in fusion
         assert "DT_plasma" in fusion
         assert "Pb" in fusion
@@ -228,7 +228,7 @@ class test_object_properties(unittest.TestCase):
         import neutronics_material_maker as nmm_again
 
         assert len(nmm_again.AvailableMaterials("pnnl")) == 411
-        assert len(nmm_again.AvailableMaterials("nmm")) >= 56
+        assert len(nmm_again.AvailableMaterials("nmm")) >= 67
 
     def test_dictionary_of_materials_makes_openmc_materials(self):
         for library in nmm.AvailableLibraries():
