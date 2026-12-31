@@ -41,3 +41,6 @@ jobs:
 
         - name: run pytest
           run: python -m pytest tests -v --cov=neutronics_material_maker --cov-report term --cov-report html:htmlcov --cov-report xml --junitxml=test-reports/junit.xml
+
+        - name: check that the Rust crate makes the same materials
+          run: python -m pytest rust/tests/test_against_python.py -v
