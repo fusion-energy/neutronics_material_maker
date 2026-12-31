@@ -641,8 +641,17 @@ def zaid_to_isotope(zaid: str) -> str:
     return symbol + str(int(a))
 
 
-def AddMaterialFromDir(directory: str, verbose: bool = True, recursive=True):
-    """Add materials to the internal library from a directory of json files"""
+def AddMaterialFromDir(
+    directory: str, library: str, verbose: bool = True, recursive: bool = True
+) -> None:
+    """Add the materials in a directory of json files to a library of your own
+
+    Arguments:
+        directory: The directory to search for json files.
+        library: The name of the library to add them to, see AddMaterialFromFile.
+        verbose: Print the files and the materials that are added.
+        recursive: Search the directories inside the directory as well.
+    """
     if verbose is True:
         print("searching directory", directory)
     if recursive:
@@ -652,23 +661,49 @@ def AddMaterialFromDir(directory: str, verbose: bool = True, recursive=True):
     for filename in filelist:
         if verbose is True:
             print(f"loading {filename}")
-        AddMaterialFromFile(filename, verbose)
+        AddMaterialFromFile(filename, library, verbose)
 
 
-def AddMaterialFromFile(filename: str, verbose: Optional[bool] = True) -> None:
-    """Add materials to the internal library from a json file"""
-    if verbose:
-        print(f"Added materials to library from {filename}")
+def AddMaterialFromFile(
+    filename: str, library: str, verbose: Optional[bool] = True
+) -> None:
+    """Add the materials in a json file to a library of your own
+
+    Arguments:
+        filename: The json file.
+        library: The name of the library to add them to, which is made if it is
+            new. The libraries that come with the package can not be changed, so
+            that the name of a library always says where its values are from.
+        verbose: Print the file and the materials that are added.
+    """
+    if not isinstance(library, str) or not library.strip():
+        raise ValueError(f"library should be the name of a library, not {library!r}")
+    if library in BUILT_IN_LIBRARIES:
+        raise ValueError(
+            f"{library!r} comes with neutronics_material_maker and can not be "
+            "changed, use another library name for your own materials"
+        )
     with open(filename, "r") as f:
         new_data = json.load(f)
-        if verbose:
-            print("Added material", list(new_data.keys()))
-        material_dict.update(new_data)
+    if verbose:
+        print(f"Added materials to library {library} from {filename}")
+        print("Added material", list(new_data.keys()))
+    material_dict.setdefault(library, {}).update(new_data)
 
 
-def AvailableMaterials() -> dict:
-    """Returns a dictionary of available materials"""
-    return material_dict
+def AvailableLibraries() -> list:
+    """Returns the names of the material libraries"""
+    return list(material_dict)
+
+
+def AvailableMaterials(library: str) -> dict:
+    """Returns a dictionary of the materials in a library"""
+    if library not in material_dict:
+        raise ValueError(
+            f"library {library!r} was not found, the libraries are "
+            f"{AvailableLibraries()}"
+        )
+    return material_dict[library]
 
 
 def SaveMaterialsToFile(filename: str, materials: list, format="json") -> str:
@@ -712,6 +747,16 @@ def SaveMaterialsToFile(filename: str, materials: list, format="json") -> str:
     return filename
 
 
-# loads the internal material library of materials
-material_dict = {}
-AddMaterialFromDir(Path(__file__).parent / "data", verbose=False)
+def _read_built_in_library(library: str) -> dict:
+    """Reads the json files in the folder of a library"""
+    materials = {}
+    for path in sorted((Path(__file__).parent / "data" / library).glob("*.json")):
+        materials.update(json.loads(path.read_text(encoding="utf-8")))
+    return materials
+
+
+# the materials of each library, by the name of the library
+BUILT_IN_LIBRARIES = ("nmm", "pnnl")
+material_dict = {
+    library: _read_built_in_library(library) for library in BUILT_IN_LIBRARIES
+}

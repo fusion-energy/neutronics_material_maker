@@ -16,8 +16,8 @@ class test_object_properties(unittest.TestCase):
         test_material = nmm.Material.from_mixture(
             name="test_material",
             materials=[
-                nmm.Material.from_library("Li4SiO4"),
-                nmm.Material.from_library("Be12Ti"),
+                nmm.Material.from_library("Li4SiO4", library="nmm"),
+                nmm.Material.from_library("Be12Ti", library="nmm"),
             ],
             fracs=[0.50, 0.50],
             percent_type="vo",
@@ -30,8 +30,8 @@ class test_object_properties(unittest.TestCase):
         test_material = nmm.Material.from_mixture(
             name="test_material",
             materials=[
-                nmm.Material.from_library("Li4SiO4"),
-                nmm.Material.from_library("Be12Ti"),
+                nmm.Material.from_library("Li4SiO4", library="nmm"),
+                nmm.Material.from_library("Be12Ti", library="nmm"),
             ],
             fracs=[0.50, 0.50],
             percent_type="vo",
@@ -45,8 +45,8 @@ class test_object_properties(unittest.TestCase):
         test_material = nmm.Material.from_mixture(
             name="test_material",
             materials=[
-                nmm.Material.from_library("Li4SiO4"),
-                nmm.Material.from_library("Be12Ti"),
+                nmm.Material.from_library("Li4SiO4", library="nmm"),
+                nmm.Material.from_library("Be12Ti", library="nmm"),
             ],
             fracs=[0.50, 0.50],
             percent_type="vo",
@@ -61,8 +61,8 @@ class test_object_properties(unittest.TestCase):
         test_material = nmm.Material.from_mixture(
             name="test_material",
             materials=[
-                nmm.Material.from_library("Li4SiO4"),
-                nmm.Material.from_library("Be12Ti"),
+                nmm.Material.from_library("Li4SiO4", library="nmm"),
+                nmm.Material.from_library("Be12Ti", library="nmm"),
             ],
             fracs=[0.50, 0.50],
             percent_type="vo",
@@ -79,8 +79,8 @@ class test_object_properties(unittest.TestCase):
         test_material = nmm.Material.from_mixture(
             name="test_material",
             materials=[
-                nmm.Material.from_library("Li4SiO4"),
-                nmm.Material.from_library("Be12Ti"),
+                nmm.Material.from_library("Li4SiO4", library="nmm"),
+                nmm.Material.from_library("Be12Ti", library="nmm"),
             ],
             fracs=[0.50, 0.50],
             percent_type="vo",
@@ -96,8 +96,8 @@ class test_object_properties(unittest.TestCase):
         test_material = nmm.Material.from_mixture(
             name="test_material",
             materials=[
-                nmm.Material.from_library("Li4SiO4").openmc_material,
-                nmm.Material.from_library("Be12Ti").openmc_material,
+                nmm.Material.from_library("Li4SiO4", library="nmm").openmc_material,
+                nmm.Material.from_library("Be12Ti", library="nmm").openmc_material,
             ],
             fracs=[0.50, 0.50],
             percent_type="vo",
@@ -109,8 +109,8 @@ class test_object_properties(unittest.TestCase):
     def test_mutliname_setting(self):
         test_material = nmm.Material.from_mixture(
             materials=[
-                nmm.Material.from_library("Pb842Li158", temperature=500),
-                nmm.Material.from_library("SiC"),
+                nmm.Material.from_library("Pb842Li158", library="nmm", temperature=500),
+                nmm.Material.from_library("SiC", library="nmm"),
             ],
             fracs=[0.5, 0.5],
         )
@@ -124,8 +124,8 @@ class test_object_properties(unittest.TestCase):
 
         test_material = nmm.Material.from_mixture(
             materials=[
-                nmm.Material.from_library("Pb842Li158", temperature=500),
-                nmm.Material.from_library("SiC"),
+                nmm.Material.from_library("Pb842Li158", library="nmm", temperature=500),
+                nmm.Material.from_library("SiC", library="nmm"),
             ],
             fracs=[0.5, 0.5],
             name="tag_set_on_creation",
@@ -143,8 +143,8 @@ class test_object_properties(unittest.TestCase):
         test_material_1 = nmm.Material.from_mixture(
             name="test_material_1",
             materials=[
-                nmm.Material.from_library("Li4SiO4"),
-                nmm.Material.from_library("Be12Ti"),
+                nmm.Material.from_library("Li4SiO4", library="nmm"),
+                nmm.Material.from_library("Be12Ti", library="nmm"),
             ],
             fracs=[0.5, 0.5],
             percent_type="vo",
@@ -153,8 +153,8 @@ class test_object_properties(unittest.TestCase):
         test_material_2 = nmm.Material.from_mixture(
             name="test_material_2",
             materials=[
-                nmm.Material.from_library("Li4SiO4").openmc_material,
-                nmm.Material.from_library("Be12Ti").openmc_material,
+                nmm.Material.from_library("Li4SiO4", library="nmm").openmc_material,
+                nmm.Material.from_library("Be12Ti", library="nmm").openmc_material,
             ],
             fracs=[0.5, 0.5],
             percent_type="vo",
@@ -164,18 +164,18 @@ class test_object_properties(unittest.TestCase):
         assert test_material_1.nuclides == test_material_2.nuclides
 
     def test_density_of_mixed_two_packed_crystals(self):
-        test_material_1 = nmm.Material.from_library(name="Li4SiO4")
+        test_material_1 = nmm.Material.from_library(name="Li4SiO4", library="nmm")
         test_material_packed_1 = nmm.Material.from_library(
-            name="Li4SiO4", packing_fraction=0.65
+            name="Li4SiO4", library="nmm", packing_fraction=0.65
         )
         assert (
             test_material_1.openmc_material.density * 0.65
             == test_material_packed_1.openmc_material.density
         )
 
-        test_material_2 = nmm.Material.from_library(name="Be12Ti")
+        test_material_2 = nmm.Material.from_library(name="Be12Ti", library="nmm")
         test_material_packed_2 = nmm.Material.from_library(
-            name="Be12Ti", packing_fraction=0.35
+            name="Be12Ti", library="nmm", packing_fraction=0.35
         )
         assert (
             test_material_2.openmc_material.density * 0.35
@@ -196,9 +196,9 @@ class test_object_properties(unittest.TestCase):
         )
 
     def test_density_of_mixed_two_packed_and_non_packed_crystals(self):
-        test_material_1 = nmm.Material.from_library(name="Li4SiO4")
+        test_material_1 = nmm.Material.from_library(name="Li4SiO4", library="nmm")
         test_material_1_packed = nmm.Material.from_library(
-            name="Li4SiO4", packing_fraction=0.65
+            name="Li4SiO4", library="nmm", packing_fraction=0.65
         )
 
         mixed_material = nmm.Material.from_mixture(
@@ -215,7 +215,7 @@ class test_object_properties(unittest.TestCase):
 
     def test_density_of_mixed_materials_from_density(self):
         test_material = nmm.Material.from_library(
-            "H2O", temperature=300, pressure=100000
+            "H2O", library="nmm", temperature=300, pressure=100000
         )
         test_mixed_material = nmm.Material.from_mixture(
             name="test_mixed_material", materials=[test_material], fracs=[1]
@@ -227,12 +227,12 @@ class test_object_properties(unittest.TestCase):
 
     def test_density_of_mixed_one_packed_crystal_and_one_non_crystal(self):
         test_material_1 = nmm.Material.from_library(
-            name="H2O", temperature=300, pressure=100000
+            name="H2O", library="nmm", temperature=300, pressure=100000
         )
 
-        test_material_2 = nmm.Material.from_library(name="Li4SiO4")
+        test_material_2 = nmm.Material.from_library(name="Li4SiO4", library="nmm")
         test_material_2_packed = nmm.Material.from_library(
-            name="Li4SiO4", packing_fraction=0.65
+            name="Li4SiO4", library="nmm", packing_fraction=0.65
         )
 
         mixed_packed_crystal_and_non_crystal = nmm.Material.from_mixture(
@@ -251,22 +251,24 @@ class test_object_properties(unittest.TestCase):
         )
 
     def test_packing_fraction_for_single_materials(self):
-        test_material_1 = nmm.Material.from_library("Li4SiO4").openmc_material
+        test_material_1 = nmm.Material.from_library(
+            "Li4SiO4", library="nmm"
+        ).openmc_material
 
         test_material_2 = nmm.Material.from_library(
-            "Li4SiO4", packing_fraction=1
+            "Li4SiO4", library="nmm", packing_fraction=1
         ).openmc_material
 
         assert test_material_1.density == test_material_2.density
 
         test_material_3 = nmm.Material.from_library(
-            "Li4SiO4", packing_fraction=0.5
+            "Li4SiO4", library="nmm", packing_fraction=0.5
         ).openmc_material
 
         assert test_material_3.density == pytest.approx(test_material_1.density * 0.5)
 
         test_material_4 = nmm.Material.from_library(
-            "Li4SiO4", packing_fraction=0.75
+            "Li4SiO4", library="nmm", packing_fraction=0.75
         ).openmc_material
 
         assert test_material_4.density == pytest.approx(test_material_1.density * 0.75)
@@ -275,8 +277,8 @@ class test_object_properties(unittest.TestCase):
         test_material_5 = nmm.Material.from_mixture(
             name="test_material_5",
             materials=[
-                nmm.Material.from_library("tungsten"),
-                nmm.Material.from_library("eurofer"),
+                nmm.Material.from_library("tungsten", library="nmm"),
+                nmm.Material.from_library("eurofer", library="nmm"),
             ],
             fracs=[0.5, 0.5],
         ).openmc_material
@@ -284,8 +286,10 @@ class test_object_properties(unittest.TestCase):
         test_material_6 = nmm.Material.from_mixture(
             name="test_material_6",
             materials=[
-                nmm.Material.from_library("tungsten", packing_fraction=1),
-                nmm.Material.from_library("eurofer", packing_fraction=1),
+                nmm.Material.from_library(
+                    "tungsten", library="nmm", packing_fraction=1
+                ),
+                nmm.Material.from_library("eurofer", library="nmm", packing_fraction=1),
             ],
             fracs=[0.5, 0.5],
         ).openmc_material
@@ -295,8 +299,12 @@ class test_object_properties(unittest.TestCase):
         test_material_7 = nmm.Material.from_mixture(
             name="test_material_7",
             materials=[
-                nmm.Material.from_library("tungsten", packing_fraction=0.5),
-                nmm.Material.from_library("eurofer", packing_fraction=0.5),
+                nmm.Material.from_library(
+                    "tungsten", library="nmm", packing_fraction=0.5
+                ),
+                nmm.Material.from_library(
+                    "eurofer", library="nmm", packing_fraction=0.5
+                ),
             ],
             fracs=[0.5, 0.5],
         ).openmc_material
@@ -307,8 +315,12 @@ class test_object_properties(unittest.TestCase):
         test_material_6 = nmm.Material.from_mixture(
             name="test_material_6",
             materials=[
-                nmm.Material.from_library("tungsten", packing_fraction=0.34),
-                nmm.Material.from_library("eurofer", packing_fraction=0.60),
+                nmm.Material.from_library(
+                    "tungsten", library="nmm", packing_fraction=0.34
+                ),
+                nmm.Material.from_library(
+                    "eurofer", library="nmm", packing_fraction=0.60
+                ),
             ],
             fracs=[0.5, 0.5],
         ).openmc_material
@@ -316,8 +328,12 @@ class test_object_properties(unittest.TestCase):
         test_material_7 = nmm.Material.from_mixture(
             name="test_material_7",
             materials=[
-                nmm.Material.from_library("tungsten", packing_fraction=0.34),
-                nmm.Material.from_library("eurofer", packing_fraction=0.60),
+                nmm.Material.from_library(
+                    "tungsten", library="nmm", packing_fraction=0.34
+                ),
+                nmm.Material.from_library(
+                    "eurofer", library="nmm", packing_fraction=0.60
+                ),
             ],
             fracs=[0.5, 0.5],
             packing_fraction=0.25,
@@ -331,8 +347,8 @@ class test_object_properties(unittest.TestCase):
         test_material_8 = openmc.Material.mix_materials(
             name="test_material_8",
             materials=[
-                nmm.Material.from_library("tungsten").openmc_material,
-                nmm.Material.from_library("eurofer").openmc_material,
+                nmm.Material.from_library("tungsten", library="nmm").openmc_material,
+                nmm.Material.from_library("eurofer", library="nmm").openmc_material,
             ],
             fracs=[0.5, 0.5],
             percent_type="vo",
@@ -342,10 +358,10 @@ class test_object_properties(unittest.TestCase):
             name="test_material_9",
             materials=[
                 nmm.Material.from_library(
-                    "tungsten", packing_fraction=1
+                    "tungsten", library="nmm", packing_fraction=1
                 ).openmc_material,
                 nmm.Material.from_library(
-                    "eurofer", packing_fraction=1
+                    "eurofer", library="nmm", packing_fraction=1
                 ).openmc_material,
             ],
             fracs=[0.5, 0.5],
@@ -358,10 +374,10 @@ class test_object_properties(unittest.TestCase):
             name="test_material_10",
             materials=[
                 nmm.Material.from_library(
-                    "tungsten", packing_fraction=0.5
+                    "tungsten", library="nmm", packing_fraction=0.5
                 ).openmc_material,
                 nmm.Material.from_library(
-                    "eurofer", packing_fraction=0.5
+                    "eurofer", library="nmm", packing_fraction=0.5
                 ).openmc_material,
             ],
             fracs=[0.5, 0.5],
@@ -374,8 +390,8 @@ class test_object_properties(unittest.TestCase):
         test_material_11 = nmm.Material.from_mixture(
             name="test_material_11",
             materials=[
-                nmm.Material.from_library("tungsten"),
-                nmm.Material.from_library("eurofer"),
+                nmm.Material.from_library("tungsten", library="nmm"),
+                nmm.Material.from_library("eurofer", library="nmm"),
             ],
             fracs=[0.5, 0.5],
         ).openmc_material
@@ -383,8 +399,8 @@ class test_object_properties(unittest.TestCase):
         test_material_12 = openmc.Material.mix_materials(
             name="test_material_12",
             materials=[
-                nmm.Material.from_library("tungsten").openmc_material,
-                nmm.Material.from_library("eurofer").openmc_material,
+                nmm.Material.from_library("tungsten", library="nmm").openmc_material,
+                nmm.Material.from_library("eurofer", library="nmm").openmc_material,
             ],
             fracs=[0.5, 0.5],
             percent_type="vo",
@@ -395,8 +411,12 @@ class test_object_properties(unittest.TestCase):
         test_material_13 = nmm.Material.from_mixture(
             name="test_material_13",
             materials=[
-                nmm.Material.from_library("tungsten", packing_fraction=0.6),
-                nmm.Material.from_library("eurofer", packing_fraction=0.8),
+                nmm.Material.from_library(
+                    "tungsten", library="nmm", packing_fraction=0.6
+                ),
+                nmm.Material.from_library(
+                    "eurofer", library="nmm", packing_fraction=0.8
+                ),
             ],
             fracs=[0.3, 0.7],
         ).openmc_material
@@ -405,10 +425,10 @@ class test_object_properties(unittest.TestCase):
             name="test_material_14",
             materials=[
                 nmm.Material.from_library(
-                    "tungsten", packing_fraction=0.6
+                    "tungsten", library="nmm", packing_fraction=0.6
                 ).openmc_material,
                 nmm.Material.from_library(
-                    "eurofer", packing_fraction=0.8
+                    "eurofer", library="nmm", packing_fraction=0.8
                 ).openmc_material,
             ],
             fracs=[0.3, 0.7],
@@ -421,8 +441,12 @@ class test_object_properties(unittest.TestCase):
         test_material = nmm.Material.from_mixture(
             name="test_material",
             materials=[
-                nmm.Material.from_library("tungsten", packing_fraction=0.6),
-                nmm.Material.from_library("eurofer", packing_fraction=0.8),
+                nmm.Material.from_library(
+                    "tungsten", library="nmm", packing_fraction=0.6
+                ),
+                nmm.Material.from_library(
+                    "eurofer", library="nmm", packing_fraction=0.8
+                ),
             ],
             fracs=[0.3, 0.7],
         )
@@ -432,8 +456,12 @@ class test_object_properties(unittest.TestCase):
         test_material = nmm.Material.from_mixture(
             name="test_material",
             materials=[
-                nmm.Material.from_library("tungsten", packing_fraction=0.6),
-                nmm.Material.from_library("eurofer", packing_fraction=0.8),
+                nmm.Material.from_library(
+                    "tungsten", library="nmm", packing_fraction=0.6
+                ),
+                nmm.Material.from_library(
+                    "eurofer", library="nmm", packing_fraction=0.8
+                ),
             ],
             fracs=[0.3, 0.7],
         )
@@ -447,8 +475,12 @@ class test_object_properties(unittest.TestCase):
         test_material = nmm.Material.from_mixture(
             name="test_material",
             materials=[
-                nmm.Material.from_library("tungsten", packing_fraction=0.6),
-                nmm.Material.from_library("eurofer", packing_fraction=0.8),
+                nmm.Material.from_library(
+                    "tungsten", library="nmm", packing_fraction=0.6
+                ),
+                nmm.Material.from_library(
+                    "eurofer", library="nmm", packing_fraction=0.8
+                ),
             ],
             fracs=[0.3, 0.7],
         )
@@ -465,8 +497,12 @@ class test_object_properties(unittest.TestCase):
             nmm.Material.from_mixture(
                 name="test_material",
                 materials=[
-                    nmm.Material.from_library("tungsten", packing_fraction=0.6),
-                    nmm.Material.from_library("eurofer", packing_fraction=0.8),
+                    nmm.Material.from_library(
+                        "tungsten", library="nmm", packing_fraction=0.6
+                    ),
+                    nmm.Material.from_library(
+                        "eurofer", library="nmm", packing_fraction=0.8
+                    ),
                 ],
                 fracs=[0.3, 0.75],
             )
@@ -491,8 +527,12 @@ class test_object_properties(unittest.TestCase):
             nmm.Material.from_mixture(
                 name="test_material",
                 materials=[
-                    nmm.Material.from_library("tungsten", packing_fraction=0.6),
-                    nmm.Material.from_library("eurofer", packing_fraction=0.8),
+                    nmm.Material.from_library(
+                        "tungsten", library="nmm", packing_fraction=0.6
+                    ),
+                    nmm.Material.from_library(
+                        "eurofer", library="nmm", packing_fraction=0.8
+                    ),
                 ],
                 fracs=[0.3, 0.65],
             )
@@ -518,8 +558,12 @@ class test_object_properties(unittest.TestCase):
             nmm.Material.from_mixture(
                 name="test_material",
                 materials=[
-                    nmm.Material.from_library("tungsten", packing_fraction=0.6),
-                    nmm.Material.from_library("eurofer", packing_fraction=0.8),
+                    nmm.Material.from_library(
+                        "tungsten", library="nmm", packing_fraction=0.6
+                    ),
+                    nmm.Material.from_library(
+                        "eurofer", library="nmm", packing_fraction=0.8
+                    ),
                 ],
                 fracs=[0.3, 0.6],
                 packing_fraction=0.2,
@@ -546,8 +590,12 @@ class test_object_properties(unittest.TestCase):
             nmm.Material.from_mixture(
                 name="test_material",
                 materials=[
-                    nmm.Material.from_library("tungsten", packing_fraction=0.6),
-                    nmm.Material.from_library("eurofer", packing_fraction=0.8),
+                    nmm.Material.from_library(
+                        "tungsten", library="nmm", packing_fraction=0.6
+                    ),
+                    nmm.Material.from_library(
+                        "eurofer", library="nmm", packing_fraction=0.8
+                    ),
                 ],
                 fracs=[0.3, 0.7],
                 packing_fraction=1.1,
@@ -562,8 +610,12 @@ class test_object_properties(unittest.TestCase):
             nmm.Material.from_mixture(
                 name="test_material",
                 materials=[
-                    nmm.Material.from_library("tungsten", packing_fraction=0.6),
-                    nmm.Material.from_library("eurofer", packing_fraction=0.8),
+                    nmm.Material.from_library(
+                        "tungsten", library="nmm", packing_fraction=0.6
+                    ),
+                    nmm.Material.from_library(
+                        "eurofer", library="nmm", packing_fraction=0.8
+                    ),
                 ],
                 fracs=[0.3, 0.7],
                 packing_fraction=-0.1,
@@ -578,8 +630,8 @@ class test_object_properties(unittest.TestCase):
         test_material = nmm.Material.from_mixture(
             name="test_material",
             materials=[
-                nmm.Material.from_library("tungsten"),
-                nmm.Material.from_library("eurofer"),
+                nmm.Material.from_library("tungsten", library="nmm"),
+                nmm.Material.from_library("eurofer", library="nmm"),
             ],
             fracs=[0.3, 0.7],
             temperature=283.15,
@@ -600,8 +652,8 @@ class test_object_properties(unittest.TestCase):
         test_material = nmm.Material.from_mixture(
             name="test_material",
             materials=[
-                nmm.Material.from_library("tungsten"),
-                nmm.Material.from_library("eurofer"),
+                nmm.Material.from_library("tungsten", library="nmm"),
+                nmm.Material.from_library("eurofer", library="nmm"),
             ],
             fracs=[0.3, 0.7],
             temperature=300,

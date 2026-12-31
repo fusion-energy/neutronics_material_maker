@@ -61,13 +61,19 @@ dependant), but you may also import your own materials collection.
 
 ## Usage - Finding Available Materials
 
-Each of the materials available is stored in an internal dictionary that can be
-accessed using the ```AvailableMaterials()``` command.
+The materials are in libraries. Two come with the package:
+
+- `nmm` is this package's own collection of fusion materials
+- `pnnl` is the [PNNL-15870 Rev. 2](https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-15870Rev2.pdf) compendium
+
+The same material can have different values in different libraries, so the
+library always has to be named. The materials in a library can be found with the
+```AvailableMaterials()``` command.
 
 ```python
 import neutronics_material_maker as nmm
-all_materials = nmm.AvailableMaterials()
-print(all_materials.keys())
+print(nmm.AvailableLibraries())
+print(nmm.AvailableMaterials('nmm').keys())
 ```
 
 ### Usage - Material()
@@ -91,18 +97,18 @@ eurofer which has about 60 isotopes of a density of 7.78g/cm3.
 
 ```python
 import neutronics_material_maker as nmm
-my_mat = nmm.Material.from_library('eurofer')
+my_mat = nmm.Material.from_library('eurofer', library='nmm')
 my_mat.openmc_material
 ```
 
 
 ## Usage - Hot Pressurised Material
 
-For several materials within the collection the temperature and the pressure impacts the density of the material. The neutronics_material_maker adjusts the density to take temperature and the pressure into account when appropriate. Densities are calculated either by a material specific formula (for example [FLiBe](https://github.com/fusion-energy/neutronics_material_maker/blob/main/neutronics_material_maker/data/multiplier_and_breeder_materials.json)) or from the published equation of state of the fluid, which needs both a temperature and a pressure (for example [coolants](https://github.com/fusion-energy/neutronics_material_maker/blob/main/neutronics_material_maker/data/coolant_materials.json))
+For several materials within the collection the temperature and the pressure impacts the density of the material. The neutronics_material_maker adjusts the density to take temperature and the pressure into account when appropriate. Densities are calculated either by a material specific formula (for example [FLiBe](https://github.com/fusion-energy/neutronics_material_maker/blob/main/src/neutronics_material_maker/data/nmm/multiplier_and_breeder_materials.json)) or from the published equation of state of the fluid, which needs both a temperature and a pressure (for example [coolants](https://github.com/fusion-energy/neutronics_material_maker/blob/main/src/neutronics_material_maker/data/nmm/coolant_materials.json))
 
 ```python
 import neutronics_material_maker as nmm
-my_mat1 = nmm.Material.from_library(name='H2O', temperature=600, pressure=15e6)
+my_mat1 = nmm.Material.from_library(name='H2O', library='nmm', temperature=600, pressure=15e6)
 my_mat1.openmc_material
 ```
 
@@ -119,7 +125,7 @@ neutronics_material_maker.
 
 ```python
 import neutronics_material_maker as nmm
-my_mat2 = nmm.Material.from_library(name='Li4SiO4', enrichment=60)
+my_mat2 = nmm.Material.from_library(name='Li4SiO4', library='nmm', enrichment=60)
 my_mat2.openmc_material
 ```
 
@@ -132,8 +138,8 @@ accepts a list of ```neutronics_material_maker.Materials``` or
 
 ```python
 import neutronics_material_maker as nmm
-my_mat1 = nmm.Material.from_library(name='Li4SiO4', packing_fraction=0.64)
-my_mat2 = nmm.Material.from_library(name='Be12Ti')
+my_mat1 = nmm.Material.from_library(name='Li4SiO4', library='nmm', packing_fraction=0.64)
+my_mat2 = nmm.Material.from_library(name='Be12Ti', library='nmm')
 my_mat3 = nmm.Material.from_mixture(materials=[my_mat1, my_mat2],
                         fracs=[0.4, 0.6],
                         percent_type='vo')
@@ -145,15 +151,16 @@ my_mat3.openmc_material
 
 Assuming you have a JSON file saved as ```mat_lib.json``` containing materials
 defined in the same format as the
-[exisiting materials](https://github.com/fusion-energy/neutronics_material_maker/tree/main/neutronics_material_maker/data)
+[exisiting materials](https://github.com/fusion-energy/neutronics_material_maker/tree/main/src/neutronics_material_maker/data)
 then you can import this file into the package using
 ```AddMaterialFromFile()```. Another option is to use ```AddMaterialFromDir()```
-to import a directory of json files.
+to import a directory of json files. Both need a name for your library, which
+can not be one of the libraries that come with the package.
 
 ```python
 import neutronics_material_maker as nmm
-nmm.AddMaterialFromFile('mat_lib.json')
-nmm.AvailableMaterials() # this will print the new larger list of materials
+nmm.AddMaterialFromFile('mat_lib.json', library='my_library')
+nmm.AvailableMaterials('my_library') # this will print the materials in your library
 ```
 
 ## Usage - Exporting To Different Neutronics Codes
@@ -163,7 +170,7 @@ arguments.
 
 ```python
 import neutronics_material_maker as nmm
-my_mat = nmm.Materialfrom_library('tungsten')
+my_mat = nmm.Material.from_library('tungsten', library='nmm')
 
 # openmc
 my_mat.openmc_material

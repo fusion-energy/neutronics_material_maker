@@ -18,10 +18,10 @@ if __name__ == "__main__":
 class test_object_properties(unittest.TestCase):
     def test_additional_lines_multimaterial_mcnp(self):
         test_mat1 = nmm.Material.from_library(
-            "Li4SiO4", additional_end_lines={"mcnp": ["mat1_additional"]}
+            "Li4SiO4", library="nmm", additional_end_lines={"mcnp": ["mat1_additional"]}
         )
         test_mat2 = nmm.Material.from_library(
-            "Be12Ti", additional_end_lines={"mcnp": ["mat2_additional"]}
+            "Be12Ti", library="nmm", additional_end_lines={"mcnp": ["mat2_additional"]}
         )
 
         test_mat3 = nmm.Material.from_mixture(
@@ -47,6 +47,7 @@ class test_object_properties(unittest.TestCase):
     def test_additional_lines_mcnp(self):
         test_mat = nmm.Material.from_library(
             "H2O",
+            library="nmm",
             pressure=1e6,
             temperature=393,
             material_id=1,
@@ -57,6 +58,7 @@ class test_object_properties(unittest.TestCase):
     def test_additional_lines_shift(self):
         test_mat = nmm.Material.from_library(
             "H2O",
+            library="nmm",
             pressure=1e6,
             temperature=393,
             material_id=1,
@@ -67,6 +69,7 @@ class test_object_properties(unittest.TestCase):
     def test_additional_lines_fispact(self):
         test_mat = nmm.Material.from_library(
             "H2O",
+            library="nmm",
             pressure=1e6,
             temperature=393,
             material_id=1,
@@ -78,6 +81,7 @@ class test_object_properties(unittest.TestCase):
     def test_additional_lines_serpent(self):
         test_mat = nmm.Material.from_library(
             "H2O",
+            library="nmm",
             pressure=1e6,
             temperature=393,
             material_id=1,
@@ -103,9 +107,9 @@ class test_object_properties(unittest.TestCase):
         with open("extra_material_1.json", "w") as outfile:
             json.dump(test_material_1, outfile)
 
-        nmm.AddMaterialFromFile("extra_material_1.json")
+        nmm.AddMaterialFromFile("extra_material_1.json", library="mine")
 
-        test_mat = nmm.Material.from_library("mat_with_add_line")
+        test_mat = nmm.Material.from_library("mat_with_add_line", library="mine")
         assert test_mat.mcnp_material.split("\n")[-3] == "coucou1"
         assert test_mat.mcnp_material.split("\n")[-2] == "coucou2"
 
@@ -115,7 +119,9 @@ class test_object_properties(unittest.TestCase):
             which should raise an error"""
 
             nmm.Material.from_library(
-                "Li4SiO4", additional_end_lines={"unknow code": ["coucou"]}
+                "Li4SiO4",
+                library="nmm",
+                additional_end_lines={"unknow code": ["coucou"]},
             )
 
         self.assertRaises(ValueError, incorrect_additional_lines_code_name)
@@ -126,7 +132,9 @@ class test_object_properties(unittest.TestCase):
             which should raise an error"""
 
             nmm.Material.from_library(
-                "Li4SiO4", additional_end_lines={"unknow code": "serpent"}
+                "Li4SiO4",
+                library="nmm",
+                additional_end_lines={"unknow code": "serpent"},
             )
 
         self.assertRaises(ValueError, incorrect_additional_lines_code_value_type)
@@ -137,7 +145,7 @@ class test_object_properties(unittest.TestCase):
             which should raise an error"""
 
             nmm.Material.from_library(
-                "Li4SiO4", additional_end_lines={"unknow code": [1]}
+                "Li4SiO4", library="nmm", additional_end_lines={"unknow code": [1]}
             )
 
         self.assertRaises(ValueError, incorrect_additional_lines_code_value_list_type)
@@ -193,73 +201,84 @@ class test_object_properties(unittest.TestCase):
         assert nmm.utils.isotope_to_zaid("U235") == "092235"
 
     def test_entries_from_each_json_file_get_into_the_internal_dict(self):
-        all_mats = nmm.AvailableMaterials().keys()
+        pnnl = nmm.AvailableMaterials("pnnl")
+        fusion = nmm.AvailableMaterials("nmm")
 
-        assert "A-150 Tissue-Equivalent Plastic" in all_mats
-        assert "Zirconium Hydride (ZrH2)" in all_mats
-        assert "Pb842Li158" in all_mats
-        assert "FLiNaBe" in all_mats
-        assert "WC" in all_mats
-        assert "CuCrZr" in all_mats
-        assert "DD_plasma" in all_mats
-        assert "DT_plasma" in all_mats
-        assert "Pb" in all_mats
-        assert "Zr5Pb4" in all_mats
-        assert "isotropic graphite HPG-59" in all_mats
-        assert "Nb3Sn" in all_mats
-        assert "ReBCO" in all_mats
-        assert "He" in all_mats
-        assert "xenon" in all_mats
-        assert "Li4SiO4" in all_mats
-        assert "Li2TiO3" in all_mats
-        assert "Li" in all_mats
-        assert "FLiNaK" in all_mats
+        assert "A-150 Tissue-Equivalent Plastic" in pnnl
+        assert "Zirconium Hydride (ZrH2)" in pnnl
+        assert "Pb842Li158" in fusion
+        assert "FLiNaBe" in fusion
+        assert "WC" in fusion
+        assert "CuCrZr" in fusion
+        assert "DD_plasma" in fusion
+        assert "DT_plasma" in fusion
+        assert "Pb" in fusion
+        assert "Zr5Pb4" in fusion
+        assert "isotropic graphite HPG-59" in fusion
+        assert "Nb3Sn" in fusion
+        assert "ReBCO" in fusion
+        assert "He" in fusion
+        assert "xenon" in fusion
+        assert "Li4SiO4" in fusion
+        assert "Li2TiO3" in fusion
+        assert "Li" in fusion
+        assert "FLiNaK" in fusion
 
     def test_number_of_materials_in_dict(self):
         import neutronics_material_maker as nmm_again
 
-        assert len(nmm_again.AvailableMaterials().keys()) >= 418
+        assert len(nmm_again.AvailableMaterials("pnnl")) == 411
+        assert len(nmm_again.AvailableMaterials("nmm")) >= 56
 
     def test_dictionary_of_materials_makes_openmc_materials(self):
-        for mat in nmm.AvailableMaterials().keys():
-            print(mat)
-            test_mat = nmm.Material.from_library(mat, temperature=300, pressure=5e6)
+        for library in nmm.AvailableLibraries():
+            for mat in nmm.AvailableMaterials(library):
+                print(mat)
+                test_mat = nmm.Material.from_library(
+                    mat, library, temperature=300, pressure=5e6
+                )
 
-            assert isinstance(test_mat.openmc_material, openmc.Material)
+                assert isinstance(test_mat.openmc_material, openmc.Material)
 
     def test_dictionary_of_materials_makes_mcnp_materials(self):
-        for mat in nmm.AvailableMaterials().keys():
-            print(mat)
-            test_mat = nmm.Material.from_library(
-                mat, temperature=300, pressure=5e6, material_id=1
-            )
+        for library in nmm.AvailableLibraries():
+            for mat in nmm.AvailableMaterials(library):
+                print(mat)
+                test_mat = nmm.Material.from_library(
+                    mat, library, temperature=300, pressure=5e6, material_id=1
+                )
 
-            assert isinstance(test_mat.mcnp_material, str)
+                assert isinstance(test_mat.mcnp_material, str)
 
     def test_dictionary_of_materials_makes_shift_materials(self):
-        for mat in nmm.AvailableMaterials().keys():
-            print(mat)
-            test_mat = nmm.Material.from_library(
-                mat, temperature=300, pressure=5e6, material_id=1
-            )
+        for library in nmm.AvailableLibraries():
+            for mat in nmm.AvailableMaterials(library):
+                print(mat)
+                test_mat = nmm.Material.from_library(
+                    mat, library, temperature=300, pressure=5e6, material_id=1
+                )
 
-            assert isinstance(test_mat.shift_material, str)
+                assert isinstance(test_mat.shift_material, str)
 
     def test_dictionary_of_materials_makes_fispact_materials(self):
-        for mat in nmm.AvailableMaterials().keys():
-            print(mat)
-            test_mat = nmm.Material.from_library(
-                mat, temperature=300, pressure=5e6, volume_in_cm3=1.5
-            )
+        for library in nmm.AvailableLibraries():
+            for mat in nmm.AvailableMaterials(library):
+                print(mat)
+                test_mat = nmm.Material.from_library(
+                    mat, library, temperature=300, pressure=5e6, volume_in_cm3=1.5
+                )
 
-            assert isinstance(test_mat.fispact_material, str)
+                assert isinstance(test_mat.fispact_material, str)
 
     def test_dictionary_of_materials_makes_serpent_materials(self):
-        for mat in nmm.AvailableMaterials().keys():
-            print(mat)
-            test_mat = nmm.Material.from_library(mat, temperature=300, pressure=5e6)
+        for library in nmm.AvailableLibraries():
+            for mat in nmm.AvailableMaterials(library):
+                print(mat)
+                test_mat = nmm.Material.from_library(
+                    mat, library, temperature=300, pressure=5e6
+                )
 
-            assert isinstance(test_mat.serpent_material, str)
+                assert isinstance(test_mat.serpent_material, str)
 
     def test_adding_one_material_AddMaterialFromFile(self):
         test_material_1 = {
@@ -274,11 +293,11 @@ class test_object_properties(unittest.TestCase):
         with open("extra_material_1.json", "w") as outfile:
             json.dump(test_material_1, outfile)
 
-        number_of_materials = len(nmm.AvailableMaterials())
-        nmm.AddMaterialFromFile("extra_material_1.json")
+        number_of_materials = len(nmm.material_dict.get("mine", {}))
+        nmm.AddMaterialFromFile("extra_material_1.json", library="mine")
 
-        assert number_of_materials + 1 == len(nmm.AvailableMaterials())
-        assert "WC2" in nmm.AvailableMaterials().keys()
+        assert number_of_materials + 1 == len(nmm.material_dict.get("mine", {}))
+        assert "WC2" in nmm.AvailableMaterials("mine")
         os.system("rm extra_material_1.json")
 
     def test_adding_two_material_AddMaterialFromFile(self):
@@ -300,12 +319,12 @@ class test_object_properties(unittest.TestCase):
         with open("extra_material_1.json", "w") as outfile:
             json.dump(test_material_1, outfile)
 
-        number_of_materials = len(nmm.AvailableMaterials())
-        nmm.AddMaterialFromFile("extra_material_1.json")
+        number_of_materials = len(nmm.material_dict.get("mine", {}))
+        nmm.AddMaterialFromFile("extra_material_1.json", library="mine")
 
-        assert number_of_materials + 2 == len(nmm.AvailableMaterials())
-        assert "WC3" in nmm.AvailableMaterials().keys()
-        assert "WB2" in nmm.AvailableMaterials().keys()
+        assert number_of_materials + 2 == len(nmm.material_dict.get("mine", {}))
+        assert "WC3" in nmm.AvailableMaterials("mine")
+        assert "WB2" in nmm.AvailableMaterials("mine")
         os.system("rm extra_material_1.json")
 
     def test_replacing_material_using_AddMaterialFromFile(self):
@@ -321,11 +340,16 @@ class test_object_properties(unittest.TestCase):
         with open("extra_material_1.json", "w") as outfile:
             json.dump(test_material_1, outfile)
 
-        number_of_materials = len(nmm.AvailableMaterials())
-        nmm.AddMaterialFromFile("extra_material_1.json")
+        nmm.AddMaterialFromFile("extra_material_1.json", library="mine")
+        number_of_materials = len(nmm.AvailableMaterials("mine"))
 
-        assert number_of_materials == len(nmm.AvailableMaterials())
-        assert "Li4SiO4" in nmm.AvailableMaterials().keys()
+        test_material_1["Li4SiO4"]["density"] = 17.0
+        with open("extra_material_1.json", "w") as outfile:
+            json.dump(test_material_1, outfile)
+        nmm.AddMaterialFromFile("extra_material_1.json", library="mine")
+
+        assert number_of_materials == len(nmm.AvailableMaterials("mine"))
+        assert nmm.Material.from_library("Li4SiO4", library="mine").density == 17.0
         os.system("rm extra_material_1.json")
 
     def test_AddMaterialFromDir(self):
@@ -359,10 +383,10 @@ class test_object_properties(unittest.TestCase):
         ) as outfile:
             json.dump(test_material_2, outfile)
 
-        number_of_materials = len(nmm.AvailableMaterials())
-        nmm.AddMaterialFromDir("new_materials")
+        number_of_materials = len(nmm.material_dict.get("mine", {}))
+        nmm.AddMaterialFromDir("new_materials", library="mine")
 
         os.system("rm -rf new_materials")
-        assert number_of_materials + 2 == len(nmm.AvailableMaterials())
-        assert "Li4SiO42" in nmm.AvailableMaterials().keys()
-        assert "Li4SiO43" in nmm.AvailableMaterials().keys()
+        assert number_of_materials + 2 == len(nmm.material_dict.get("mine", {}))
+        assert "Li4SiO42" in nmm.AvailableMaterials("mine")
+        assert "Li4SiO43" in nmm.AvailableMaterials("mine")

@@ -17,8 +17,8 @@ fraction
 
    import neutronics_material_maker as nmm
 
-   mat1 = nmm.Material.from_library(name='eurofer')
-   mat2 = nmm.Material.from_library(name='tungsten')
+   mat1 = nmm.Material.from_library(name='eurofer', library='nmm')
+   mat2 = nmm.Material.from_library(name='tungsten', library='nmm')
 
    mat3 = nmm.Material.from_mixture(
       name='mixed_eurofer_and_tungsten',

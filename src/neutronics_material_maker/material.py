@@ -17,6 +17,7 @@ import asteval
 
 from neutronics_material_maker import (
     NATURAL_ABUNDANCE,
+    AvailableMaterials,
     check_add_additional_end_lines,
     make_fispact_material,
     make_mcnp_material,
@@ -908,17 +909,35 @@ class Material:
         return cls(name=name, **entry)
 
     @classmethod
-    def from_library(cls, name: str, **kwargs) -> Material:
-        # TODO allow discrete libraries to be searched library: List('str')
+    def from_library(cls, name: str, library: str, **kwargs) -> Material:
+        """Creates a material from a library of materials.
 
-        if name not in material_dict.keys():
-            closest_match = difflib.get_close_matches(name, material_dict.keys())
-            msg = f"name of {name} was not found in the internal library."
-            if len(closest_match) > 0:
-                msg = msg + f" Did you mean {closest_match}?"
+        Args:
+            name: The name of the material in the library.
+            library: The name of the library, as the same material can have
+                different values in different libraries. "nmm" is this package's
+                own collection of fusion materials and "pnnl" is the PNNL-15870
+                Rev. 2 compendium. Your own libraries can be added with
+                AddMaterialFromFile and AddMaterialFromDir.
+            **kwargs: Arguments of Material, used instead of the library's values.
+
+        Returns: neutronics_material_maker.Material() object
+        """
+        materials = AvailableMaterials(library)
+
+        if name not in materials:
+            msg = f"name of {name} was not found in the {library} library."
+            elsewhere = [
+                other for other in material_dict if name in material_dict[other]
+            ]
+            closest_match = difflib.get_close_matches(name, materials)
+            if elsewhere:
+                msg += f" It is in {elsewhere}."
+            elif closest_match:
+                msg += f" Did you mean {closest_match}?"
             raise ValueError(msg)
 
-        entry = material_dict[name].copy()
+        entry = materials[name].copy()
 
         # customisation of the library entry
         for key, value in kwargs.items():
