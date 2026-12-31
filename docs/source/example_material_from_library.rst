@@ -5,7 +5,8 @@ Usage - finding available materials
 -----------------------------------
 
 Each of the materials available is stored in an internal dictionary that can be
-accessed using the AvailableMaterials() command.
+accessed using the AvailableMaterials() command. They are also listed in
+:doc:`material_list`.
 
 .. code-block:: python
 

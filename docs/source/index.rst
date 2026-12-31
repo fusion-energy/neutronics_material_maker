@@ -14,16 +14,12 @@ materials or from your own material library.
 Material densities can be made to account for temperature, pressure and
 isotopic enrichment.
 
-.. raw:: html
-
-      <iframe width="560" height="315" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
-
 .. toctree::
    :maxdepth: 1
 
    
    install
+   material_list
    material
    example_material
    example_material_from_library
