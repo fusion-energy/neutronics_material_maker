@@ -56,15 +56,20 @@ def test_helium_matches_the_nist_check_values(
 
 @pytest.mark.parametrize("name", FLUIDS)
 def test_densities_match_coolprop(name):
-    """Liquid, gas and supercritical, and both sides of the boiling pressure"""
-    PropsSI = pytest.importorskip("CoolProp.CoolProp").PropsSI
+    """Liquid, gas and supercritical, and both sides of the boiling pressure.
+
+    CoolProp is one of the test dependencies, so this fails without it instead
+    of being skipped.
+    """
+    from CoolProp.CoolProp import PropsSI
+
     other = COOLPROP_NAMES[name]
     fluid = FLUIDS[name]
 
     states = [
         (temperature, pressure)
-        for temperature in (293.15, 373.15, 573.15, 700)
-        for pressure in (1e4, 1e6, 7e6, 15.5e6, 30e6)
+        for temperature in (293.15, 323.15, 373.15, 473.15, 573.15, 623.15, 700)
+        for pressure in (1e4, 1e5, 1e6, 3e6, 5e6, 8e6, 10e6, 15.5e6, 22e6, 30e6)
     ]
     lowest, highest = fluid["min_temperature"], fluid["critical_temperature"]
     for fraction in (0.1, 0.3, 0.6, 0.9, 0.99):
