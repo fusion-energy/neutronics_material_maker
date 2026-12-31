@@ -190,6 +190,13 @@ my_mat.volume_in_cm3 = 1 / my_mat.density
 my_mat.fispact_material
 ```
 
+## Usage - Rust
+
+The same materials can be used from Rust, without Python or OpenMC. The crate
+reads the same data files and calculates the same densities. See its
+[README](https://github.com/fusion-energy/neutronics_material_maker/blob/main/rust/README.md)
+for an example.
+
 ## Further Examples
 
 Further examples can be found in the

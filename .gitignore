@@ -132,3 +132,7 @@ dmypy.json
 
 # file containing version number
 _version.py
+
+# Rust
+/target
+/Cargo.lock

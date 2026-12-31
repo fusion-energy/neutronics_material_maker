@@ -1,0 +1,38 @@
+# The Rust crate reads the same data files as the Python package. This manifest
+# is at the top of the repository as a crate can only contain files below it.
+[package]
+name = "neutronics-material-maker"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Materials for neutronics simulations, with densities that follow the temperature, pressure and enrichment"
+license = "MIT"
+repository = "https://github.com/fusion-energy/neutronics_material_maker"
+readme = "rust/README.md"
+keywords = ["material", "neutronics", "fusion", "density", "coolant"]
+categories = ["science"]
+include = [
+    "/rust",
+    "/src/neutronics_material_maker/data/**/*.json",
+    "/src/neutronics_material_maker/fluids.json",
+    "/LICENSE.txt",
+]
+
+[lib]
+path = "rust/src/lib.rs"
+
+[[example]]
+name = "materials"
+path = "rust/examples/materials.rs"
+
+[[test]]
+name = "libraries"
+path = "rust/tests/libraries.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
