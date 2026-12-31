@@ -53,5 +53,30 @@
         "density_unit": "g/cm3",
         "comment": "cell measured by Y. Kwon, table 11 of https://doi.org/10.2172/6049093",
         "percent_type": "ao"
+    },
+    "Beryllium S-65C": {
+        "elements": {
+            "Be": 1.0
+        },
+        "density": 1.85,
+        "density_unit": "g/cm3",
+        "comment": "S-65C grade density, beryllium alone: no BeO or impurities",
+        "percent_type": "wo"
+    },
+    "Beryllium S-65C-with-impurities": {
+        "elements": {
+            "Be": 0.98997327,
+            "O": 0.00639673,
+            "C": 0.001,
+            "Fe": 0.0008,
+            "Al": 0.0006,
+            "Si": 0.0006,
+            "Mg": 0.0006,
+            "U": 3e-05
+        },
+        "density": 1.85,
+        "density_unit": "g/cm3",
+        "comment": "Brush Wellman S-65C maxima (BeO 1.0 wt%, given here as its oxygen; C 0.10, Fe 0.08, Al, Si and Mg 0.06 wt%), uranium at ITER's 30 wppm limit",
+        "percent_type": "wo"
     }
 }

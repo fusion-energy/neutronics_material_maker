@@ -1116,7 +1116,7 @@ def test_coolprop_missing_gives_helpful_error():
 
 def test_cucrzr_is_within_the_iter_grade():
     """ITER grade CuCrZr has 0.6-0.9 wt% Cr and 0.07-0.15 wt% Zr"""
-    for name in ["CuCrZr", "CuCrZr_with_impurities"]:
+    for name in ["CuCrZr-IG", "CuCrZr-IG-with-impurities", "CuCrZr_with_impurities"]:
         elements = nmm.material_dict["nmm"][name]["elements"]
         assert 0.006 <= elements["Cr"] <= 0.009
         assert 0.0007 <= elements["Zr"] <= 0.0015

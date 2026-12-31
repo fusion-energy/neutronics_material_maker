@@ -74,50 +74,51 @@
     },
     "tungsten_with_impurities": {
         "elements": {
-            "W": 0.999595,
-            "Ag": 1e-05,
+            "W": 0.999579,
+            "Mo": 0.0001,
+            "Fe": 3e-05,
+            "C": 3e-05,
+            "Cr": 2e-05,
+            "Ta": 2e-05,
+            "O": 2e-05,
+            "P": 2e-05,
+            "Si": 2e-05,
             "Al": 1.5e-05,
+            "Ag": 1e-05,
+            "Co": 1e-05,
+            "Cu": 1e-05,
+            "K": 1e-05,
+            "Na": 1e-05,
+            "Nb": 1e-05,
             "As": 5e-06,
             "Ba": 5e-06,
             "Ca": 5e-06,
             "Cd": 5e-06,
-            "Co": 1e-05,
-            "Cr": 2e-05,
-            "Cu": 1e-05,
-            "Fe": 3e-05,
-            "K": 1e-05,
             "Mg": 5e-06,
             "Mn": 5e-06,
-            "Na": 1e-05,
-            "Nb": 1e-05,
-            "Ni": 5e-06,
+            "Ni": 2e-05,
             "Pb": 5e-06,
-            "Ta": 2e-05,
             "Ti": 5e-06,
             "Zn": 5e-06,
             "Zr": 5e-06,
-            "Mo": 1e-04,
-            "C": 3e-05,
             "H": 5e-06,
             "N": 5e-06,
-            "O": 2e-05,
-            "P": 2e-05,
             "S": 5e-06,
-            "Si": 2e-05
+            "Hg": 1e-06
         },
-        "density": 19.3,
+        "density": 19.25,
         "density_unit": "g/cm3",
-        "comment": "composition from the EUROfusion neutronics handbook, density from https://physics.nist.gov/cgi-bin/Star/compos.pl?mode=text&matno=074",
+        "comment": "Plansee pure tungsten (99.97 wt%): guaranteed maximum impurity contents; Ta, P, Ag, Co, Na, Nb, As, Ba, Ca, Mg, Mn, Ti, Zn, Zr and S are not in its current table and their limits are unconfirmed",
         "percent_type": "wo"
     },
     "tungsten": {
         "elements": {
             "W": 1.0
         },
-        "density": 19.3,
+        "density": 19.25,
         "density_unit": "g/cm3",
-        "percent_type": "ao", 
-        "comment": "https://physics.nist.gov/cgi-bin/Star/compos.pl?mode=text&matno=074"
+        "percent_type": "ao",
+        "comment": "density of Plansee pure tungsten; the cell measured at 298 K in https://doi.org/10.1007/s002690050070 gives 19.26"
     },
     "P91": {
         "elements": {
@@ -267,17 +268,6 @@
         "comment": "EUROfusion neutronics handbook",
         "percent_type": "wo"
     },
-    "CuCrZr": {
-        "elements": {
-            "Cu": 0.9914,
-            "Cr": 0.0075,
-            "Zr": 0.0011
-        },
-        "density": 8.9,
-        "density_unit": "g/cm3",
-        "comment": "ITER grade, middle of the specified ranges (Cr 0.6-0.9 wt%, Zr 0.07-0.15 wt%) https://www.fusion.qst.go.jp/ITER/FDR/PDD/PDD_2_13_Materials.pdf",
-        "percent_type": "wo"
-    },
     "Ti-6Al-4V": {
         "elements": {
             "Ti": 89.255,
@@ -313,6 +303,171 @@
         "density": 6.56,
         "density_unit": "g/cm3",
         "comment": "composition from source 61 of the BEAVRS benchmark, revision 2.0.2 https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/643/files/2024/07/BEAVRS_2.0.2_spec.pdf",
+        "percent_type": "wo"
+    },
+    "Eurofer97": {
+        "elements": {
+            "Fe": 0.8904,
+            "Cr": 0.09,
+            "W": 0.011,
+            "Mn": 0.004,
+            "V": 0.002,
+            "Ta": 0.0012,
+            "C": 0.0011,
+            "N": 0.0003
+        },
+        "density": 7.75,
+        "density_unit": "g/cm3",
+        "comment": "F4E-2008-GRT-010 technical specification: target values for C, Mn, Cr, Ta, W and N, mid-range V (0.15-0.25 wt%), no impurities; density at room temperature",
+        "percent_type": "wo"
+    },
+    "Eurofer97-with-impurities": {
+        "elements": {
+            "Fe": 0.88898,
+            "Cr": 0.09,
+            "W": 0.011,
+            "Mn": 0.004,
+            "V": 0.002,
+            "Ta": 0.0012,
+            "C": 0.0011,
+            "N": 0.0003,
+            "Si": 0.0005,
+            "O": 0.0001,
+            "Al": 0.0001,
+            "Ti": 0.0002,
+            "Ni": 0.0001,
+            "Cu": 0.0001,
+            "Co": 0.0001,
+            "P": 5e-05,
+            "S": 5e-05,
+            "Mo": 5e-05,
+            "Nb": 5e-05,
+            "B": 2e-05
+        },
+        "density": 7.75,
+        "density_unit": "g/cm3",
+        "comment": "F4E-2008-GRT-010 technical specification: target values for C, Mn, Cr, Ta, W and N, mid-range V (0.15-0.25 wt%), maxima for every impurity; density at room temperature",
+        "percent_type": "wo"
+    },
+    "F82H": {
+        "elements": {
+            "Fe": 0.8981,
+            "Cr": 0.077,
+            "W": 0.0195,
+            "Mn": 0.0016,
+            "V": 0.0016,
+            "Si": 0.0011,
+            "C": 0.0009,
+            "Ta": 0.0002
+        },
+        "density": 7.87,
+        "density_unit": "g/cm3",
+        "comment": "IEA heat 9741 analysis of the alloying elements; no impurity analysis is bundled",
+        "percent_type": "wo"
+    },
+    "316L(N)-IG": {
+        "elements": {
+            "Fe": 0.6535,
+            "Cr": 0.175,
+            "Ni": 0.1225,
+            "Mo": 0.025,
+            "Mn": 0.018,
+            "Si": 0.005,
+            "N": 0.0007,
+            "C": 0.0003
+        },
+        "density": 7.93,
+        "density_unit": "g/cm3",
+        "comment": "ITER grade 316L(N): mid-range of the specified alloying ranges, Si and C at their maxima, no impurities",
+        "percent_type": "wo"
+    },
+    "316L(N)-IG-with-impurities": {
+        "elements": {
+            "Fe": 0.64848,
+            "Cr": 0.175,
+            "Ni": 0.1225,
+            "Mo": 0.025,
+            "Mn": 0.018,
+            "Si": 0.005,
+            "Cu": 0.003,
+            "Ti": 0.001,
+            "N": 0.0007,
+            "C": 0.0003,
+            "P": 0.00025,
+            "Co": 0.0005,
+            "Nb": 0.0001,
+            "Ta": 0.0001,
+            "S": 5e-05,
+            "B": 2e-05
+        },
+        "density": 7.93,
+        "density_unit": "g/cm3",
+        "comment": "ITER grade 316L(N): mid-range of the specified alloying ranges, maxima for the impurities (Co 0.05, Nb 0.01, Ta 0.01 wt%; Cu, Ti, P, S and B)",
+        "percent_type": "wo"
+    },
+    "V-4Cr-4Ti": {
+        "elements": {
+            "V": 0.92,
+            "Cr": 0.0402,
+            "Ti": 0.0398
+        },
+        "density": 6.05,
+        "density_unit": "g/cm3",
+        "comment": "NIFS-HEAT-2 analysis of Cr and Ti, no impurities",
+        "percent_type": "wo"
+    },
+    "V-4Cr-4Ti-with-impurities": {
+        "elements": {
+            "V": 0.919206,
+            "Cr": 0.0402,
+            "Ti": 0.0398,
+            "C": 6.9e-05,
+            "O": 0.000148,
+            "N": 0.000122,
+            "B": 5e-06,
+            "Al": 5.9e-05,
+            "Si": 0.00027,
+            "Fe": 4.9e-05,
+            "Ni": 7e-06,
+            "Cu": 2e-06,
+            "Zr": 2.5e-06,
+            "Nb": 8e-07,
+            "P": 7e-06,
+            "S": 3e-06,
+            "Ca": 1.2e-05,
+            "Co": 7e-07,
+            "Mo": 2.4e-05,
+            "Ta": 1.3e-05
+        },
+        "density": 6.05,
+        "density_unit": "g/cm3",
+        "comment": "NIFS-HEAT-2: Cr and Ti analysis, impurities (wppm) as tabulated for the activation analysis of \"Activation analysis for the reference low-activation vanadium alloy NIFS-HEAT-2\", Nucl. Mater. Energy (2020), https://www.sciencedirect.com/science/article/pii/S2352179120300582",
+        "percent_type": "wo"
+    },
+    "CuCrZr-IG": {
+        "elements": {
+            "Cu": 0.9914,
+            "Cr": 0.0075,
+            "Zr": 0.0011
+        },
+        "density": 8.9,
+        "density_unit": "g/cm3",
+        "comment": "ITER grade: mid-range Cr (0.6-0.9 wt%) and Zr (0.07-0.15 wt%), no impurities",
+        "percent_type": "wo"
+    },
+    "CuCrZr-IG-with-impurities": {
+        "elements": {
+            "Cu": 0.989775,
+            "Cr": 0.0075,
+            "Zr": 0.0011,
+            "Nb": 0.001,
+            "Co": 0.0005,
+            "Ta": 0.0001,
+            "O": 2.5e-05
+        },
+        "density": 8.9,
+        "density_unit": "g/cm3",
+        "comment": "ITER grade: mid-range Cr (0.6-0.9 wt%) and Zr (0.07-0.15 wt%), Nb, Co and Ta at the maxima of ITER's first wall plate specification ITER_D_2ABAKH v2.0 (0.10, 0.05 and 0.01 wt%), O at 0.0025 wt%",
         "percent_type": "wo"
     }
 }

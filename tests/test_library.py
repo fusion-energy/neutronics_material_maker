@@ -98,3 +98,29 @@ def test_pnnl_lyso_is_doped_with_cerium():
     assert lyso["density"] == 7.25
     assert lyso["elements"]["Ce"] == 0.005
     assert sum(lyso["elements"].values()) == pytest.approx(1, abs=1e-4)
+
+
+def test_materials_with_impurities_only_add_impurities():
+    """The base metal, which comes first, makes up the balance"""
+    materials = nmm.AvailableMaterials("nmm")
+    pairs = [name for name in materials if f"{name}-with-impurities" in materials]
+    assert len(pairs) == 5
+    for name in pairs:
+        pure, impure = materials[name], materials[f"{name}-with-impurities"]
+        assert pure["density"] == impure["density"]
+        assert sum(pure["elements"].values()) == pytest.approx(1, abs=1e-6)
+        assert sum(impure["elements"].values()) == pytest.approx(1, abs=1e-6)
+        assert len(pure["elements"]) < len(impure["elements"])
+        for element, fraction in list(pure["elements"].items())[1:]:
+            assert impure["elements"][element] == fraction
+
+
+def test_pb_17li_is_17_atom_percent_lithium():
+    lead_lithium = nmm.Material.from_library("Pb-17Li", library="nmm").openmc_material
+    atoms = lead_lithium.get_nuclide_atom_densities()
+    lithium = atoms["Li6"] + atoms["Li7"]
+    assert lithium / sum(atoms.values()) == pytest.approx(0.17)
+
+    enriched = nmm.Material.from_library("Pb-17Li", library="nmm", enrichment=90)
+    atoms = enriched.openmc_material.get_nuclide_atom_densities()
+    assert atoms["Li6"] / (atoms["Li6"] + atoms["Li7"]) == pytest.approx(0.9)
