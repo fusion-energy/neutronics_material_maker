@@ -139,3 +139,20 @@ fn a_default_is_used_without_a_temperature() {
     let hot = lead_lithium.material(&at(1200.0), &masses).unwrap();
     assert!(hot.warning.unwrap().contains("508 to 880 K"));
 }
+
+#[test]
+fn pnnl_entries_have_the_number_and_formula_of_the_report() {
+    let numbers: Vec<u32> = PNNL.entries().iter().filter_map(|e| e.number).collect();
+    assert_eq!(numbers, (1..=411).collect::<Vec<u32>>());
+    assert_eq!(
+        PNNL.entries()
+            .iter()
+            .filter(|e| e.formula.is_some())
+            .count(),
+        227
+    );
+    let water = PNNL.lookup("Water, Liquid").unwrap();
+    assert_eq!(water.formula.as_deref(), Some("H2O"));
+    assert_eq!(NMM.lookup("H2O").unwrap().formula.as_deref(), Some("H2O"));
+    assert!(PNNL.url.starts_with("https://") && NMM.url.starts_with("https://"));
+}

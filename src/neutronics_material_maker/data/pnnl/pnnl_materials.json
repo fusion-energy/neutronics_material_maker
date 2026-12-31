@@ -1,5 +1,6 @@
 {
     "A-150 Tissue-Equivalent Plastic": {
+        "number": 1,
         "density": 1.127,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -14,6 +15,8 @@
         }
     },
     "Acetone": {
+        "number": 2,
+        "formula": "C3H6O",
         "density": 0.7899,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -25,6 +28,8 @@
         }
     },
     "Acetylene": {
+        "number": 3,
+        "formula": "C2H2",
         "density": 0.0010967,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -35,6 +40,7 @@
         }
     },
     "Air (dry, near sea level)": {
+        "number": 4,
         "density": 0.001205,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -47,6 +53,7 @@
         }
     },
     "Alanine": {
+        "number": 5,
         "density": 1.42,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -59,6 +66,8 @@
         }
     },
     "Aluminum": {
+        "number": 6,
+        "formula": "Al",
         "density": 2.6989,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -68,6 +77,8 @@
         }
     },
     "Aluminum Oxide": {
+        "number": 7,
+        "formula": "Al2O3",
         "density": 3.97,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -78,6 +89,7 @@
         }
     },
     "Aluminum, alloy 2024-O": {
+        "number": 8,
         "density": 2.78,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -95,6 +107,7 @@
         }
     },
     "Aluminum, alloy 2090-T83": {
+        "number": 9,
         "density": 2.59,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -114,6 +127,7 @@
         }
     },
     "Aluminum, alloy 3003": {
+        "number": 10,
         "density": 2.73,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -128,6 +142,7 @@
         }
     },
     "Aluminum, alloy 4043-O": {
+        "number": 11,
         "density": 2.69,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -145,6 +160,7 @@
         }
     },
     "Aluminum, alloy 5086-O": {
+        "number": 12,
         "density": 2.66,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -162,6 +178,7 @@
         }
     },
     "Aluminum, alloy 6061-O": {
+        "number": 13,
         "density": 2.7,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -179,6 +196,7 @@
         }
     },
     "Aluminum, alloy 7075-O": {
+        "number": 14,
         "density": 2.81,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -196,6 +214,8 @@
         }
     },
     "Ammonia (liquid at T= -79 C)": {
+        "number": 15,
+        "formula": "NH3",
         "density": 0.771,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -206,6 +226,8 @@
         }
     },
     "Anthracene": {
+        "number": 16,
+        "formula": "C14H10",
         "density": 1.28,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -216,6 +238,8 @@
         }
     },
     "Argon": {
+        "number": 17,
+        "formula": "Ar",
         "density": 0.00166201,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -225,6 +249,8 @@
         }
     },
     "Asbestos (Chrysotile)": {
+        "number": 18,
+        "formula": "Mg3Si2O9H4",
         "density": 2.53,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -237,6 +263,7 @@
         }
     },
     "Asphalt": {
+        "number": 19,
         "density": 1.3,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -252,6 +279,7 @@
         }
     },
     "Asphalt pavement": {
+        "number": 20,
         "density": 2.5784,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -277,6 +305,7 @@
         }
     },
     "Bakelite": {
+        "number": 21,
         "density": 1.25,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -288,6 +317,8 @@
         }
     },
     "Barium Fluoride": {
+        "number": 22,
+        "formula": "BaF2",
         "density": 4.89,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -298,6 +329,8 @@
         }
     },
     "Barium sulfate": {
+        "number": 23,
+        "formula": "BaSO4",
         "density": 4.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -309,6 +342,8 @@
         }
     },
     "Benzene": {
+        "number": 24,
+        "formula": "C6H6",
         "density": 0.87865,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -319,6 +354,8 @@
         }
     },
     "Beryllium": {
+        "number": 25,
+        "formula": "Be",
         "density": 1.848,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -328,6 +365,8 @@
         }
     },
     "Beryllium Carbide": {
+        "number": 26,
+        "formula": "Be2C",
         "density": 1.9,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -338,6 +377,8 @@
         }
     },
     "Beryllium Oxide": {
+        "number": 27,
+        "formula": "BeO",
         "density": 3.01,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -348,6 +389,8 @@
         }
     },
     "Bismuth": {
+        "number": 28,
+        "formula": "Bi",
         "density": 9.747,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -357,6 +400,8 @@
         }
     },
     "Bismuth Germanate (BGO)": {
+        "number": 29,
+        "formula": "Bi4Ge3O12",
         "density": 7.13,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -368,6 +413,8 @@
         }
     },
     "Bismuth Iodide": {
+        "number": 30,
+        "formula": "BiI3",
         "density": 5.778,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -378,6 +425,7 @@
         }
     },
     "Blood (ICRP)": {
+        "number": 31,
         "density": 1.06,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -400,6 +448,7 @@
         }
     },
     "Bone Equivalent Plastic, B-100": {
+        "number": 32,
         "density": 1.45,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -414,6 +463,7 @@
         }
     },
     "Bone Equivalent Plastic, B-110": {
+        "number": 33,
         "density": 1.785,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -428,6 +478,7 @@
         }
     },
     "Bone, Compact (ICRU)": {
+        "number": 34,
         "density": 1.85,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -444,6 +495,7 @@
         }
     },
     "Bone, Cortical (ICRP)": {
+        "number": 35,
         "density": 1.85,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -461,6 +513,7 @@
         }
     },
     "Boral (65% Al-35% B4C)": {
+        "number": 36,
         "density": 2.53,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -472,6 +525,7 @@
         }
     },
     "Boral (Aluminum 10% boron alloy)": {
+        "number": 37,
         "density": 2.6,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -487,6 +541,7 @@
         }
     },
     "Boral (Aluminum 5% boron alloy)": {
+        "number": 38,
         "density": 2.6,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -502,6 +557,8 @@
         }
     },
     "Borax": {
+        "number": 39,
+        "formula": "Na2B4O17H20",
         "density": 1.73,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -514,6 +571,8 @@
         }
     },
     "Boric Acid": {
+        "number": 40,
+        "formula": "BO3H3",
         "density": 1.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -525,6 +584,8 @@
         }
     },
     "Boron": {
+        "number": 41,
+        "formula": "B",
         "density": 2.37,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -534,6 +595,8 @@
         }
     },
     "Boron Carbide": {
+        "number": 42,
+        "formula": "B4C",
         "density": 2.52,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -544,6 +607,8 @@
         }
     },
     "Boron Fluoride (B2F4)": {
+        "number": 43,
+        "formula": "B2F4",
         "density": 0.004057993216788089,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -554,6 +619,8 @@
         }
     },
     "Boron Fluoride (BF3)": {
+        "number": 44,
+        "formula": "BF3",
         "density": 0.002831466088198437,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -564,6 +631,8 @@
         }
     },
     "Boron Oxide": {
+        "number": 45,
+        "formula": "B2O3",
         "density": 1.812,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -574,6 +643,7 @@
         }
     },
     "Brain (ICRP)": {
+        "number": 46,
         "density": 1.03,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -595,6 +665,7 @@
         }
     },
     "Brass (typical composition)": {
+        "number": 47,
         "density": 8.07,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -608,6 +679,7 @@
         }
     },
     "Brick, Common Silica": {
+        "number": 48,
         "density": 1.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -621,6 +693,7 @@
         }
     },
     "Brick, Fire": {
+        "number": 49,
         "density": 2.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -636,6 +709,7 @@
         }
     },
     "Brick, Kaolin (white)": {
+        "number": 50,
         "density": 2.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -651,6 +725,7 @@
         }
     },
     "Bronze (typical composition)": {
+        "number": 51,
         "density": 8.4,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -668,6 +743,7 @@
         }
     },
     "C-552 Air-Equivalent Plastic": {
+        "number": 52,
         "density": 1.76,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -681,6 +757,8 @@
         }
     },
     "CELOTEX (Lignocellulosic Fiberboard)": {
+        "number": 53,
+        "formula": "C6H10O5",
         "density": 0.25,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -692,6 +770,7 @@
         }
     },
     "CLLB(Ce) - Cesium Lithium Lanthanum Bromide - 0.3 wt% Cerium doped": {
+        "number": 54,
         "density": 4.2,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -705,6 +784,8 @@
         }
     },
     "Cadmium": {
+        "number": 55,
+        "formula": "Cd",
         "density": 8.65,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -714,6 +795,8 @@
         }
     },
     "Cadmium Nitrate Tetrahydrate": {
+        "number": 56,
+        "formula": "CdN2O10H8",
         "density": 2.45,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -726,6 +809,8 @@
         }
     },
     "Cadmium Telluride": {
+        "number": 57,
+        "formula": "CdTe",
         "density": 6.2,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -736,6 +821,8 @@
         }
     },
     "Cadmium Tungstate (CWO)": {
+        "number": 58,
+        "formula": "CdWO4",
         "density": 7.9,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -747,6 +834,8 @@
         }
     },
     "Cadmium Zinc Telluride (CZT)": {
+        "number": 59,
+        "formula": "CdZnTe",
         "density": 5.78,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -758,6 +847,8 @@
         }
     },
     "Calcium Carbonate": {
+        "number": 60,
+        "formula": "CaCO3",
         "density": 2.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -769,6 +860,8 @@
         }
     },
     "Calcium Fluoride": {
+        "number": 61,
+        "formula": "CaF2",
         "density": 3.18,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -779,6 +872,8 @@
         }
     },
     "Calcium Oxide": {
+        "number": 62,
+        "formula": "CaO",
         "density": 3.3,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -789,6 +884,8 @@
         }
     },
     "Calcium Sulfate": {
+        "number": 63,
+        "formula": "CaSO4",
         "density": 2.96,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -800,6 +897,8 @@
         }
     },
     "Calcium Tungstate": {
+        "number": 64,
+        "formula": "CaWO4",
         "density": 7.9,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -811,6 +910,8 @@
         }
     },
     "Carbon Dioxide": {
+        "number": 65,
+        "formula": "CO2",
         "density": 0.00184212,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -821,6 +922,8 @@
         }
     },
     "Carbon Tetrachloride": {
+        "number": 66,
+        "formula": "CCl4",
         "density": 1.594,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -831,6 +934,7 @@
         }
     },
     "Carbon, Activated": {
+        "number": 67,
         "density": 0.45,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -841,6 +945,7 @@
         }
     },
     "Carbon, Amorphous": {
+        "number": 68,
         "density": 2,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -851,6 +956,7 @@
         }
     },
     "Carbon, Graphite (reactor grade)": {
+        "number": 69,
         "density": 1.7,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -861,6 +967,7 @@
         }
     },
     "Cat litter (clumping)": {
+        "number": 70,
         "density": 1.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -875,6 +982,7 @@
         }
     },
     "Cat litter (non-clumping)": {
+        "number": 71,
         "density": 0.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -892,6 +1000,8 @@
         }
     },
     "Cellulose": {
+        "number": 72,
+        "formula": "C6H10O5",
         "density": 1.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -903,6 +1013,7 @@
         }
     },
     "Cellulose Acetate": {
+        "number": 73,
         "density": 1.42,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -914,6 +1025,7 @@
         }
     },
     "Ceric Sulfate Dosimeter Solution": {
+        "number": 74,
         "density": 1.03,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -927,6 +1039,8 @@
         }
     },
     "Cerium Bromide": {
+        "number": 75,
+        "formula": "CeBr3(Ce)",
         "density": 5.2,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -937,6 +1051,8 @@
         }
     },
     "Cerium Fluoride": {
+        "number": 76,
+        "formula": "CeF3",
         "density": 6.16,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -947,6 +1063,7 @@
         }
     },
     "Cesium Iodide - 1 wt% Sodium doped": {
+        "number": 77,
         "density": 4.51,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -958,6 +1075,7 @@
         }
     },
     "Cesium Iodide - 1 wt% Thalium doped": {
+        "number": 78,
         "density": 4.51,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -969,6 +1087,8 @@
         }
     },
     "Cesium Lithium Yttrium Chloride (CLYC)": {
+        "number": 79,
+        "formula": "Cs2LiYCl6",
         "density": 3.31,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -981,6 +1101,8 @@
         }
     },
     "Cesium Lithium Yttrium Chloride (CLYC) with 95% Li6 Enrichment": {
+        "number": 80,
+        "formula": "Cs2LiYCl6",
         "density": 3.31,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -996,6 +1118,8 @@
         }
     },
     "Chromium": {
+        "number": 81,
+        "formula": "Cr",
         "density": 7.18,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1005,6 +1129,7 @@
         }
     },
     "Clay": {
+        "number": 82,
         "density": 2.2,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1024,6 +1149,7 @@
         }
     },
     "Coal, Anthracite": {
+        "number": 83,
         "density": 0.84,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1037,6 +1163,7 @@
         }
     },
     "Coal, Bituminous": {
+        "number": 84,
         "density": 0.75,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1050,6 +1177,7 @@
         }
     },
     "Coal, Lignite": {
+        "number": 85,
         "density": 0.75,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1063,6 +1191,7 @@
         }
     },
     "Concrete [Los Alamos (MCNP) Mix]": {
+        "number": 86,
         "density": 2.25,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1078,6 +1207,7 @@
         }
     },
     "Concrete, Barite (Type BA)": {
+        "number": 87,
         "density": 3.35,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1095,6 +1225,7 @@
         }
     },
     "Concrete, Barytes-Limonite": {
+        "number": 88,
         "density": 3.36,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1114,6 +1245,7 @@
         }
     },
     "Concrete, Boron Frits-baryte": {
+        "number": 89,
         "density": 3.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1137,6 +1269,7 @@
         }
     },
     "Concrete, Colemanite-baryte": {
+        "number": 90,
         "density": 3.2,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1157,6 +1290,7 @@
         }
     },
     "Concrete, Ferro-phosphorus": {
+        "number": 91,
         "density": 4.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1173,6 +1307,7 @@
         }
     },
     "Concrete, Hanford Dry": {
+        "number": 92,
         "density": 2.18,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1190,6 +1325,7 @@
         }
     },
     "Concrete, Hanford Wet": {
+        "number": 93,
         "density": 2.35,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1207,6 +1343,7 @@
         }
     },
     "Concrete, Iron-Portland": {
+        "number": 94,
         "density": 5.9,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1224,6 +1361,7 @@
         }
     },
     "Concrete, Iron-limonite": {
+        "number": 95,
         "density": 4.4,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1241,6 +1379,7 @@
         }
     },
     "Concrete, Limonite and steel": {
+        "number": 96,
         "density": 4.54,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1258,6 +1397,7 @@
         }
     },
     "Concrete, Luminite-Portland-colemanite-baryte": {
+        "number": 97,
         "density": 3.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1279,6 +1419,7 @@
         }
     },
     "Concrete, Luminite-colemanite-baryte": {
+        "number": 98,
         "density": 3.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1300,6 +1441,7 @@
         }
     },
     "Concrete, M-1": {
+        "number": 99,
         "density": 4.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1316,6 +1458,7 @@
         }
     },
     "Concrete, MO": {
+        "number": 100,
         "density": 5.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1330,6 +1473,7 @@
         }
     },
     "Concrete, Magnetite": {
+        "number": 101,
         "density": 3.53,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1350,6 +1494,7 @@
         }
     },
     "Concrete, Magnetite and steel": {
+        "number": 102,
         "density": 4.64,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1367,6 +1512,7 @@
         }
     },
     "Concrete, Magnuson's": {
+        "number": 103,
         "density": 2.147,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1389,6 +1535,7 @@
         }
     },
     "Concrete, Oak Ridge (ORNL)": {
+        "number": 104,
         "density": 2.2994,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1407,6 +1554,7 @@
         }
     },
     "Concrete, Ordinary (NBS 03)": {
+        "number": 105,
         "density": 2.35,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1425,6 +1573,7 @@
         }
     },
     "Concrete, Ordinary (NBS 04)": {
+        "number": 106,
         "density": 2.35,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1443,6 +1592,7 @@
         }
     },
     "Concrete, Ordinary (NIST)": {
+        "number": 107,
         "density": 2.3,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1461,6 +1611,7 @@
         }
     },
     "Concrete, Portland": {
+        "number": 108,
         "density": 2.3,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1479,6 +1630,7 @@
         }
     },
     "Concrete, Regulatory Concrete (developed for U.S. NRC)": {
+        "number": 109,
         "density": 2.3,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1494,6 +1646,7 @@
         }
     },
     "Concrete, Rocky Flats": {
+        "number": 110,
         "density": 2.321,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1515,6 +1668,7 @@
         }
     },
     "Concrete, Serpentine": {
+        "number": 111,
         "density": 2.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1534,6 +1688,8 @@
         }
     },
     "Copper": {
+        "number": 112,
+        "formula": "Cu",
         "density": 8.96,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1543,6 +1699,7 @@
         }
     },
     "Diatomaceous Earth": {
+        "number": 113,
         "density": 0.2563,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1560,6 +1717,8 @@
         }
     },
     "Diesel Fuel": {
+        "number": 114,
+        "formula": "C12H23",
         "density": 0.849,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1570,6 +1729,7 @@
         }
     },
     "Earth, Typical Western U.S.": {
+        "number": 115,
         "density": 1.52,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1582,6 +1742,7 @@
         }
     },
     "Earth, U.S. Average": {
+        "number": 116,
         "density": 1.52,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1600,6 +1761,8 @@
         }
     },
     "Ethane": {
+        "number": 117,
+        "formula": "C2H6",
         "density": 0.00125324,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1610,6 +1773,8 @@
         }
     },
     "Ethyl Acetate": {
+        "number": 118,
+        "formula": "C4H8O2",
         "density": 0.901,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1621,6 +1786,8 @@
         }
     },
     "Ethyl Alcohol": {
+        "number": 119,
+        "formula": "C2H6O",
         "density": 0.7893,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1632,6 +1799,8 @@
         }
     },
     "Ethylene": {
+        "number": 120,
+        "formula": "C2H4",
         "density": 0.00117497,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1642,6 +1811,8 @@
         }
     },
     "Ethylene Glycol": {
+        "number": 121,
+        "formula": "C2H6O2",
         "density": 1.114,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1653,6 +1824,8 @@
         }
     },
     "Explosive Compound, AN": {
+        "number": 122,
+        "formula": "N2H4O3",
         "density": 1.72,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1664,6 +1837,8 @@
         }
     },
     "Explosive Compound, EGDN": {
+        "number": 123,
+        "formula": "C2H4N2O6",
         "density": 1.49,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1676,6 +1851,8 @@
         }
     },
     "Explosive Compound, HMX": {
+        "number": 124,
+        "formula": "C4H8N8O8",
         "density": 1.91,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1688,6 +1865,7 @@
         }
     },
     "Explosive Compound, NC": {
+        "number": 125,
         "density": 1.49,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1700,6 +1878,8 @@
         }
     },
     "Explosive Compound, NG": {
+        "number": 126,
+        "formula": "C3H5N3O9",
         "density": 1.6,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1712,6 +1892,8 @@
         }
     },
     "Explosive Compound, PETN": {
+        "number": 127,
+        "formula": "C5H8N4O12",
         "density": 1.77,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1724,6 +1906,8 @@
         }
     },
     "Explosive Compound, RDX": {
+        "number": 128,
+        "formula": "C3H6N6O6",
         "density": 1.858,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1736,6 +1920,8 @@
         }
     },
     "Explosive Compound, TNT": {
+        "number": 129,
+        "formula": "C7H5N3O6",
         "density": 1.654,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1748,6 +1934,7 @@
         }
     },
     "Eye Lens (ICRP)": {
+        "number": 130,
         "density": 1.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1760,6 +1947,7 @@
         }
     },
     "Felt": {
+        "number": 131,
         "density": 0.185,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1772,6 +1960,8 @@
         }
     },
     "Ferric Oxide": {
+        "number": 132,
+        "formula": "Fe2O3",
         "density": 5.2,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1782,6 +1972,7 @@
         }
     },
     "Ferrous Sulfate Dosimeter Solution": {
+        "number": 133,
         "density": 1.024,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1797,6 +1988,7 @@
         }
     },
     "Fertilizer (Muriate of Potash)": {
+        "number": 134,
         "density": 1.121,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1814,6 +2006,7 @@
         }
     },
     "Fiberglass, Type C": {
+        "number": 135,
         "density": 2.54,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1831,6 +2024,7 @@
         }
     },
     "Fiberglass, Type E": {
+        "number": 136,
         "density": 2.57,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1850,6 +2044,7 @@
         }
     },
     "Fiberglass, Type R": {
+        "number": 137,
         "density": 2.52,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1863,6 +2058,8 @@
         }
     },
     "Freon-12": {
+        "number": 138,
+        "formula": "CF2Cl2",
         "density": 1.12,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1874,6 +2071,8 @@
         }
     },
     "Freon-12B2": {
+        "number": 139,
+        "formula": "CF2Br2",
         "density": 1.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1885,6 +2084,8 @@
         }
     },
     "Freon-13": {
+        "number": 140,
+        "formula": "CF3Cl",
         "density": 0.95,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1896,6 +2097,8 @@
         }
     },
     "Freon-13B1": {
+        "number": 141,
+        "formula": "CF3Br",
         "density": 1.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1907,6 +2110,8 @@
         }
     },
     "Freon-13I1": {
+        "number": 142,
+        "formula": "CF3I",
         "density": 1.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1918,6 +2123,8 @@
         }
     },
     "GAGG(CE)": {
+        "number": 143,
+        "formula": "Gd3Al2Ga3O12",
         "density": 6.63,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1930,6 +2137,8 @@
         }
     },
     "Gadolinium": {
+        "number": 144,
+        "formula": "Gd",
         "density": 7.9004,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1939,6 +2148,7 @@
         }
     },
     "Gadolinium Aluminum Galium Oxide - 0.5 atom% Cerium doped": {
+        "number": 145,
         "density": 6.6,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1952,6 +2162,8 @@
         }
     },
     "Gadolinium Oxysulfide": {
+        "number": 146,
+        "formula": "Gd2O2S",
         "density": 7.44,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1963,6 +2175,8 @@
         }
     },
     "Gadolinium Silicate (GSO)": {
+        "number": 147,
+        "formula": "Gd2SiO5",
         "density": 6.71,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1974,6 +2188,7 @@
         }
     },
     "Gafchromic Sensor (GS)": {
+        "number": 148,
         "density": 1.3,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1986,6 +2201,8 @@
         }
     },
     "Gallium Arsenide": {
+        "number": 149,
+        "formula": "GaAs",
         "density": 5.31,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1996,6 +2213,8 @@
         }
     },
     "Gasoline": {
+        "number": 150,
+        "formula": "C8H18",
         "density": 0.721,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2006,6 +2225,8 @@
         }
     },
     "Germanium, High Purity": {
+        "number": 151,
+        "formula": "Ge",
         "density": 5.323,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2015,6 +2236,7 @@
         }
     },
     "Glass Scintillator, Li Doped (GS1, GS2, GS3)": {
+        "number": 152,
         "density": 2.66,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2029,6 +2251,7 @@
         }
     },
     "Glass Scintillator, Li Doped (GS10, GS20, GS30)": {
+        "number": 153,
         "density": 2.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2043,6 +2266,7 @@
         }
     },
     "Glass Scintillator, Li Doped (GSF1, GSF2, and GSF3)": {
+        "number": 154,
         "density": 2.42,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2057,6 +2281,7 @@
         }
     },
     "Glass Scintillator, Li Doped (KG1, KG2, KG3)": {
+        "number": 155,
         "density": 2.42,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2069,6 +2294,7 @@
         }
     },
     "Glass, Borosilicate (Pyrex Glass)": {
+        "number": 156,
         "density": 2.23,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2083,6 +2309,7 @@
         }
     },
     "Glass, Foam": {
+        "number": 157,
         "density": 0.128,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2097,6 +2324,7 @@
         }
     },
     "Glass, Lead": {
+        "number": 158,
         "density": 6.22,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2110,6 +2338,7 @@
         }
     },
     "Glass, Plate": {
+        "number": 159,
         "density": 2.4,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2122,6 +2351,8 @@
         }
     },
     "Glycerol": {
+        "number": 160,
+        "formula": "C3H8O3",
         "density": 1.2613,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2133,6 +2364,8 @@
         }
     },
     "Gold": {
+        "number": 161,
+        "formula": "Au",
         "density": 19.32,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2142,6 +2375,8 @@
         }
     },
     "Gypsum (Plaster of Paris)": {
+        "number": 162,
+        "formula": "Ca1S1O6H4",
         "density": 2.32,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2154,6 +2389,8 @@
         }
     },
     "He-3 Proportional Gas": {
+        "number": 163,
+        "formula": "He",
         "density": 0.0001252645124733361,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2163,6 +2400,8 @@
         }
     },
     "He-4 Gas Detector": {
+        "number": 164,
+        "formula": "He",
         "density": 0.03,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2172,6 +2411,8 @@
         }
     },
     "Helium, Natural": {
+        "number": 165,
+        "formula": "He",
         "density": 0.000166322,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2181,6 +2422,8 @@
         }
     },
     "Hydrogen": {
+        "number": 166,
+        "formula": "H2",
         "density": 8.3748e-05,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2190,6 +2433,7 @@
         }
     },
     "Incoloy Alloy 800": {
+        "number": 167,
         "density": 7.94,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2208,6 +2452,7 @@
         }
     },
     "Inconel Alloy 600": {
+        "number": 168,
         "density": 8.47,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2224,6 +2469,7 @@
         }
     },
     "Inconel Alloy 625": {
+        "number": 169,
         "density": 8.44,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2245,6 +2491,7 @@
         }
     },
     "Inconel Alloy 718": {
+        "number": 170,
         "density": 8.19,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2268,6 +2515,8 @@
         }
     },
     "Indium": {
+        "number": 171,
+        "formula": "In",
         "density": 7.31,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2277,6 +2526,8 @@
         }
     },
     "Iron": {
+        "number": 172,
+        "formula": "Fe",
         "density": 7.874,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2286,6 +2537,8 @@
         }
     },
     "Iron Boride (Fe2B)": {
+        "number": 173,
+        "formula": "Fe2B",
         "density": 7.3,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2296,6 +2549,8 @@
         }
     },
     "Iron Boride (FeB)": {
+        "number": 174,
+        "formula": "FeB",
         "density": 7.15,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2306,6 +2561,7 @@
         }
     },
     "Iron, Armco Ingot": {
+        "number": 175,
         "density": 7.866,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2320,6 +2576,7 @@
         }
     },
     "Iron, Cast (gray)": {
+        "number": 176,
         "density": 7.15,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2334,6 +2591,7 @@
         }
     },
     "Iron, Wrought (Byers No.1)": {
+        "number": 177,
         "density": 7.7,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2348,6 +2606,7 @@
         }
     },
     "Kaowool": {
+        "number": 178,
         "density": 0.096,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2363,6 +2622,7 @@
         }
     },
     "Kapton Polyimide Film": {
+        "number": 179,
         "density": 1.42,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2375,6 +2635,7 @@
         }
     },
     "Kennertium": {
+        "number": 180,
         "density": 16.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2386,6 +2647,8 @@
         }
     },
     "Kernite": {
+        "number": 181,
+        "formula": "Na2B4O11H8",
         "density": 1.95,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2398,6 +2661,8 @@
         }
     },
     "Kerosene": {
+        "number": 182,
+        "formula": "C14H30",
         "density": 0.819,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2408,6 +2673,8 @@
         }
     },
     "Krypton": {
+        "number": 183,
+        "formula": "Kr",
         "density": 0.00347832,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2417,6 +2684,8 @@
         }
     },
     "Kynar": {
+        "number": 184,
+        "formula": "H2C2F2",
         "density": 1.79,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2428,6 +2697,7 @@
         }
     },
     "Lanthanum Bromide - 0.5 wt% Cerium doped": {
+        "number": 185,
         "density": 5.08,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2439,6 +2709,7 @@
         }
     },
     "Lanthanum Bromide - 10 wt% Cerium and 0.10 wt% Strontium doped": {
+        "number": 186,
         "density": 5.08,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2451,6 +2722,7 @@
         }
     },
     "Lanthanum Bromide - 10 wt% Cerium doped": {
+        "number": 187,
         "density": 5.08,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2462,6 +2734,7 @@
         }
     },
     "Lanthanum Bromide - 5 wt% Cerium doped": {
+        "number": 188,
         "density": 5.08,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2473,6 +2746,8 @@
         }
     },
     "Lead": {
+        "number": 189,
+        "formula": "Pb",
         "density": 11.35,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2482,6 +2757,8 @@
         }
     },
     "Lead Iodide": {
+        "number": 190,
+        "formula": "PbI2",
         "density": 6.16,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2492,6 +2769,8 @@
         }
     },
     "Lead Tungstate (PWO)": {
+        "number": 191,
+        "formula": "PbWO4",
         "density": 8.24,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2503,6 +2782,8 @@
         }
     },
     "Lithium": {
+        "number": 192,
+        "formula": "Li",
         "density": 0.534,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2512,6 +2793,8 @@
         }
     },
     "Lithium Amide": {
+        "number": 193,
+        "formula": "LiNH2",
         "density": 1.178,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2523,6 +2806,8 @@
         }
     },
     "Lithium Fluoride": {
+        "number": 194,
+        "formula": "LiF",
         "density": 2.635,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2533,6 +2818,8 @@
         }
     },
     "Lithium Gadolinium Borate (LGB)": {
+        "number": 195,
+        "formula": "Li6GdB3O9",
         "density": 3.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2547,6 +2834,8 @@
         }
     },
     "Lithium Hydride": {
+        "number": 196,
+        "formula": "LiH",
         "density": 0.82,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2557,6 +2846,8 @@
         }
     },
     "Lithium Iodide (high density)": {
+        "number": 197,
+        "formula": "LiI",
         "density": 4.08,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2567,6 +2858,8 @@
         }
     },
     "Lithium Iodide (low density)": {
+        "number": 198,
+        "formula": "LiI",
         "density": 3.494,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2577,6 +2870,8 @@
         }
     },
     "Lithium Oxide": {
+        "number": 199,
+        "formula": "Li2O",
         "density": 2.013,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2587,6 +2882,8 @@
         }
     },
     "Lithium Tetraborate": {
+        "number": 200,
+        "formula": "Li2B4O7",
         "density": 2.44,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2598,6 +2895,8 @@
         }
     },
     "Lucite": {
+        "number": 201,
+        "formula": "C5O2H8",
         "density": 1.19,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2609,6 +2908,8 @@
         }
     },
     "Lutetium Aluminum Garnet (LuAG)": {
+        "number": 202,
+        "formula": "Al5Lu3O12",
         "density": 6.73,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2620,6 +2921,8 @@
         }
     },
     "Lutetium Iodide": {
+        "number": 203,
+        "formula": "LuI3",
         "density": 5.6,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2630,6 +2933,8 @@
         }
     },
     "Lutetium Orthoaluminate (LuAP)": {
+        "number": 204,
+        "formula": "LuAlO3",
         "density": 8.4,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2641,6 +2946,8 @@
         }
     },
     "Lutetium Oxyorthosilicate (LSO)": {
+        "number": 205,
+        "formula": "Lu2SiO5",
         "density": 7.4,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2652,6 +2959,7 @@
         }
     },
     "Lutetium Yttrium OxyorthoSilicate: 0.5 atom% Cerium (LYSO)": {
+        "number": 206,
         "density": 7.25,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2665,6 +2973,8 @@
         }
     },
     "Magnesium": {
+        "number": 207,
+        "formula": "Mg",
         "density": 1.74,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2674,6 +2984,8 @@
         }
     },
     "Magnesium Oxide": {
+        "number": 208,
+        "formula": "MgO",
         "density": 3.58,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2684,6 +2996,8 @@
         }
     },
     "Magnesium Tetraborate": {
+        "number": 209,
+        "formula": "MgB4O7",
         "density": 2.53,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2695,6 +3009,8 @@
         }
     },
     "Masonite": {
+        "number": 210,
+        "formula": "C6H10O5",
         "density": 1.3,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2706,6 +3022,8 @@
         }
     },
     "Melamine": {
+        "number": 211,
+        "formula": "C3H6N6",
         "density": 1.573,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2717,6 +3035,8 @@
         }
     },
     "Melamine Formaldehyde": {
+        "number": 212,
+        "formula": "C5H7N6",
         "density": 1.35,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2728,6 +3048,8 @@
         }
     },
     "Mercuric Iodide": {
+        "number": 213,
+        "formula": "HgI2",
         "density": 6.36,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2738,6 +3060,8 @@
         }
     },
     "Mercury": {
+        "number": 214,
+        "formula": "Hg",
         "density": 13.546,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2747,6 +3071,8 @@
         }
     },
     "Methane": {
+        "number": 215,
+        "formula": "CH4",
         "density": 0.000667151,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2757,6 +3083,8 @@
         }
     },
     "Methanol": {
+        "number": 216,
+        "formula": "CH4O",
         "density": 0.7914,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2768,6 +3096,8 @@
         }
     },
     "Methylene Chloride": {
+        "number": 217,
+        "formula": "CH2Cl2",
         "density": 1.3266,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2779,6 +3109,8 @@
         }
     },
     "Molybdenum": {
+        "number": 218,
+        "formula": "Mo",
         "density": 10.22,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2788,6 +3120,8 @@
         }
     },
     "Monosodium Titanate, MST": {
+        "number": 219,
+        "formula": "NaTi2O5H",
         "density": 1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2800,6 +3134,7 @@
         }
     },
     "Mortar": {
+        "number": 220,
         "density": 1.97,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2816,6 +3151,7 @@
         }
     },
     "Muscle Equivalent-Liquid, with sucrose": {
+        "number": 221,
         "density": 1.11,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2828,6 +3164,7 @@
         }
     },
     "Muscle Equivalent-Liquid, without sucrose": {
+        "number": 222,
         "density": 1.07,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2840,6 +3177,7 @@
         }
     },
     "Muscle, Skeletal": {
+        "number": 223,
         "density": 1.04,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2861,6 +3199,7 @@
         }
     },
     "Muscle, Striated": {
+        "number": 224,
         "density": 1.04,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2878,6 +3217,8 @@
         }
     },
     "NE-213 Equivalent": {
+        "number": 225,
+        "formula": "C8H10",
         "density": 0.874,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2888,6 +3229,8 @@
         }
     },
     "Neon": {
+        "number": 226,
+        "formula": "Ne",
         "density": 0.000838505,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2897,6 +3240,8 @@
         }
     },
     "Nickel": {
+        "number": 227,
+        "formula": "Ni",
         "density": 8.902,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2906,6 +3251,8 @@
         }
     },
     "Niobium": {
+        "number": 228,
+        "formula": "Nb",
         "density": 8.57,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2915,6 +3262,8 @@
         }
     },
     "Nitrogen": {
+        "number": 229,
+        "formula": "N2",
         "density": 0.00116528,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2924,6 +3273,7 @@
         }
     },
     "Nylon, Dupont ELVAmide 8062": {
+        "number": 230,
         "density": 1.08,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2936,6 +3286,8 @@
         }
     },
     "Nylon, Type 11 (Rilsan)": {
+        "number": 231,
+        "formula": "C11H21NO",
         "density": 1.425,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2948,6 +3300,8 @@
         }
     },
     "Nylon, Type 6 and Type 6/6": {
+        "number": 232,
+        "formula": "C6H11NO",
         "density": 1.14,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2960,6 +3314,8 @@
         }
     },
     "Nylon, Type 6/10": {
+        "number": 233,
+        "formula": "C8H15NO",
         "density": 1.14,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2972,6 +3328,7 @@
         }
     },
     "Oil, Crude (Heavy, Cold Lake, Canada)": {
+        "number": 234,
         "density": 0.97,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2985,6 +3342,7 @@
         }
     },
     "Oil, Crude (Heavy, Mexican)": {
+        "number": 235,
         "density": 0.975,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2996,6 +3354,7 @@
         }
     },
     "Oil, Crude (Heavy, Qayarah, Iraq)": {
+        "number": 236,
         "density": 0.97,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3008,6 +3367,7 @@
         }
     },
     "Oil, Crude (Light, Texas)": {
+        "number": 237,
         "density": 0.875,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3020,6 +3380,7 @@
         }
     },
     "Oil, Fuel (Calif.)": {
+        "number": 238,
         "density": 0.955,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3031,6 +3392,8 @@
         }
     },
     "Oil, Hydraulic": {
+        "number": 239,
+        "formula": "C40H33O4Cl6P",
         "density": 0.871,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3044,6 +3407,8 @@
         }
     },
     "Oil, Lard": {
+        "number": 240,
+        "formula": "C10H18O",
         "density": 0.915,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3055,6 +3420,8 @@
         }
     },
     "Oxygen": {
+        "number": 241,
+        "formula": "O2",
         "density": 0.00133151,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3064,6 +3431,7 @@
         }
     },
     "P-10 gas": {
+        "number": 242,
         "density": 0.0015613061961732106,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3075,6 +3443,7 @@
         }
     },
     "P-5 gas": {
+        "number": 243,
         "density": 0.0016109952348326373,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3086,6 +3455,8 @@
         }
     },
     "P-terphenyl": {
+        "number": 244,
+        "formula": "C18H14",
         "density": 1.28,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3096,6 +3467,8 @@
         }
     },
     "Palladium": {
+        "number": 245,
+        "formula": "Pd",
         "density": 12.02,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3105,6 +3478,8 @@
         }
     },
     "Paper, News print": {
+        "number": 246,
+        "formula": "C6H10O5",
         "density": 0.65,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3116,6 +3491,8 @@
         }
     },
     "Paper, glossy": {
+        "number": 247,
+        "formula": "C6H10O5",
         "density": 1.135,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3127,6 +3504,8 @@
         }
     },
     "Paper, printer": {
+        "number": 248,
+        "formula": "C6H10O5",
         "density": 0.69,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3138,6 +3517,7 @@
         }
     },
     "Photographic Emulsion, Gel in": {
+        "number": 249,
         "density": 1.2914,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3151,6 +3531,7 @@
         }
     },
     "Photographic Emulsion, Kodak Type AA": {
+        "number": 250,
         "density": 2.2,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3165,6 +3546,7 @@
         }
     },
     "Photographic Emulsion, Standard Nuclear": {
+        "number": 251,
         "density": 3.815,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3181,6 +3563,8 @@
         }
     },
     "Platinum": {
+        "number": 252,
+        "formula": "Pt",
         "density": 21.45,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3190,6 +3574,8 @@
         }
     },
     "Plutonium Bromide": {
+        "number": 253,
+        "formula": "PuBr3",
         "density": 6.75,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3206,6 +3592,8 @@
         }
     },
     "Plutonium Carbide": {
+        "number": 254,
+        "formula": "PuC",
         "density": 13.6,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3222,6 +3610,8 @@
         }
     },
     "Plutonium Chloride": {
+        "number": 255,
+        "formula": "PuCl3",
         "density": 5.71,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3238,6 +3628,8 @@
         }
     },
     "Plutonium Dioxide": {
+        "number": 256,
+        "formula": "PuO2",
         "density": 11.46,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3254,6 +3646,8 @@
         }
     },
     "Plutonium Fluoride (PuF3)": {
+        "number": 257,
+        "formula": "PuF3",
         "density": 9.33,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3270,6 +3664,8 @@
         }
     },
     "Plutonium Fluoride (PuF4)": {
+        "number": 258,
+        "formula": "PuF4",
         "density": 7.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3286,6 +3682,8 @@
         }
     },
     "Plutonium Fluoride (PuF6)": {
+        "number": 259,
+        "formula": "PuF6",
         "density": 5.08,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3302,6 +3700,8 @@
         }
     },
     "Plutonium Iodide": {
+        "number": 260,
+        "formula": "PuI3",
         "density": 6.92,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3318,6 +3718,8 @@
         }
     },
     "Plutonium Nitrate": {
+        "number": 261,
+        "formula": "PuN4O12",
         "density": 2.447,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3335,6 +3737,8 @@
         }
     },
     "Plutonium Nitride": {
+        "number": 262,
+        "formula": "PuN",
         "density": 14.25,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3351,6 +3755,8 @@
         }
     },
     "Plutonium Oxide (Pu2O3)": {
+        "number": 263,
+        "formula": "Pu2O3",
         "density": 10.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3367,6 +3773,8 @@
         }
     },
     "Plutonium Oxide (PuO)": {
+        "number": 264,
+        "formula": "PuO",
         "density": 14,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3383,6 +3791,7 @@
         }
     },
     "Plutonium, Aged WGPu (A: 4-7% Pu240)": {
+        "number": 265,
         "density": 19.84,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3397,6 +3806,7 @@
         }
     },
     "Plutonium, Aged WGPu (B: 10-13% Pu240)": {
+        "number": 266,
         "density": 19.84,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3411,6 +3821,7 @@
         }
     },
     "Plutonium, Aged WGPu (C: 16-19% Pu240)": {
+        "number": 267,
         "density": 19.84,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3425,6 +3836,8 @@
         }
     },
     "Plutonium, DOE 3013 WGPu": {
+        "number": 268,
+        "formula": "Pu",
         "density": 19.84,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3438,6 +3851,8 @@
         }
     },
     "Plutonium, Fuel Grade": {
+        "number": 269,
+        "formula": "Pu",
         "density": 19.84,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3451,6 +3866,8 @@
         }
     },
     "Plutonium, Power Grade": {
+        "number": 270,
+        "formula": "Pu",
         "density": 19.84,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3464,6 +3881,7 @@
         }
     },
     "Plutonium, Shefelbine WGPu": {
+        "number": 271,
         "density": 19.84,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3478,6 +3896,8 @@
         }
     },
     "Polycarbonate": {
+        "number": 272,
+        "formula": "C16H14O3",
         "density": 1.2,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3489,6 +3909,8 @@
         }
     },
     "Polyethylene Terephthalate (PET)": {
+        "number": 273,
+        "formula": "C10H8O4",
         "density": 1.38,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3500,6 +3922,7 @@
         }
     },
     "Polyethylene, Borated": {
+        "number": 274,
         "density": 1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3511,6 +3934,8 @@
         }
     },
     "Polyethylene, Non-borated": {
+        "number": 275,
+        "formula": "C2H4",
         "density": 0.93,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3521,6 +3946,8 @@
         }
     },
     "Polyisocyanurate (PIR)": {
+        "number": 276,
+        "formula": "C15H10N2O2",
         "density": 0.0482,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3533,6 +3960,8 @@
         }
     },
     "Polypropylene (PP)": {
+        "number": 277,
+        "formula": "C3H6",
         "density": 0.9,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3543,6 +3972,8 @@
         }
     },
     "Polystyrene (PS)": {
+        "number": 278,
+        "formula": "C8H8",
         "density": 1.06,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3553,6 +3984,8 @@
         }
     },
     "Polytetrafluoroethylene (PTFE)": {
+        "number": 279,
+        "formula": "C2F4",
         "density": 2.25,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3563,6 +3996,7 @@
         }
     },
     "Polyurethane Foam (PUR)": {
+        "number": 280,
         "density": 0.021,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3575,6 +4009,8 @@
         }
     },
     "Polyvinyl Acetate (PVA)": {
+        "number": 281,
+        "formula": "C4H6O2",
         "density": 1.19,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3586,6 +4022,8 @@
         }
     },
     "Polyvinyl Chloride (PVC)": {
+        "number": 282,
+        "formula": "C2H3Cl",
         "density": 1.406,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3597,6 +4035,8 @@
         }
     },
     "Polyvinyl Toluene (PVT)": {
+        "number": 283,
+        "formula": "C9H10",
         "density": 1.032,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3607,6 +4047,8 @@
         }
     },
     "Polyvinylidene Chloride (PVDC)": {
+        "number": 284,
+        "formula": "C2H2Cl2",
         "density": 1.7,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3618,6 +4060,8 @@
         }
     },
     "Potassium Aluminum Silicate": {
+        "number": 285,
+        "formula": "KAlSi3O8",
         "density": 1.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3630,6 +4074,8 @@
         }
     },
     "Potassium Iodide": {
+        "number": 286,
+        "formula": "KI",
         "density": 3.13,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3640,6 +4086,8 @@
         }
     },
     "Potassium Oxide": {
+        "number": 287,
+        "formula": "K2O",
         "density": 2.32,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3650,6 +4098,8 @@
         }
     },
     "Propane (gas)": {
+        "number": 288,
+        "formula": "C3H8",
         "density": 0.00187939,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3660,6 +4110,8 @@
         }
     },
     "Propane (liquid)": {
+        "number": 289,
+        "formula": "C3H8",
         "density": 0.43,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3670,6 +4122,8 @@
         }
     },
     "Quartz": {
+        "number": 290,
+        "formula": "SiO2",
         "density": 2.62,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3680,6 +4134,8 @@
         }
     },
     "Quartz Glass": {
+        "number": 291,
+        "formula": "SiO2",
         "density": 2.2,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3690,6 +4146,7 @@
         }
     },
     "Radiochromic Dye Film, Nylon Base (RDF: NB)": {
+        "number": 292,
         "density": 1.08,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3702,6 +4159,8 @@
         }
     },
     "Rayon": {
+        "number": 293,
+        "formula": "C6H10O5",
         "density": 1.16,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3713,6 +4172,7 @@
         }
     },
     "Rock (Average of 5 types)": {
+        "number": 294,
         "density": 2.662,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3735,6 +4195,7 @@
         }
     },
     "Rock, Basalt": {
+        "number": 295,
         "density": 3.01,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3754,6 +4215,7 @@
         }
     },
     "Rock, Granite": {
+        "number": 296,
         "density": 2.69,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3773,6 +4235,7 @@
         }
     },
     "Rock, Limestone": {
+        "number": 297,
         "density": 2.6,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3785,6 +4248,7 @@
         }
     },
     "Rock, Sandstone": {
+        "number": 298,
         "density": 2.37,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3805,6 +4269,7 @@
         }
     },
     "Rock, Shale": {
+        "number": 299,
         "density": 2.6,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3827,6 +4292,8 @@
         }
     },
     "Rubber, Butyl": {
+        "number": 300,
+        "formula": "C4H8",
         "density": 0.92,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3837,6 +4304,8 @@
         }
     },
     "Rubber, Natural": {
+        "number": 301,
+        "formula": "C5H8",
         "density": 0.92,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3847,6 +4316,8 @@
         }
     },
     "Rubber, Neoprene": {
+        "number": 302,
+        "formula": "C4H5Cl",
         "density": 1.23,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3858,6 +4329,7 @@
         }
     },
     "Rubber, Silicon": {
+        "number": 303,
         "density": 1.0185,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3870,6 +4342,7 @@
         }
     },
     "Salt Water (T=0 C)": {
+        "number": 304,
         "density": 1.2098648484824486,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3882,6 +4355,7 @@
         }
     },
     "Salt Water (T=20 C)": {
+        "number": 305,
         "density": 1.0223941310230285,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3894,6 +4368,7 @@
         }
     },
     "Sand": {
+        "number": 306,
         "density": 1.7,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3911,6 +4386,7 @@
         }
     },
     "Sea Water, Simple Artificial": {
+        "number": 307,
         "density": 1.023343,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3927,6 +4403,7 @@
         }
     },
     "Sea Water, Standard": {
+        "number": 308,
         "density": 1.023343,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3948,6 +4425,8 @@
         }
     },
     "Sepiolite": {
+        "number": 309,
+        "formula": "Mg4Si6O23H14",
         "density": 2.14,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3960,6 +4439,7 @@
         }
     },
     "Silciate Yttrium - 0.5 atom% Cerium": {
+        "number": 310,
         "density": 4.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3972,6 +4452,8 @@
         }
     },
     "Silicon": {
+        "number": 311,
+        "formula": "Si",
         "density": 2.33,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3981,6 +4463,8 @@
         }
     },
     "Silicon Carbide (hexagonal)": {
+        "number": 312,
+        "formula": "SiC",
         "density": 3.21,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -3991,6 +4475,8 @@
         }
     },
     "Silicon Dioxide (Alpha-quartz)": {
+        "number": 313,
+        "formula": "SiO2",
         "density": 2.648,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4001,6 +4487,8 @@
         }
     },
     "Silicon Dioxide (Silica)": {
+        "number": 314,
+        "formula": "SiO2",
         "density": 2.32,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4011,6 +4499,8 @@
         }
     },
     "Silver": {
+        "number": 315,
+        "formula": "Ag",
         "density": 10.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4020,6 +4510,7 @@
         }
     },
     "Skin (ICRP)": {
+        "number": 316,
         "density": 1.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4041,6 +4532,8 @@
         }
     },
     "Sodium": {
+        "number": 317,
+        "formula": "Na",
         "density": 0.971,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4050,6 +4543,8 @@
         }
     },
     "Sodium Bismuth Tungstate (NBWO)": {
+        "number": 318,
+        "formula": "NaBiW2O8",
         "density": 7.57,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4062,6 +4557,8 @@
         }
     },
     "Sodium Chloride": {
+        "number": 319,
+        "formula": "NaCl",
         "density": 2.17,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4072,6 +4569,7 @@
         }
     },
     "Sodium Iodide - 0.2 wt% Thalium Doped": {
+        "number": 320,
         "density": 3.667,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4083,6 +4581,7 @@
         }
     },
     "Sodium Iodide with 0.8 wt% Lithium - 0.10 wt% Thalium doped": {
+        "number": 321,
         "density": 3.66,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4098,6 +4597,8 @@
         }
     },
     "Sodium Nitrate": {
+        "number": 322,
+        "formula": "NaNO3",
         "density": 2.261,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4109,6 +4610,8 @@
         }
     },
     "Sodium Oxide": {
+        "number": 323,
+        "formula": "Na2O",
         "density": 2.27,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4119,6 +4622,7 @@
         }
     },
     "Steel, Boron Stainless": {
+        "number": 324,
         "density": 7.87,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4138,6 +4642,7 @@
         }
     },
     "Steel, HT9 Stainless": {
+        "number": 325,
         "density": 7.874,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4160,6 +4665,7 @@
         }
     },
     "Steel, High Carbon (1095)": {
+        "number": 326,
         "density": 7.872,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4173,6 +4679,7 @@
         }
     },
     "Steel, Low Carbon (1008)": {
+        "number": 327,
         "density": 7.872,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4186,6 +4693,7 @@
         }
     },
     "Steel, Medium Carbon (1045)": {
+        "number": 328,
         "density": 7.872,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4199,6 +4707,7 @@
         }
     },
     "Steel, Stainless 202": {
+        "number": 329,
         "density": 7.86,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4216,6 +4725,7 @@
         }
     },
     "Steel, Stainless 302": {
+        "number": 330,
         "density": 7.86,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4233,6 +4743,7 @@
         }
     },
     "Steel, Stainless 304": {
+        "number": 331,
         "density": 8.03,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4249,6 +4760,7 @@
         }
     },
     "Steel, Stainless 304L": {
+        "number": 332,
         "density": 8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4265,6 +4777,7 @@
         }
     },
     "Steel, Stainless 316": {
+        "number": 333,
         "density": 8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4282,6 +4795,7 @@
         }
     },
     "Steel, Stainless 316L": {
+        "number": 334,
         "density": 8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4299,6 +4813,7 @@
         }
     },
     "Steel, Stainless 321": {
+        "number": 335,
         "density": 8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4315,6 +4830,7 @@
         }
     },
     "Steel, Stainless 347": {
+        "number": 336,
         "density": 8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4332,6 +4848,7 @@
         }
     },
     "Steel, Stainless 409": {
+        "number": 337,
         "density": 7.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4351,6 +4868,7 @@
         }
     },
     "Steel, Stainless 440A": {
+        "number": 338,
         "density": 7.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4367,6 +4885,7 @@
         }
     },
     "Steel, Stainless 440B": {
+        "number": 339,
         "density": 7.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4383,6 +4902,7 @@
         }
     },
     "Steel, Stainless 440C": {
+        "number": 340,
         "density": 7.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4399,6 +4919,8 @@
         }
     },
     "Sterotex": {
+        "number": 341,
+        "formula": "C57O6H110",
         "density": 0.862,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4410,6 +4932,8 @@
         }
     },
     "Stilbene (trans-stilbene isomer)": {
+        "number": 342,
+        "formula": "C14H12",
         "density": 0.9707,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4420,6 +4944,7 @@
         }
     },
     "Strontium Iodide - 2.5 atom% Europium doped": {
+        "number": 343,
         "density": 4.59,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4431,6 +4956,8 @@
         }
     },
     "Sulfuric acid": {
+        "number": 344,
+        "formula": "H2SO4",
         "density": 1.84,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4442,6 +4969,8 @@
         }
     },
     "Sulphur": {
+        "number": 345,
+        "formula": "S",
         "density": 2,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4451,6 +4980,8 @@
         }
     },
     "TLYC": {
+        "number": 346,
+        "formula": "Tl2LiYCl6",
         "density": 4.58,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4463,6 +4994,8 @@
         }
     },
     "Tantalum": {
+        "number": 347,
+        "formula": "Ta",
         "density": 16.654,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4472,6 +5005,8 @@
         }
     },
     "Thorium": {
+        "number": 348,
+        "formula": "Th",
         "density": 11.72,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4481,6 +5016,8 @@
         }
     },
     "Thorium Dioxide": {
+        "number": 349,
+        "formula": "ThO2",
         "density": 9.7,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4491,6 +5028,8 @@
         }
     },
     "Tin": {
+        "number": 350,
+        "formula": "Sn",
         "density": 7.31,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4500,6 +5039,7 @@
         }
     },
     "Tissue Equivalent, MS20": {
+        "number": 351,
         "density": 1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4514,6 +5054,7 @@
         }
     },
     "Tissue Equivalent-Gas, methane based (TEG: MB)": {
+        "number": 352,
         "density": 0.00106409,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4526,6 +5067,7 @@
         }
     },
     "Tissue Equivalent-Gas, propane based (TEG: PB)": {
+        "number": 353,
         "density": 0.00182628,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4538,6 +5080,7 @@
         }
     },
     "Tissue, Adipose (ICRP)": {
+        "number": 354,
         "density": 0.92,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4559,6 +5102,7 @@
         }
     },
     "Tissue, Breast": {
+        "number": 355,
         "density": 1.02,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4575,6 +5119,7 @@
         }
     },
     "Tissue, Lung (ICRP)": {
+        "number": 356,
         "density": 1.05,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4596,6 +5141,7 @@
         }
     },
     "Tissue, Ovary": {
+        "number": 357,
         "density": 1.05,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4613,6 +5159,7 @@
         }
     },
     "Tissue, Soft (ICRP)": {
+        "number": 358,
         "density": 1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4634,6 +5181,7 @@
         }
     },
     "Tissue, Soft (ICRU four component)": {
+        "number": 359,
         "density": 1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4646,6 +5194,7 @@
         }
     },
     "Tissue, Testes (ICRP)": {
+        "number": 360,
         "density": 1.04,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4667,6 +5216,7 @@
         }
     },
     "Tissue, Testis (ICRU)": {
+        "number": 361,
         "density": 1.04,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4684,6 +5234,8 @@
         }
     },
     "Titanium": {
+        "number": 362,
+        "formula": "Ti",
         "density": 4.54,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4693,6 +5245,8 @@
         }
     },
     "Titanium Dioxide": {
+        "number": 363,
+        "formula": "TiO2",
         "density": 4.26,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4703,6 +5257,8 @@
         }
     },
     "Titanium Hydride": {
+        "number": 364,
+        "formula": "TiH2",
         "density": 3.75,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4713,6 +5269,7 @@
         }
     },
     "Titanium alloy, grade 5": {
+        "number": 365,
         "density": 4.43,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4729,6 +5286,8 @@
         }
     },
     "Toluene": {
+        "number": 366,
+        "formula": "C7H8",
         "density": 0.8669,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4739,6 +5298,8 @@
         }
     },
     "Tributyl Borate": {
+        "number": 367,
+        "formula": "BO3C12H27",
         "density": 0.8567,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4751,6 +5312,8 @@
         }
     },
     "Tributyl Phosphate (TBP)": {
+        "number": 368,
+        "formula": "C12H27PO4",
         "density": 0.978,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4763,6 +5326,8 @@
         }
     },
     "Tungsten": {
+        "number": 369,
+        "formula": "W",
         "density": 19.3,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4772,6 +5337,8 @@
         }
     },
     "Uranium Carbide": {
+        "number": 370,
+        "formula": "UC",
         "density": 13.63,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4787,6 +5354,8 @@
         }
     },
     "Uranium Dicarbide": {
+        "number": 371,
+        "formula": "UC2",
         "density": 11.28,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4802,6 +5371,8 @@
         }
     },
     "Uranium Dioxide": {
+        "number": 372,
+        "formula": "UO2",
         "density": 10.96,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4817,6 +5388,8 @@
         }
     },
     "Uranium Hexafluoride": {
+        "number": 373,
+        "formula": "UF6",
         "density": 5.09,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4832,6 +5405,8 @@
         }
     },
     "Uranium Hydride": {
+        "number": 374,
+        "formula": "UH3",
         "density": 11.1,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4847,6 +5422,8 @@
         }
     },
     "Uranium Nitride": {
+        "number": 375,
+        "formula": "UN",
         "density": 14.31,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4862,6 +5439,8 @@
         }
     },
     "Uranium Oxide": {
+        "number": 376,
+        "formula": "U3O8",
         "density": 8.38,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4877,6 +5456,8 @@
         }
     },
     "Uranium Tetrafluoride": {
+        "number": 377,
+        "formula": "UF4",
         "density": 6.7,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4892,6 +5473,8 @@
         }
     },
     "Uranium Trioxide": {
+        "number": 378,
+        "formula": "UO3",
         "density": 7.29,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4907,6 +5490,8 @@
         }
     },
     "Uranium, Depleted, Typical": {
+        "number": 379,
+        "formula": "U",
         "density": 18.951157,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4918,6 +5503,8 @@
         }
     },
     "Uranium, Enriched, Typical Commercial": {
+        "number": 380,
+        "formula": "U",
         "density": 18.944492296569006,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4929,6 +5516,8 @@
         }
     },
     "Uranium, HEU, Health Physics Society": {
+        "number": 381,
+        "formula": "U",
         "density": 18.724867588072136,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4941,6 +5530,8 @@
         }
     },
     "Uranium, HEU, Russian Average": {
+        "number": 382,
+        "formula": "U",
         "density": 18.732853958893422,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4953,6 +5544,8 @@
         }
     },
     "Uranium, HEU, US Average": {
+        "number": 383,
+        "formula": "U",
         "density": 18.72476046627714,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4965,6 +5558,8 @@
         }
     },
     "Uranium, Low Enriched (LEU)": {
+        "number": 384,
+        "formula": "U",
         "density": 18.944385522215608,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4977,6 +5572,8 @@
         }
     },
     "Uranium, Natural (NU)": {
+        "number": 385,
+        "formula": "U",
         "density": 18.95,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4986,6 +5583,7 @@
         }
     },
     "Uranium-Plutonium, Mixed Oxide (MOX)": {
+        "number": 386,
         "density": 11,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5006,6 +5604,8 @@
         }
     },
     "Uranyl Fluoride": {
+        "number": 387,
+        "formula": "UO2F2",
         "density": 6.37,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5022,6 +5622,8 @@
         }
     },
     "Uranyl Nitrate": {
+        "number": 388,
+        "formula": "UN2O8",
         "density": 2.81,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5038,6 +5640,7 @@
         }
     },
     "Vermiculite, Exfoliated": {
+        "number": 389,
         "density": 0.085,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5055,6 +5658,7 @@
         }
     },
     "Viton Fluoroelastomer": {
+        "number": 390,
         "density": 1.8,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5066,6 +5670,8 @@
         }
     },
     "Water, Heavy": {
+        "number": 391,
+        "formula": "H2O",
         "density": 1.1044,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5078,6 +5684,8 @@
         }
     },
     "Water, Liquid": {
+        "number": 392,
+        "formula": "H2O",
         "density": 0.997,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5088,6 +5696,8 @@
         }
     },
     "Water, Vapor": {
+        "number": 393,
+        "formula": "H2O",
         "density": 0.000756182,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5098,6 +5708,7 @@
         }
     },
     "Wax, M3": {
+        "number": 394,
         "density": 1.05,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5111,6 +5722,7 @@
         }
     },
     "Wax, Mix D": {
+        "number": 395,
         "density": 0.99,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5124,6 +5736,8 @@
         }
     },
     "Wax, Paraffin": {
+        "number": 396,
+        "formula": "C25H52",
         "density": 0.812,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5134,6 +5748,7 @@
         }
     },
     "Wood (Southern Pine)": {
+        "number": 397,
         "density": 0.64,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5150,6 +5765,8 @@
         }
     },
     "Xenon": {
+        "number": 398,
+        "formula": "Xe",
         "density": 0.00548536,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5159,6 +5776,7 @@
         }
     },
     "Yttrium Aluminum Oxide - 1 atom% Cerium": {
+        "number": 399,
         "density": 4.56,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5170,6 +5788,7 @@
         }
     },
     "Yttrium Aluminum Perovslite - 0.5 atom% Cerium": {
+        "number": 400,
         "density": 5.4,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5182,6 +5801,8 @@
         }
     },
     "Zeolite (Natrolite)": {
+        "number": 401,
+        "formula": "Na2Al2Si3O12H4",
         "density": 2.25,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5195,6 +5816,8 @@
         }
     },
     "Zinc": {
+        "number": 402,
+        "formula": "Zn",
         "density": 7.133,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5204,6 +5827,8 @@
         }
     },
     "Zinc Selenide": {
+        "number": 403,
+        "formula": "ZnSe",
         "density": 5.27,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5214,6 +5839,8 @@
         }
     },
     "Zinc Sulfide": {
+        "number": 404,
+        "formula": "ZnS",
         "density": 4.09,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5224,6 +5851,7 @@
         }
     },
     "Zircaloy-2": {
+        "number": 405,
         "density": 6.56,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5238,6 +5866,7 @@
         }
     },
     "Zircaloy-4": {
+        "number": 406,
         "density": 6.56,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5251,6 +5880,8 @@
         }
     },
     "Zirconium": {
+        "number": 407,
+        "formula": "Zr",
         "density": 6.52,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5260,6 +5891,8 @@
         }
     },
     "Zirconium Hydride (Zr5H8)": {
+        "number": 408,
+        "formula": "Zr5H8",
         "density": 5.61,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5270,6 +5903,8 @@
         }
     },
     "Zirconium Hydride (ZrH2)": {
+        "number": 409,
+        "formula": "ZrH2",
         "density": 5.6,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5280,6 +5915,7 @@
         }
     },
     "ZnS(Ag):LiF 95wt% 6Li PHOSPHOR POWDER Neutron Detectors": {
+        "number": 410,
         "density": 4.09,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -5295,6 +5931,8 @@
         }
     },
     "ZnS:Ag PHOSPHOR POWDER EJ-600 for Neutron Detectors": {
+        "number": 411,
+        "formula": "ZnS",
         "density": 4.09,
         "density_unit": "g/cm3",
         "percent_type": "ao",

@@ -88,7 +88,9 @@ pub struct Entry {
     pub name: String,
     /// Where the composition and density come from.
     pub comment: String,
-    /// The chemical formula, for the materials that are made from one.
+    /// The number of the material in the PNNL report.
+    pub number: Option<u32>,
+    /// The chemical formula, if the source has one.
     pub formula: Option<String>,
     /// The natural composition: elements such as `"Fe"` or isotopes such as
     /// `"Li6"`, and how much there is of each.
@@ -293,6 +295,8 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for Ordered<T> {
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct RawEntry {
+    number: Option<u32>,
+    formula: Option<String>,
     comment: String,
     percent_type: Fraction,
     density_unit: RawUnit,
@@ -385,7 +389,8 @@ impl Entry {
         Ok(Entry {
             name: name.to_string(),
             comment: raw.comment,
-            formula: raw.chemical_equation,
+            number: raw.number,
+            formula: raw.chemical_equation.or(raw.formula),
             composition,
             fraction: raw.percent_type,
             density,
