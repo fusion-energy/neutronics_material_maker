@@ -382,10 +382,8 @@ class Material:
         if value in ["g/cm3", "g/cc", "kg/m3", "atom/b-cm", "atom/cm3", None]:
             self._density_unit = value
         else:
-            raise ValueError(
-                "Material.density_unit must be 'g/cm3', 'g/cc', 'kg/m3', \
-                    'atom/b-cm' or 'atom/cm3'"
-            )
+            raise ValueError("Material.density_unit must be 'g/cm3', 'g/cc', 'kg/m3', \
+                    'atom/b-cm' or 'atom/cm3'")
 
     @property
     def percent_type(self):
