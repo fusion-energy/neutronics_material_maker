@@ -4,6 +4,7 @@ __author__ = "neutronics material maker development team"
 
 
 import json
+import re
 import unittest
 
 import neutronics_material_maker as nmm
@@ -347,6 +348,44 @@ class test_object_properties(unittest.TestCase):
             assert -serpent_density == pytest.approx(
                 mat.openmc_material.get_mass_density()
             )
+
+    def test_serpent_material_name_is_one_word(self):
+        """Serpent splits its input on white space and starts a comment at a
+        percent sign, so the name must be one word without special characters"""
+        for name, serpent_name in [
+            ("eurofer", "eurofer"),
+            ("SS_316L_N_IG", "SS_316L_N_IG"),
+            ("ej-204-plastic-scintillator", "ej-204-plastic-scintillator"),
+            ("Steel, Stainless 316", "Steel_Stainless_316"),
+            ("Boral (65% Al-35% B4C)", "Boral_65_Al-35_B4C"),
+            ("Concrete, Magnuson's", "Concrete_Magnuson_s"),
+        ]:
+            test_mat = nmm.Material.from_library(name)
+            words = test_mat.serpent_material.split("\n")[0].split()
+            assert words[:2] == ["mat", serpent_name]
+            assert float(words[2]) < 0
+            assert test_mat.name == name
+
+    def test_serpent_material_names_in_library_are_valid_and_unique(self):
+        """Different materials must not end up with the same Serpent name"""
+        names = nmm.AvailableMaterials()
+        serpent_names = [nmm.utils.make_serpent_name(name) for name in names]
+        assert len(set(serpent_names)) == len(names)
+        for serpent_name in serpent_names:
+            assert re.fullmatch(r"[A-Za-z0-9._-]+", serpent_name)
+
+    def test_serpent_material_without_a_usable_name(self):
+        """Without a name Serpent would read the density as the name"""
+        for name in [None, "", " ", "%"]:
+            test_mat = nmm.Material(
+                name=name,
+                elements={"Fe": 1.0},
+                percent_type="ao",
+                density=7.8,
+                density_unit="g/cm3",
+            )
+            with pytest.raises(ValueError, match="Material.name needs setting"):
+                test_mat.serpent_material
 
     def test_serpent_material_lines_contain_underscore(self):
         test_material = nmm.Material(
