@@ -28,10 +28,11 @@ def test_zircaloy_4_oxygen():
     assert sum(zircaloy.elements.values()) == pytest.approx(1)
 
 
-def test_zr5pb4_density():
-    """2 formula units in the measured cell of 410.4 cubic angstrom"""
-    zr5pb4 = nmm.Material.from_library("Zr5Pb4").openmc_material
-    assert zr5pb4.density == pytest.approx(10.40, abs=0.01)
+@pytest.mark.parametrize("name, density", [("Zr5Pb3", 9.71), ("Zr5Pb4", 10.40)])
+def test_zirconium_lead_densities(name, density):
+    """2 formula units in the measured cells of 368.47 and 410.4 cubic angstrom"""
+    material = nmm.Material.from_library(name).openmc_material
+    assert material.density == pytest.approx(density, abs=0.01)
 
 
 @pytest.mark.parametrize("name", ["DT_plasma", "DD_plasma"])
