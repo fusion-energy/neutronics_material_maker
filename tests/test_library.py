@@ -32,3 +32,11 @@ def test_zr5pb4_density():
     """2 formula units in the measured cell of 410.4 cubic angstrom"""
     zr5pb4 = nmm.Material.from_library("Zr5Pb4").openmc_material
     assert zr5pb4.density == pytest.approx(10.40, abs=0.01)
+
+
+@pytest.mark.parametrize("name", ["DT_plasma", "DD_plasma"])
+def test_plasmas_have_a_magnetic_confinement_density(name):
+    """1e20 ions per m3"""
+    plasma = nmm.Material.from_library(name).openmc_material
+    per_barn_cm = sum(plasma.get_nuclide_atom_densities().values())
+    assert per_barn_cm * 1e30 == pytest.approx(1e20, rel=0.01)
