@@ -168,7 +168,7 @@
         },
         "density": 2.2,
         "density_unit": "g/cm3",
-        "comment": "source not known, the composition is close to 'Concrete, Ordinary (NBS 04)' of PNNL-15870 Rev. 2, which is 2.35 g/cm3",
+        "comment": "composition used in the 2004 ITER nuclear analysis (NAG-300-04-04-17-FDR), as given in table 1 of https://www.jspf.or.jp/JPFRS/PDF/Vol9/jpfrs2010_09-190.pdf, source of the density not known",
         "percent_type": "wo"
     },
     "concrete_heavy":{
@@ -283,7 +283,7 @@
         "chemical_equation": "C21H25ClO5",
         "density": 1.17,
         "density_unit": "g/cm3",
-        "comment": "formula from https://pubchem.ncbi.nlm.nih.gov/compound/169944, source of the density not known",
+        "comment": "formula from https://pubchem.ncbi.nlm.nih.gov/compound/169944, density in the middle of the 1.16 to 1.18 g/cm3 of https://redox.com/wp-content/sds/1544.pdf",
         "percent_type": "ao"
     },
     "zircaloy_4": {
