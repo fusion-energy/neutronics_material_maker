@@ -19,10 +19,10 @@
     },
     "Li8PbO6": {
         "chemical_equation": "Li8PbO6",
-        "atoms_per_unit_cell": 1,
-        "volume_of_unit_cell_cm3": 0.14400485967e-21,
+        "atoms_per_unit_cell": 3,
+        "volume_of_unit_cell_cm3": 4.15891e-22,
         "density_unit":"g/cm3",
-        "comment": "DOI 10.17188/1198772 https://materialsproject.org/materials/mp-22538/",
+        "comment": "cell measured by Trömel et al. https://doi.org/10.1002/zaac.19794490110",
         "percent_type": "ao",
         "enrichment_target":"Li6",
         "enrichment_type":"ao"
