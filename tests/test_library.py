@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+import openmc
 import neutronics_material_maker as nmm
 import pytest
 
@@ -143,3 +144,13 @@ def test_pb_17li_is_17_atom_percent_lithium():
     enriched = nmm.Material.from_library("Pb-17Li", library="nmm", enrichment=90)
     atoms = enriched.openmc_material.get_nuclide_atom_densities()
     assert atoms["Li6"] / (atoms["Li6"] + atoms["Li7"]) == pytest.approx(0.9)
+
+
+def test_natural_uranium_has_the_natural_abundances():
+    """The PNNL report lists its isotopes, with older abundances"""
+    uranium = nmm.Material.from_library("Uranium, Natural (NU)", library="pnnl")
+    fractions = {n.name: n.percent for n in uranium.openmc_material.nuclides}
+    assert fractions == {
+        name: pytest.approx(openmc.data.NATURAL_ABUNDANCE[name])
+        for name in ("U234", "U235", "U238")
+    }
