@@ -41,3 +41,10 @@ def test_plasmas_have_a_magnetic_confinement_density(name):
     plasma = nmm.Material.from_library(name).openmc_material
     per_barn_cm = sum(plasma.get_nuclide_atom_densities().values())
     assert per_barn_cm * 1e30 == pytest.approx(1e20, rel=0.01)
+
+
+def test_nb3sn_density():
+    """2 formula units in the measured cubic cell, 5.293 angstrom wide"""
+    nb3sn = nmm.Material.from_library("Nb3Sn").openmc_material
+    grams = 2 * (3 * 92.906 + 118.71) / 6.02214076e23
+    assert nb3sn.density == pytest.approx(grams / 5.293e-8**3, rel=0.002)

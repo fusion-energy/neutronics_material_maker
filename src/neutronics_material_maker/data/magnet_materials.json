@@ -1,9 +1,9 @@
 {
     "Nb3Sn": {
         "chemical_equation": "Nb3Sn",
-        "density": 8.69,
+        "density": 8.91,
         "density_unit": "g/cm3",
-        "comment": "calculated density of https://legacy.materialsproject.org/materials/mp-1326/, the measured lattice gives 8.91 g/cm3 https://arxiv.org/abs/cond-mat/0403590",
+        "comment": "density of the measured crystal lattice https://arxiv.org/abs/cond-mat/0403590",
         "percent_type": "ao"
     },
     "copper": {
