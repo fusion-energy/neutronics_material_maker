@@ -2,6 +2,5 @@ Material() class
 ================
 
 
-.. automodule:: neutronics_material_maker.material.Material
+.. autoclass:: neutronics_material_maker.Material
    :members:
-   :show-inheritance:
