@@ -3,12 +3,14 @@
         "isotopes": {"H2": 0.5, "H3": 0.5},
         "density": 0.00000005,
         "density_unit": "g/cm3",
+        "comment": "source of the density not known, 1e20 ions per m3 is 4.2e-10 g/cm3",
         "percent_type": "ao"
     },
     "DD_plasma": {
         "isotopes": {"H2": 1.0},
         "density": 0.00000004,
         "density_unit": "g/cm3",
+        "comment": "source of the density not known, 1e20 ions per m3 is 3.3e-10 g/cm3",
         "percent_type": "ao"
     }
 }

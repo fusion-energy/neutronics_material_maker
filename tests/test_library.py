@@ -1,0 +1,34 @@
+import neutronics_material_maker as nmm
+import pytest
+
+
+def test_every_material_says_where_it_is_from():
+    """Or says that this is not known"""
+    without = [
+        name for name, entry in nmm.material_dict.items() if not entry.get("comment")
+    ]
+    assert without == []
+
+
+def test_polyethylene_has_no_boron():
+    plain = nmm.Material.from_library("polyethylene").openmc_material
+    assert plain.get_elements() == ["C", "H"]
+    assert plain.density == 0.93
+
+    borated = nmm.Material.from_library("polyethylene_borated").openmc_material
+    assert borated.get_mass_density("B10") + borated.get_mass_density(
+        "B11"
+    ) == pytest.approx(0.1, rel=1e-3)
+
+
+def test_zircaloy_4_oxygen():
+    """0.125 wt%, typical of the grade"""
+    zircaloy = nmm.Material.from_library("zircaloy_4")
+    assert zircaloy.elements["O"] == 0.00125
+    assert sum(zircaloy.elements.values()) == pytest.approx(1)
+
+
+def test_zr5pb4_density():
+    """2 formula units in the measured cell of 410.4 cubic angstrom"""
+    zr5pb4 = nmm.Material.from_library("Zr5Pb4").openmc_material
+    assert zr5pb4.density == pytest.approx(10.40, abs=0.01)

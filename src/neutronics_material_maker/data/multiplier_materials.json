@@ -49,8 +49,9 @@
     "Zr5Pb4": {
         "chemical_equation": "Zr5Pb4",
         "atoms_per_unit_cell": 2,
-        "volume_of_unit_cell_cm3": 0.40435e-21,
+        "volume_of_unit_cell_cm3": 0.4104e-21,
         "density_unit": "g/cm3",
+        "comment": "cell measured by Y. Kwon, table 11 of https://doi.org/10.2172/6049093",
         "percent_type": "ao"
     }
 }
