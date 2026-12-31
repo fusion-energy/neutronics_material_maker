@@ -1652,7 +1652,7 @@
             "O": 0.2
         }
     },
-    "Explosive compound, AN": {
+    "Explosive Compound, AN": {
         "density": 1.72,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1663,7 +1663,7 @@
             "O": 0.333333
         }
     },
-    "Explosive compound, EGDN": {
+    "Explosive Compound, EGDN": {
         "density": 1.49,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1675,7 +1675,7 @@
             "O": 0.428571
         }
     },
-    "Explosive compound, HMX": {
+    "Explosive Compound, HMX": {
         "density": 1.91,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1687,7 +1687,7 @@
             "O": 0.285714
         }
     },
-    "Explosive compound, NC": {
+    "Explosive Compound, NC": {
         "density": 1.49,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1699,7 +1699,7 @@
             "O": 0.375006
         }
     },
-    "Explosive compound, NG": {
+    "Explosive Compound, NG": {
         "density": 1.6,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1711,7 +1711,7 @@
             "O": 0.45
         }
     },
-    "Explosive compound, PETN": {
+    "Explosive Compound, PETN": {
         "density": 1.77,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1723,7 +1723,7 @@
             "O": 0.413793
         }
     },
-    "Explosive compound, RDX": {
+    "Explosive Compound, RDX": {
         "density": 1.858,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -1735,7 +1735,7 @@
             "O": 0.285714
         }
     },
-    "Explosive compound, TNT": {
+    "Explosive Compound, TNT": {
         "density": 1.654,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2014,7 +2014,7 @@
             "Ge": 1
         }
     },
-    "Glass Scintillator, Li Doped  (GS1, GS2, GS3)": {
+    "Glass Scintillator, Li Doped (GS1, GS2, GS3)": {
         "density": 2.66,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2028,7 +2028,7 @@
             "Ce": 0.004743
         }
     },
-    "Glass Scintillator, Li Doped  (GS10, GS20, GS30)": {
+    "Glass Scintillator, Li Doped (GS10, GS20, GS30)": {
         "density": 2.5,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2042,7 +2042,7 @@
             "Ce": 0.004246
         }
     },
-    "Glass Scintillator, Li Doped  (GSF1, GSF2, and GSF3)": {
+    "Glass Scintillator, Li Doped (GSF1, GSF2, and GSF3)": {
         "density": 2.42,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2056,7 +2056,7 @@
             "Ce": 0.002717
         }
     },
-    "Glass Scintillator, Li Doped  (KG1, KG2, KG3)": {
+    "Glass Scintillator, Li Doped (KG1, KG2, KG3)": {
         "density": 2.42,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2153,7 +2153,7 @@
             "Ca": 0.083333
         }
     },
-    "He-3 proportional gas": {
+    "He-3 Proportional Gas": {
         "density": 0.0001252645124733361,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2162,7 +2162,7 @@
             "He3": 1
         }
     },
-    "He-4 gas detector": {
+    "He-4 Gas Detector": {
         "density": 0.03,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2619,7 +2619,7 @@
             "Lu": 0.15
         }
     },
-    "Lutetium Iodide(Cerium)": {
+    "Lutetium Iodide": {
         "density": 5.6,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -2651,16 +2651,17 @@
             "Lu": 0.25
         }
     },
-    "Lutetium Yttrium OxyorthoSilicate (LYSO)": {
-        "density": 7.3,
+    "Lutetium Yttrium OxyorthoSilicate: 0.5 atom% Cerium (LYSO)": {
+        "density": 7.25,
         "density_unit": "g/cm3",
         "percent_type": "ao",
         "comment": "https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-15870Rev2.pdf",
         "elements": {
-            "O": 0.5,
-            "Si": 0.1,
-            "Y": 0.2,
-            "Lu": 0.2
+            "O": 0.621875,
+            "Si": 0.124375,
+            "Y": 0.012438,
+            "Lu": 0.236313,
+            "Ce": 0.005
         }
     },
     "Magnesium": {
@@ -3688,7 +3689,7 @@
             "Si": 0.333333
         }
     },
-    "Radiochromic Dye Film, Nylon Base  (RDF: NB)": {
+    "Radiochromic Dye Film, Nylon Base (RDF: NB)": {
         "density": 1.08,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4512,7 +4513,7 @@
             "Cl": 0.000172
         }
     },
-    "Tissue Equivalent-Gas, methane based  (TEG: MB)": {
+    "Tissue Equivalent-Gas, methane based (TEG: MB)": {
         "density": 0.00106409,
         "density_unit": "g/cm3",
         "percent_type": "ao",
@@ -4524,7 +4525,7 @@
             "O": 0.152262
         }
     },
-    "Tissue Equivalent-Gas, propane based  (TEG: PB)": {
+    "Tissue Equivalent-Gas, propane based (TEG: PB)": {
         "density": 0.00182628,
         "density_unit": "g/cm3",
         "percent_type": "ao",
