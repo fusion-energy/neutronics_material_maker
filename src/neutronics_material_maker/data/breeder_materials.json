@@ -1,7 +1,7 @@
 {
     "Li": {
         "chemical_equation": "Li",
-        "density": "0.515 - 1.01e-4 * (temperature - 273.15 - 200)",
+        "density": {"linear": {"density": 0.515, "temperature": 473.15, "slope": -1.01e-4}},
         "density_unit": "g/cm3",
         "comment": "http://aries.ucsd.edu/LIB/PROPS/PANOS/li.html",
         "percent_type": "ao",

@@ -75,14 +75,3 @@ Then pip install the package.
 
 Now you should be ready to import neutronics-material-maker from your new python
 environment.
-
-Install (optional density features)
------------------------------------
-
-To include the optional capability of calculating the density of coolants
-additional packages are needed (CoolProp). A slightly modified pip install
-is required in this case.
-
-.. code-block:: bash
-
-   pip install "neutronics_material_maker[density]"

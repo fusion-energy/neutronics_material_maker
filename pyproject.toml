@@ -32,10 +32,8 @@ write_to = "src/_version.py"
 
 
 [project.optional-dependencies]
-density = [
-    "coolprop"
-]
 tests = [
+    "coolprop",
     "pytest",
     "pytest-cov"
 ]

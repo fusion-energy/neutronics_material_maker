@@ -1,7 +1,7 @@
 {
     "Pb": {
         "chemical_equation": "Pb",
-        "density": "10.678 - 13.174e-4 * (temperature-600.6)",
+        "density": {"linear": {"density": 10.678, "temperature": 600.6, "slope": -1.3174e-3}},
         "density_unit": "g/cm3",
         "comment": "https://www.sciencedirect.com/science/article/abs/pii/0022190261802261",
         "percent_type": "ao"

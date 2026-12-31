@@ -49,13 +49,6 @@ Conda or compiled.
 pip install neutronics_material_maker
 ```
 
-To include the optional capability of calculating the density of coolants
-additional packages are needed (CoolProp). A slightly modified pip install
-is required in this case.
-```bash
-pip install "neutronics_material_maker[density]"
-```
-
 ## Features
 
 Materials for using in neutronics codes have two main aspects; a list of
@@ -105,7 +98,7 @@ my_mat.openmc_material
 
 ## Usage - Hot Pressurised Material
 
-For several materials within the collection the temperature and the pressure impacts the density of the material. The neutronics_material_maker adjusts the density to take temperature and the pressure into account when appropriate. Densities are calculated either by a material specific formula (for example [FLiBe](https://github.com/fusion-energy/neutronics_material_maker/blob/main/neutronics_material_maker/data/multiplier_and_breeder_materials.json)) or using [CoolProps](https://pypi.org/project/CoolProp/) (for example [coolants](https://github.com/fusion-energy/neutronics_material_maker/blob/main/neutronics_material_maker/data/coolant_materials.json))
+For several materials within the collection the temperature and the pressure impacts the density of the material. The neutronics_material_maker adjusts the density to take temperature and the pressure into account when appropriate. Densities are calculated either by a material specific formula (for example [FLiBe](https://github.com/fusion-energy/neutronics_material_maker/blob/main/neutronics_material_maker/data/multiplier_and_breeder_materials.json)) or from the published equation of state of the fluid, which needs both a temperature and a pressure (for example [coolants](https://github.com/fusion-energy/neutronics_material_maker/blob/main/neutronics_material_maker/data/coolant_materials.json))
 
 ```python
 import neutronics_material_maker as nmm

@@ -1,16 +1,16 @@
 {
     "He": {
         "elements": {"He": 1.0},
-        "density": "PropsSI('D', 'T', temperature, 'P', pressure, 'Helium')",
+        "density": {"equation_of_state": "helium"},
         "density_unit": "kg/m3",
-        "comment": "CoolProp python package for density equation",
+        "comment": "density from the equation of state in NIST IR 8474 https://doi.org/10.6028/NIST.IR.8474",
         "percent_type": "ao"
     },
     "H2O": {
         "chemical_equation": "H2O",
-        "density": "PropsSI('D', 'T', temperature, 'P', pressure, 'Water')/1000.",
+        "density": {"equation_of_state": "water"},
         "density_unit": "g/cm3",
-        "comment": "CoolProp python package",
+        "comment": "density from the IAPWS-95 equation of state https://doi.org/10.1063/1.1461829",
         "percent_type": "ao"
     },
     "D2O": {
@@ -18,36 +18,37 @@
                         "O16": 0.99962,
                         "O17": 0.00038
                     },
-        "density": 1.1,
+        "density": {"equation_of_state": "heavy water", "default": 1.1},
         "density_unit": "g/cm3",
+        "comment": "density from the equation of state https://doi.org/10.1063/1.5053993, or 1.1 without a temperature and pressure",
         "percent_type": "ao"
     },
     "CO2": {
         "chemical_equation": "CO2",
-        "density": "PropsSI('D', 'T', temperature, 'P', pressure, 'CO2')/1000.",
+        "density": {"equation_of_state": "carbon dioxide"},
         "density_unit": "g/cm3",
-        "comment": "CoolProp python package",
+        "comment": "density from the equation of state https://doi.org/10.1063/1.555991",
         "percent_type": "ao"
     },
     "nitrogen": {
         "chemical_equation": "N",
-        "density": "PropsSI('D', 'T', temperature, 'P', pressure, 'nitrogen')/1000.",
+        "density": {"equation_of_state": "nitrogen"},
         "density_unit": "g/cm3",
-        "comment": "CoolProp python package",
+        "comment": "density from the equation of state https://doi.org/10.1063/1.1349047",
         "percent_type": "ao"
     },
     "argon": {
         "chemical_equation": "Ar",
-        "density": "PropsSI('D', 'T', temperature, 'P', pressure, 'argon')/1000.",
+        "density": {"equation_of_state": "argon"},
         "density_unit": "g/cm3",
-        "comment": "CoolProp python package",
+        "comment": "density from the equation of state https://doi.org/10.1063/1.556037",
         "percent_type": "ao"
     },
     "xenon": {
         "chemical_equation": "Xe",
-        "density": "PropsSI('D', 'T', temperature, 'P', pressure, 'xenon')/1000.",
+        "density": {"equation_of_state": "xenon"},
         "density_unit": "g/cm3",
-        "comment": "CoolProp python package",
+        "comment": "density from the equation of state https://doi.org/10.1021/je050186n",
         "percent_type": "ao"
     }
 }
