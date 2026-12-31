@@ -9,6 +9,13 @@
         "percent_type": "ao"
     },
     "polyethylene": {
+        "chemical_equation": "CH2",
+        "density": 0.93,
+        "density_unit": "g/cm3",
+        "comment": "'Polyethylene, Non-borated' in PNNL-15870 Rev. 2 https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-15870Rev2.pdf",
+        "percent_type": "ao"
+    },
+    "polyethylene_borated": {
         "elements": {
             "H": 0.627756,
             "B": 0.04668,
@@ -16,7 +23,7 @@
         },
         "density": 1.0,
         "density_unit": "g/cm3",
+        "comment": "'Polyethylene, Borated' in PNNL-15870 Rev. 2 https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-15870Rev2.pdf, 10 wt% boron",
         "percent_type": "ao"
     }
 }
-    

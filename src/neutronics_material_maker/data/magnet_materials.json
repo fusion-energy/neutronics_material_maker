@@ -3,12 +3,14 @@
         "chemical_equation": "Nb3Sn",
         "density": 8.69,
         "density_unit": "g/cm3",
+        "comment": "source of the density not known, a perfect lattice is about 8.9 g/cm3",
         "percent_type": "ao"
     },
     "copper": {
         "elements": {"Cu": 1.0},
         "density": 8.96,
         "density_unit": "g/cm3",
+        "comment": "density as in PNNL-15870 Rev. 2 https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-15870Rev2.pdf",
         "percent_type": "ao"
     },
     "ReBCO": {
@@ -20,6 +22,7 @@
         },
         "density": 6.3,
         "density_unit": "g/cm3",
+        "comment": "YBa2Cu3O7, theoretical density from https://www.americanelements.com/ybacuo.html",
         "percent_type": "ao"
     }
 }

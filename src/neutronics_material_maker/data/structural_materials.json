@@ -10,6 +10,7 @@
         "chemical_equation": "WB",
         "density": 15.3,
         "density_unit": "g/cm3",
+        "comment": "theoretical density from https://www.americanelements.com/tungsten-boride-12007-09-9",
         "percent_type": "ao"
     },
     "SiC": {
@@ -44,7 +45,7 @@
         },
         "density": 7.78,
         "density_unit": "g/cm3",
-        "comment": "neutronics handbook",
+        "comment": "EUROfusion neutronics handbook",
         "percent_type": "wo"
     },
     "SS_316L_N_IG": {
@@ -68,7 +69,7 @@
         },
         "density": 7.93,
         "density_unit": "g/cm3",
-        "comment": "neutronics handbook",
+        "comment": "EUROfusion neutronics handbook",
         "percent_type": "wo"
     },
     "tungsten_with_impurities": {
@@ -106,9 +107,8 @@
         },
         "density": 19.3,
         "density_unit": "g/cm3",
-        "comment": "neutronics handbook",
-        "percent_type": "wo",
-        "comment": "https://physics.nist.gov/cgi-bin/Star/compos.pl?mode=text&matno=074"
+        "comment": "composition from the EUROfusion neutronics handbook, density from https://physics.nist.gov/cgi-bin/Star/compos.pl?mode=text&matno=074",
+        "percent_type": "wo"
     },
     "tungsten": {
         "elements": {
@@ -129,6 +129,7 @@
         },
         "density": 7.96,
         "density_unit": "g/cm3",
+        "comment": "source not known, the main elements of grade 91 steel only, SST91 has the others",
         "percent_type": "wo"
     },
     "SST91": {
@@ -149,6 +150,7 @@
         },
         "density": 7.77,
         "density_unit": "g/cm3",
+        "comment": "ASTM grade 91, middle of the ranges and the maximum of P, S, Ni and Al, as in table 1 of https://www.phase-trans.msm.cam.ac.uk/2005/LINK/162.pdf",
         "percent_type": "wo"
     },
     "concrete_ordinary":{
@@ -166,6 +168,7 @@
         },
         "density": 2.2,
         "density_unit": "g/cm3",
+        "comment": "source not known, the composition is close to 'Concrete, Ordinary (NBS 04)' of PNNL-15870 Rev. 2, which is 2.35 g/cm3",
         "percent_type": "wo"
     },
     "concrete_heavy":{
@@ -182,6 +185,7 @@
         },
         "density": 3.6,
         "density_unit": "g/cm3",
+        "comment": "source not known",
         "percent_type": "wo"
     },
     "concrete_boronated_heavy":{
@@ -199,6 +203,7 @@
         },
         "density": 3.6,
         "density_unit": "g/cm3",
+        "comment": "source not known, concrete_heavy with 0.3 wt% boron",
         "percent_type": "wo"
     },
     "a36_steel":{
@@ -213,6 +218,7 @@
         },
         "density": 7.85,
         "density_unit": "g/cm3",
+        "comment": "https://www.azom.com/article.aspx?ArticleID=6117",
         "percent_type": "wo"
     },
     "CuCrZr_with_impurities": {
@@ -242,7 +248,7 @@
         },
         "density": 8.9,
         "density_unit": "g/cm3",
-        "comment": "neutronics handbook",
+        "comment": "EUROfusion neutronics handbook",
         "percent_type": "wo"
     },
     "CuCrZr": {
@@ -270,24 +276,27 @@
         },
         "density": 4.429,
         "density_unit": "g/cm3",
+        "comment": "AMS 4911, middle of the ranges for Al and V and the maximum of the others https://performancetitanium.com/?p=1158",
         "percent_type": "wo"
     },
     "epoxy_resin": {
         "chemical_equation": "C21H25ClO5",
         "density": 1.17,
         "density_unit": "g/cm3",
+        "comment": "formula from https://pubchem.ncbi.nlm.nih.gov/compound/169944, source of the density not known",
         "percent_type": "ao"
     },
     "zircaloy_4": {
         "elements": {
-            "Zr": 0.9823,
+            "Zr": 0.98115,
             "Sn": 0.0145,
             "Fe": 0.0021,
             "Cr": 0.001,
-            "O": 0.0001
+            "O": 0.00125
         },
         "density": 6.56,
         "density_unit": "g/cm3",
+        "comment": "composition from source 61 of the BEAVRS benchmark, revision 2.0.2 https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/643/files/2024/07/BEAVRS_2.0.2_spec.pdf",
         "percent_type": "wo"
     }
 }
