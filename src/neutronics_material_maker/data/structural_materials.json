@@ -168,7 +168,7 @@
         },
         "density": 2.2,
         "density_unit": "g/cm3",
-        "comment": "composition used in the 2004 ITER nuclear analysis (NAG-300-04-04-17-FDR), as given in table 1 of https://www.jspf.or.jp/JPFRS/PDF/Vol9/jpfrs2010_09-190.pdf, source of the density not known",
+        "comment": "bioshield concrete of the ITER C-lite model, as given in the Simple_Tokamak benchmark of https://github.com/IAEA-NDS/open-benchmarks, the composition is also in table 1 of https://www.jspf.or.jp/JPFRS/PDF/Vol9/jpfrs2010_09-190.pdf",
         "percent_type": "wo"
     },
     "concrete_heavy":{
