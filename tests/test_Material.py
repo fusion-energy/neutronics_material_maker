@@ -1055,3 +1055,12 @@ def test_coolprop_missing_gives_helpful_error():
     with unittest.mock.patch("builtins.__import__", side_effect=fake_import):
         with pytest.raises(ModuleNotFoundError, match="pip install CoolProp"):
             mat._add_density(None)
+
+
+def test_cucrzr_is_within_the_iter_grade():
+    """ITER grade CuCrZr has 0.6-0.9 wt% Cr and 0.07-0.15 wt% Zr"""
+    for name in ["CuCrZr", "CuCrZr_with_impurities"]:
+        elements = nmm.material_dict[name]["elements"]
+        assert 0.006 <= elements["Cr"] <= 0.009
+        assert 0.0007 <= elements["Zr"] <= 0.0015
+        assert sum(elements.values()) == pytest.approx(1.0, abs=1e-6)
