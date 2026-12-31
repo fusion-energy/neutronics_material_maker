@@ -156,3 +156,13 @@ fn pnnl_entries_have_the_number_and_formula_of_the_report() {
     assert_eq!(NMM.lookup("H2O").unwrap().formula.as_deref(), Some("H2O"));
     assert!(PNNL.url.starts_with("https://") && NMM.url.starts_with("https://"));
 }
+
+#[test]
+fn a_composition_can_be_enriched_without_a_density() {
+    let lithium = NMM.lookup("Li").unwrap();
+    let enriched = lithium.enriched(60.0).unwrap();
+    assert_eq!(enriched[0], ("Li6".to_string(), 0.6));
+    assert_eq!(enriched[1].0, "Li7");
+    assert!((enriched[1].1 - 0.4).abs() < 1e-12);
+    assert!(NMM.lookup("copper").unwrap().enriched(60.0).is_err());
+}

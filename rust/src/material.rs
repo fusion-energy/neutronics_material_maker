@@ -193,8 +193,9 @@ impl Entry {
     }
 
     /// The composition with `percent` of the atoms of the element of
-    /// `enrichment_target` being that isotope.
-    fn enriched(&self, percent: f64) -> Result<Vec<(String, f64)>, Error> {
+    /// `enrichment_target` being that isotope. Use this with a density of your
+    /// own, as [`Entry::material`] also needs what the density depends on.
+    pub fn enriched(&self, percent: f64) -> Result<Vec<(String, f64)>, Error> {
         let Some(target) = &self.enrichment_target else {
             return Err(Error(format!("{} can not be enriched", self.name)));
         };
