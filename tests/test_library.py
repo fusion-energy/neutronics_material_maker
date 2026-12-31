@@ -60,6 +60,25 @@ def test_nb3sn_density():
     assert nb3sn.density == pytest.approx(grams / 5.293e-8**3, rel=0.002)
 
 
+@pytest.mark.parametrize(
+    "name, density",
+    [
+        ("Li4SiO4", 2.393),
+        ("Li2SiO3", 2.532),
+        ("Li2ZrO3", 4.159),
+        ("Li2TiO3", 3.414),
+        ("Li8PbO6", 4.297),
+    ],
+)
+def test_lithium_ceramic_densities(name, density):
+    """From their measured unit cells, with natural and with enriched lithium"""
+    natural = nmm.Material.from_library(name, library="nmm").openmc_material
+    assert natural.density == pytest.approx(density, abs=0.001)
+
+    enriched = nmm.Material.from_library(name, library="nmm", enrichment=90)
+    assert enriched.openmc_material.density < natural.density
+
+
 @pytest.mark.parametrize("name", ["P91", "SST91"])
 def test_grade_91_steels_are_within_the_grade(name):
     """ranges of ASTM grade 91 in weight percent"""

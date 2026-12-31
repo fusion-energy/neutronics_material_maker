@@ -154,7 +154,7 @@ class test_object_properties(unittest.TestCase):
         line_by_line_material = test_mat.fispact_material.split("\n")
 
         assert len(line_by_line_material) == 10
-        assert line_by_line_material[0].startswith("DENSITY 2.318999932")
+        assert line_by_line_material[0].startswith("DENSITY 2.392877152")
         assert line_by_line_material[1] == "FUEL 8"
 
         dict_of_fispact_mats = {}
@@ -164,14 +164,14 @@ class test_object_properties(unittest.TestCase):
                 isotope_and_fraction[1]
             )
 
-        assert dict_of_fispact_mats["Li6"] == pytest.approx(3.537400925715e21)
-        assert dict_of_fispact_mats["Li7"] == pytest.approx(4.307481314353e22)
-        assert dict_of_fispact_mats["Si28"] == pytest.approx(1.074757396925e22)
-        assert dict_of_fispact_mats["Si29"] == pytest.approx(5.457311411014e20)
-        assert dict_of_fispact_mats["Si30"] == pytest.approx(3.597484069651e20)
-        assert dict_of_fispact_mats["O16"] == pytest.approx(4.650130496709e22)
-        assert dict_of_fispact_mats["O17"] == pytest.approx(1.766602913225e19)
-        assert dict_of_fispact_mats["O18"] == pytest.approx(9.324307302413e19)
+        assert dict_of_fispact_mats["Li6"] == pytest.approx(3.650093e21)
+        assert dict_of_fispact_mats["Li7"] == pytest.approx(4.444706e22)
+        assert dict_of_fispact_mats["Si28"] == pytest.approx(1.108996e22)
+        assert dict_of_fispact_mats["Si29"] == pytest.approx(5.631167e20)
+        assert dict_of_fispact_mats["Si30"] == pytest.approx(3.712090e20)
+        assert dict_of_fispact_mats["O16"] == pytest.approx(4.798271e22)
+        assert dict_of_fispact_mats["O17"] == pytest.approx(1.822882e19)
+        assert dict_of_fispact_mats["O18"] == pytest.approx(9.621355e19)
 
     def test_fispact_material_with_volume(self):
         test_mat = nmm.Material.from_library(
@@ -180,7 +180,7 @@ class test_object_properties(unittest.TestCase):
         line_by_line_material = test_mat.fispact_material.split("\n")
 
         assert len(line_by_line_material) == 10
-        assert line_by_line_material[0].startswith("DENSITY 2.3189999")
+        assert line_by_line_material[0].startswith("DENSITY 2.3928771")
         assert line_by_line_material[1] == "FUEL 8"
 
         dict_of_fispact_mats = {}
@@ -190,14 +190,14 @@ class test_object_properties(unittest.TestCase):
                 isotope_and_fraction[1]
             )
 
-        assert dict_of_fispact_mats["Li6"] == pytest.approx(7.074801851431e21)
-        assert dict_of_fispact_mats["Li7"] == pytest.approx(8.614962628707e22)
-        assert dict_of_fispact_mats["Si28"] == pytest.approx(2.149514793849e22)
-        assert dict_of_fispact_mats["Si29"] == pytest.approx(1.091462282203e21)
-        assert dict_of_fispact_mats["Si30"] == pytest.approx(7.194968139301e20)
-        assert dict_of_fispact_mats["O16"] == pytest.approx(9.300260993419e22)
-        assert dict_of_fispact_mats["O17"] == pytest.approx(3.533205826449e19)
-        assert dict_of_fispact_mats["O18"] == pytest.approx(1.864861460483e20)
+        assert dict_of_fispact_mats["Li6"] == pytest.approx(7.300186e21)
+        assert dict_of_fispact_mats["Li7"] == pytest.approx(8.889413e22)
+        assert dict_of_fispact_mats["Si28"] == pytest.approx(2.217993e22)
+        assert dict_of_fispact_mats["Si29"] == pytest.approx(1.126233e21)
+        assert dict_of_fispact_mats["Si30"] == pytest.approx(7.424181e20)
+        assert dict_of_fispact_mats["O16"] == pytest.approx(9.596543e22)
+        assert dict_of_fispact_mats["O17"] == pytest.approx(3.645764e19)
+        assert dict_of_fispact_mats["O18"] == pytest.approx(1.924271e20)
 
     def test_mcnp_material_suffix(self):
         test_material1 = nmm.Material.from_library(
@@ -531,19 +531,19 @@ class test_object_properties(unittest.TestCase):
         # however, this could be becuase the density values are rounded to 2 dp
 
         test_mat = nmm.Material.from_library(name="Li4SiO4", library="nmm")
-        assert test_mat.openmc_material.density == pytest.approx(2.32, rel=0.01)
+        assert test_mat.openmc_material.density == pytest.approx(2.393, rel=0.001)
 
         test_mat = nmm.Material.from_library(name="Li2SiO3", library="nmm")
-        assert test_mat.openmc_material.density == pytest.approx(2.44, rel=0.01)
+        assert test_mat.openmc_material.density == pytest.approx(2.532, rel=0.001)
 
         test_mat = nmm.Material.from_library(name="Li2ZrO3", library="nmm")
-        assert test_mat.openmc_material.density == pytest.approx(4.03, rel=0.01)
+        assert test_mat.openmc_material.density == pytest.approx(4.159, rel=0.001)
 
         test_mat = nmm.Material.from_library(name="Li2TiO3", library="nmm")
-        assert test_mat.openmc_material.density == pytest.approx(3.34, rel=0.01)
+        assert test_mat.openmc_material.density == pytest.approx(3.414, rel=0.001)
 
         test_mat = nmm.Material.from_library(name="Li8PbO6", library="nmm")
-        assert test_mat.openmc_material.density == pytest.approx(4.14, rel=0.01)
+        assert test_mat.openmc_material.density == pytest.approx(4.297, rel=0.001)
 
         test_mat = nmm.Material.from_library(name="Be", library="nmm")
         assert test_mat.openmc_material.density == pytest.approx(1.88, rel=0.01)
