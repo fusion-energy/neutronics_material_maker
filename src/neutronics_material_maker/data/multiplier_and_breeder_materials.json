@@ -1,7 +1,7 @@
 {
     "Pb842Li158": {
         "chemical_equation": "Pb842Li158",
-        "density": {"linear": {"density": 9.99, "temperature": 273.15, "slope": -1.67832e-3}},
+        "density": {"linear": {"density": 9.99, "temperature": 273.15, "slope": -1.67832e-3, "min_temperature": 513.15, "max_temperature": 623.15}},
         "density_unit": "g/cm3",
         "comment": "density equation valid for in the range 240-350 C. source http://aries.ucsd.edu/LIB/PROPS/PANOS/lipb.html",
         "percent_type": "ao",
@@ -10,7 +10,7 @@
     },
     "lithium-lead": {
         "chemical_equation": "Pb842Li158",
-        "density": {"linear": {"density": 9.99, "temperature": 273.15, "slope": -1.67832e-3}},
+        "density": {"linear": {"density": 9.99, "temperature": 273.15, "slope": -1.67832e-3, "min_temperature": 513.15, "max_temperature": 623.15}},
         "density_unit": "g/cm3",
         "comment": "density equation valid for in the range 240-350 C. source http://aries.ucsd.edu/LIB/PROPS/PANOS/lipb.html",
         "percent_type": "ao",
@@ -29,9 +29,9 @@
     },
     "FLiBe": {
         "chemical_equation": "F2Li2BeF2",
-        "density": {"linear": {"density": 2.214, "temperature": 273.15, "slope": -4.2e-4}},
+        "density": {"linear": {"density": 2.214, "temperature": 273.15, "slope": -4.2e-4, "min_temperature": 731.15, "max_temperature": 1073.15}},
         "density_unit": "g/cm3",
-        "comment": "source http://aries.ucsd.edu/LIB/MEETINGS/0103-TRANSMUT/gohar/Gohar-present.pdf",
+        "comment": "density equation from page 28 of ORNL-TM-2316 https://doi.org/10.2172/4492893, from the melting point at 458 C to 800 C, the highest temperature of the data it is based on",
         "percent_type": "ao",
         "enrichment_target":"Li6",
         "enrichment_type":"ao"
