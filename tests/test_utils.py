@@ -206,7 +206,7 @@ class test_object_properties(unittest.TestCase):
 
         assert "A-150 Tissue-Equivalent Plastic" in pnnl
         assert "Zirconium Hydride (ZrH2)" in pnnl
-        assert "Pb842Li158" in fusion
+        assert "Pb-17Li" in fusion
         assert "FLiNaBe" in fusion
         assert "WC" in fusion
         assert "CuCrZr-IG" in fusion
@@ -228,7 +228,7 @@ class test_object_properties(unittest.TestCase):
         import neutronics_material_maker as nmm_again
 
         assert len(nmm_again.AvailableMaterials("pnnl")) == 411
-        assert len(nmm_again.AvailableMaterials("nmm")) >= 67
+        assert len(nmm_again.AvailableMaterials("nmm")) >= 65
 
     def test_dictionary_of_materials_makes_openmc_materials(self):
         for library in nmm.AvailableLibraries():

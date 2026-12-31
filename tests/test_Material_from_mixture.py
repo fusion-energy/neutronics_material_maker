@@ -109,7 +109,7 @@ class test_object_properties(unittest.TestCase):
     def test_mutliname_setting(self):
         test_material = nmm.Material.from_mixture(
             materials=[
-                nmm.Material.from_library("Pb842Li158", library="nmm", temperature=500),
+                nmm.Material.from_library("Pb-17Li", library="nmm", temperature=600),
                 nmm.Material.from_library("SiC", library="nmm"),
             ],
             fracs=[0.5, 0.5],
@@ -124,7 +124,7 @@ class test_object_properties(unittest.TestCase):
 
         test_material = nmm.Material.from_mixture(
             materials=[
-                nmm.Material.from_library("Pb842Li158", library="nmm", temperature=500),
+                nmm.Material.from_library("Pb-17Li", library="nmm", temperature=600),
                 nmm.Material.from_library("SiC", library="nmm"),
             ],
             fracs=[0.5, 0.5],
