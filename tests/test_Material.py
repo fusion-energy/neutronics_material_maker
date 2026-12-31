@@ -352,15 +352,15 @@ class test_object_properties(unittest.TestCase):
     def test_serpent_material_name_is_one_word(self):
         """Serpent splits its input on white space and starts a comment at a
         percent sign, so the name must be one word without special characters"""
-        for name, serpent_name in [
-            ("eurofer", "eurofer"),
-            ("SS_316L_N_IG", "SS_316L_N_IG"),
-            ("ej-204-plastic-scintillator", "ej-204-plastic-scintillator"),
-            ("Steel, Stainless 316", "Steel_Stainless_316"),
-            ("Boral (65% Al-35% B4C)", "Boral_65_Al-35_B4C"),
-            ("Concrete, Magnuson's", "Concrete_Magnuson_s"),
+        for library, name, serpent_name in [
+            ("nmm", "eurofer", "eurofer"),
+            ("nmm", "SS_316L_N_IG", "SS_316L_N_IG"),
+            ("nmm", "ej-204-plastic-scintillator", "ej-204-plastic-scintillator"),
+            ("pnnl", "Steel, Stainless 316", "Steel_Stainless_316"),
+            ("pnnl", "Boral (65% Al-35% B4C)", "Boral_65_Al-35_B4C"),
+            ("pnnl", "Concrete, Magnuson's", "Concrete_Magnuson_s"),
         ]:
-            test_mat = nmm.Material.from_library(name)
+            test_mat = nmm.Material.from_library(name, library=library)
             words = test_mat.serpent_material.split("\n")[0].split()
             assert words[:2] == ["mat", serpent_name]
             assert float(words[2]) < 0
@@ -368,7 +368,11 @@ class test_object_properties(unittest.TestCase):
 
     def test_serpent_material_names_in_library_are_valid_and_unique(self):
         """Different materials must not end up with the same Serpent name"""
-        names = nmm.AvailableMaterials()
+        names = [
+            name
+            for library in ("nmm", "pnnl")
+            for name in nmm.AvailableMaterials(library)
+        ]
         serpent_names = [nmm.utils.make_serpent_name(name) for name in names]
         assert len(set(serpent_names)) == len(names)
         for serpent_name in serpent_names:
