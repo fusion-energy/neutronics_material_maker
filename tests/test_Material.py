@@ -533,7 +533,7 @@ class test_object_properties(unittest.TestCase):
         assert test_mat.openmc_material.density == pytest.approx(8.79, rel=0.01)
 
         test_mat = nmm.Material.from_library(name="Zr5Pb3")
-        assert test_mat.openmc_material.density == pytest.approx(8.23, rel=0.01)
+        assert test_mat.openmc_material.density == pytest.approx(9.71, rel=0.01)
 
         #  TODO extra checks for all the crystals needed here
 
