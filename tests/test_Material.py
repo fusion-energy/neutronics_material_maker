@@ -450,7 +450,7 @@ class test_object_properties(unittest.TestCase):
 
         lithium_lead_elements = "Li" + str(li_fraction) + "Pb" + str(pb_fraction)
         test_material = nmm.Material.from_library(
-            "lithium-lead",
+            "Pb-17Li",
             library="nmm",
             enrichment=enrichment,
             enrichment_target="Li6",
@@ -493,7 +493,7 @@ class test_object_properties(unittest.TestCase):
 
         lithium_lead_elements = "Li" + str(li_fraction) + "Pb" + str(pb_fraction)
         test_material = nmm.Material.from_library(
-            "lithium-lead",
+            "Pb-17Li",
             library="nmm",
             enrichment=enrichment,
             enrichment_target="Li6",
@@ -591,7 +591,7 @@ class test_object_properties(unittest.TestCase):
 
         lithium_lead_elements = "Li" + str(li_fraction) + "Pb" + str(pb_fraction)
         test_material = nmm.Material.from_library(
-            "lithium-lead",
+            "Pb-17Li",
             library="nmm",
             chemical_equation=lithium_lead_elements,
             temperature=450,

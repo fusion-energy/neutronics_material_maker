@@ -158,8 +158,6 @@ def test_heavy_water_density():
     "name, density",
     [
         ("Pb", lambda t: 10.678 - 13.174e-4 * (t - 600.6)),
-        ("Pb842Li158", lambda t: 99.90 * (0.1 - 16.8e-6 * (t - 273.15))),
-        ("lithium-lead", lambda t: 99.90 * (0.1 - 16.8e-6 * (t - 273.15))),
         ("FLiBe", lambda t: 2.214 - 4.2e-4 * (t - 273.15)),
         ("Li", lambda t: 0.515 - 1.01e-4 * (t - 273.15 - 200)),
         ("Pb-17Li", lambda t: 10.52035 - 1.19051e-3 * t),
@@ -177,7 +175,7 @@ def test_linear_densities(name, density):
         )
 
 
-@pytest.mark.parametrize("name", ["Pb", "Pb842Li158", "lithium-lead", "FLiBe", "Li"])
+@pytest.mark.parametrize("name", ["Pb", "FLiBe", "Li"])
 def test_linear_densities_need_a_temperature(name):
     with pytest.raises(ValueError, match="temperature is needed"):
         nmm.Material.from_library(name, library="nmm").openmc_material
@@ -218,7 +216,7 @@ def test_enrichment_changes_the_mass_but_not_the_number_of_atoms(name):
 
 
 def test_every_lithium_breeder_is_enrichable():
-    assert len(BREEDERS) == 12
+    assert len(BREEDERS) == 10
 
 
 def test_density_of_enriched_lithium():
@@ -250,8 +248,6 @@ def test_a_density_that_is_given_is_not_changed_by_enrichment():
     "name, lowest, highest",
     [
         ("Pb", 600.6, 2022),
-        ("Pb842Li158", 513.15, 623.15),
-        ("lithium-lead", 513.15, 623.15),
         ("FLiBe", 731.15, 1073.15),
         ("Li", 473.15, 1873.15),
         ("Pb-17Li", 508, 880),
