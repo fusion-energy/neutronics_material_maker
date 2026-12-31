@@ -4981,10 +4981,8 @@
         "density_unit": "g/cm3",
         "percent_type": "ao",
         "comment": "https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-15870Rev2.pdf",
-        "isotopes": {
-            "U234": 5.797118485704071e-05,
-            "U235": 0.007295479504390431,
-            "U238": 0.9926465493107526
+        "elements": {
+            "U": 1.0
         }
     },
     "Uranium-Plutonium, Mixed Oxide (MOX)": {
