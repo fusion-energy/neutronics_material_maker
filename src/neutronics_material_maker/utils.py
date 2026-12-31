@@ -3,6 +3,7 @@
 __author__ = "neutronics material maker development team"
 
 import json
+import re
 import warnings
 from pathlib import Path
 from typing import Optional
@@ -505,6 +506,32 @@ def make_fispact_material(mat) -> str:
     return "\n".join(mat_card)
 
 
+def make_serpent_name(name: Optional[str]) -> str:
+    """Returns the material name as a single word that Serpent can read.
+
+    Serpent splits its input on white space and starts a comment at a percent
+    sign, so each run of characters that is not a letter, number, full stop,
+    hyphen or underscore is replaced with one underscore, or removed if it is at
+    the start or end of the name. For example "Steel, Stainless 316" becomes
+    "Steel_Stainless_316".
+
+    Args:
+        name: the Material.name
+
+    Returns:
+        str: the name to use on the Serpent material card
+    """
+
+    serpent_name = "_".join(re.findall(r"[A-Za-z0-9._-]+", name or ""))
+    if serpent_name == "":
+        raise ValueError(
+            "Material.name needs setting to a string containing letters or "
+            "numbers before serpent_material can be made. Material.name is "
+            f"{name!r}"
+        )
+    return serpent_name
+
+
 def make_serpent_material(mat) -> str:
     """Returns the material in a string compatable with Serpent II"""
 
@@ -513,10 +540,7 @@ def make_serpent_material(mat) -> str:
     else:
         zaid_suffix = mat.zaid_suffix
 
-    if mat.name is None:
-        name = ""
-    else:
-        name = mat.name
+    name = make_serpent_name(mat.name)
 
     # serpent reads a negative density as g/cm3 and a positive one as atoms/barn-cm
     mat_card = [f"mat {name} {-mat.openmc_material.get_mass_density()}"]

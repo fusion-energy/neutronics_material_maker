@@ -232,7 +232,9 @@ class Material:
     @property
     def serpent_material(self):
         """Creates a Serpent version of the Material. Decimal places can be
-        controlled with the Material.decimal_places attribute.
+        controlled with the Material.decimal_places attribute. Material.name
+        must be set. Spaces and special characters in the name are replaced
+        with underscores on the card, as Serpent can not read them.
 
         Returns:
             str: A Serpent material card

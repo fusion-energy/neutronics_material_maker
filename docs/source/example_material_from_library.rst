@@ -33,6 +33,11 @@ Once the object has been initiated the OpenMC or Serpent material card can be ac
     my_mat.openmc_material
     my_mat.serpent_material
 
+Serpent can not read material names that contain spaces or special characters, so
+these are replaced with underscores on the Serpent material card. For example
+"Steel, Stainless 316" is written as "Steel_Stainless_316", which is the name to
+use in the Serpent cell cards.
+
 To access MCNP material it is necessary to also provide an id.
 
 .. code-block:: python
