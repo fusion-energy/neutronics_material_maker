@@ -7,5 +7,4 @@ dependencies:
   - python=3.8
   - openmc
   - pip:
-      - coolprop
       - asteval

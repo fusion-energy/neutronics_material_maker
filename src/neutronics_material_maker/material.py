@@ -25,6 +25,7 @@ from neutronics_material_maker import (
     material_dict,
     zaid_to_isotope,
 )
+from neutronics_material_maker.fluids import fluid_density
 
 OPENMC_AVAILABLE = True
 try:
@@ -112,7 +113,12 @@ class Material:
         density: value to be used as the density. Can be a number or a string.
             if a string then it will be evaluated as an equation to find the
             density and can contain temperature and pressure variables.
-            variables as part of the equation.
+            variables as part of the equation. Can also be a dictionary, as
+            used by the internal collection. {"equation_of_state": "water"}
+            finds the density of a fluid from its temperature and pressure, for
+            any fluid in fluids.json, and {"linear": {"density": 9.99,
+            "temperature": 273.15, "slope": -0.0017}} is a density at a
+            temperature in Kelvin and its change per Kelvin.
         density_unit: the units of density "g/cm3", "g/cc", "kg/m3",
             "atom/b-cm", "atom/cm3"
         atoms_per_unit_cell: The number of atoms in a unit cell of the
@@ -477,6 +483,13 @@ class Material:
             self._density = value
         elif isinstance(value, str):
             self._density = value
+        elif isinstance(value, dict):
+            if ("equation_of_state" in value) == ("linear" in value):
+                raise ValueError(
+                    "Material.density as a dictionary needs either an "
+                    f"'equation_of_state' or a 'linear' key. Not {value}"
+                )
+            self._density = value
         elif isinstance(value, (int, float)):
             if value < 0:
                 raise ValueError(f"Material.density should be above 0. Not {value}")
@@ -745,7 +758,10 @@ class Material:
             openmc material object with density set
         """
 
-        if isinstance(self.density, float):
+        if isinstance(self.density, dict):
+            self.density = self._density_from_dict()
+
+        elif isinstance(self.density, float):
             density = self.density
 
         # a density equation is being used
@@ -812,6 +828,40 @@ class Material:
         )
 
         return openmc_material
+
+    def _density_from_dict(self) -> float:
+        """Calculates the density, in units of density_unit, of a material with
+        an equation of state or a linear fit as its density"""
+
+        if (
+            "default" in self.density
+            and self.temperature is None
+            and self.pressure is None
+        ):
+            return self.density["default"]
+
+        if self.temperature is None:
+            raise ValueError("Material.temperature is needed to calculate the density")
+
+        if "linear" in self.density:
+            fit = self.density["linear"]
+            return fit["density"] + fit["slope"] * (
+                self.temperature - fit["temperature"]
+            )
+
+        if self.pressure is None:
+            raise ValueError("Material.pressure is needed to calculate the density")
+
+        units = {"kg/m3": 1.0, "g/cm3": 1e-3, "g/cc": 1e-3}
+        if self.density_unit not in units:
+            raise ValueError(
+                "Material.density_unit must be one of "
+                f"{list(units)} with an equation of state. Not {self.density_unit}"
+            )
+
+        return units[self.density_unit] * fluid_density(
+            self.density["equation_of_state"], self.temperature, self.pressure
+        )
 
     def _get_atoms_in_crystal(self):
         """Finds the number of atoms in the crystal lactic"""
