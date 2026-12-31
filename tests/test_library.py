@@ -48,3 +48,24 @@ def test_nb3sn_density():
     nb3sn = nmm.Material.from_library("Nb3Sn").openmc_material
     grams = 2 * (3 * 92.906 + 118.71) / 6.02214076e23
     assert nb3sn.density == pytest.approx(grams / 5.293e-8**3, rel=0.002)
+
+
+@pytest.mark.parametrize("name", ["P91", "SST91"])
+def test_grade_91_steels_are_within_the_grade(name):
+    """ranges of ASTM grade 91 in weight percent"""
+    steel = nmm.Material.from_library(name).openmc_material
+    ranges = {
+        "C": (0.08, 0.12),
+        "Cr": (8.0, 9.5),
+        "Mo": (0.85, 1.05),
+        "V": (0.18, 0.25),
+        "Nb": (0.06, 0.10),
+        "Mn": (0.30, 0.60),
+        "Si": (0.20, 0.50),
+    }
+    for element, (low, high) in ranges.items():
+        isotopes = [
+            n for n in steel.get_nuclides() if n.rstrip("0123456789") == element
+        ]
+        grams = sum(steel.get_mass_density(isotope) for isotope in isotopes)
+        assert low <= 100 * grams / steel.density <= high, element
