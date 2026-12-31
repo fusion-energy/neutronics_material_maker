@@ -958,7 +958,12 @@ class Material:
                 msg += f" Did you mean {closest_match}?"
             raise ValueError(msg)
 
-        entry = materials[name].copy()
+        # the number and formula that the PNNL report has are only for reference
+        entry = {
+            key: value
+            for key, value in materials[name].items()
+            if key not in ("number", "formula")
+        }
 
         # customisation of the library entry
         for key, value in kwargs.items():

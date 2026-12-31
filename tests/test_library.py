@@ -154,3 +154,10 @@ def test_natural_uranium_has_the_natural_abundances():
         name: pytest.approx(openmc.data.NATURAL_ABUNDANCE[name])
         for name in ("U234", "U235", "U238")
     }
+
+
+def test_pnnl_entries_have_the_number_and_formula_of_the_report():
+    entries = nmm.AvailableMaterials("pnnl")
+    assert [entry["number"] for entry in entries.values()] == list(range(1, 412))
+    assert sum("formula" in entry for entry in entries.values()) == 227
+    assert entries["Water, Liquid"]["formula"] == "H2O"

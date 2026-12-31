@@ -8,6 +8,11 @@ use std::sync::OnceLock;
 pub struct Library {
     /// The name of the library, `"nmm"` or `"pnnl"`.
     pub name: &'static str,
+    /// A short citation for the library as a whole. Most materials in [`NMM`]
+    /// have their own source, in [`Entry::comment`].
+    pub citation: &'static str,
+    /// Where the library can be read.
+    pub url: &'static str,
     files: &'static [&'static str],
     entries: OnceLock<Vec<Entry>>,
 }
@@ -21,6 +26,8 @@ macro_rules! data {
 /// Fusion materials collected by this package, each with its own source.
 pub static NMM: Library = Library::new(
     "nmm",
+    "neutronics_material_maker",
+    "https://github.com/fusion-energy/neutronics_material_maker",
     data![
         "nmm/breeder_materials.json",
         "nmm/breeder_materials_with_crystal_structure.json",
@@ -38,7 +45,12 @@ pub static NMM: Library = Library::new(
 
 /// The Compendium of Material Composition Data for Radiation Transport
 /// Modeling, PNNL-15870 Rev. 2.
-pub static PNNL: Library = Library::new("pnnl", data!["pnnl/pnnl_materials.json"]);
+pub static PNNL: Library = Library::new(
+    "pnnl",
+    "PNNL-15870, Rev. 2",
+    "https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-15870Rev2.pdf",
+    data!["pnnl/pnnl_materials.json"],
+);
 
 /// Every library.
 pub fn libraries() -> [&'static Library; 2] {
@@ -46,9 +58,16 @@ pub fn libraries() -> [&'static Library; 2] {
 }
 
 impl Library {
-    const fn new(name: &'static str, files: &'static [&'static str]) -> Self {
+    const fn new(
+        name: &'static str,
+        citation: &'static str,
+        url: &'static str,
+        files: &'static [&'static str],
+    ) -> Self {
         Library {
             name,
+            citation,
+            url,
             files,
             entries: OnceLock::new(),
         }
