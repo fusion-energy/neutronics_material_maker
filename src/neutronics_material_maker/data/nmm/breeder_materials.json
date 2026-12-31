@@ -10,9 +10,18 @@
     },
     "FLiNaK": {
         "chemical_equation": "Li2325Na0575F5000K2100",
-        "density": 2.1,
+        "density": {
+            "default": 2.1,
+            "linear": {
+                "density": 2.5793,
+                "temperature": 0,
+                "slope": -0.000624,
+                "min_temperature": 933,
+                "max_temperature": 1170
+            }
+        },
         "density_unit":"g/cm3",
-        "comment": "Based on chemical formula, source 'Fluid Fuel Reactors', J. A. Lane",
+        "comment": "density equation of Chrenkova et al. https://doi.org/10.1016/s0167-7322(02)00063-6, as recommended in table 2 of https://doi.org/10.1016/j.cep.2013.07.008. Without a temperature the density is 2.1, from 'Fluid Fuel Reactors', J. A. Lane",
         "percent_type": "ao",
         "enrichment_target":"Li6",
         "enrichment_type":"ao"

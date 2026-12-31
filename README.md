@@ -119,9 +119,12 @@ lithium 6 content.
 
 ## Usage - Enriched Material
 
-Lithium ceramics used in fusion breeder blankets often contain enriched
-lithium-6 content. This slight change in density is accounted for by the
-neutronics_material_maker.
+Fusion breeder blankets often use lithium enriched in lithium-6. This makes the
+material lighter, as lithium-6 takes up the same space as lithium-7. The density
+of every lithium material in the nmm library follows the enrichment: the
+ceramics, lithium-lead, the molten salts and pure lithium. For the liquids it
+also follows the temperature. If you give a density yourself then it is used as
+it is.
 
 ```python
 import neutronics_material_maker as nmm

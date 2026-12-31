@@ -162,6 +162,9 @@ def test_heavy_water_density():
         ("lithium-lead", lambda t: 99.90 * (0.1 - 16.8e-6 * (t - 273.15))),
         ("FLiBe", lambda t: 2.214 - 4.2e-4 * (t - 273.15)),
         ("Li", lambda t: 0.515 - 1.01e-4 * (t - 273.15 - 200)),
+        ("Pb-17Li", lambda t: 10.52035 - 1.19051e-3 * t),
+        ("FLiNaK", lambda t: 2.5793 - 6.24e-4 * t),
+        ("FLiNaBe", lambda t: 2.43585 - 4.5e-4 * t),
     ],
 )
 def test_linear_densities(name, density):
@@ -172,8 +175,75 @@ def test_linear_densities(name, density):
         assert material.openmc_material.density == pytest.approx(
             density(temperature), rel=1e-12
         )
+
+
+@pytest.mark.parametrize("name", ["Pb", "Pb842Li158", "lithium-lead", "FLiBe", "Li"])
+def test_linear_densities_need_a_temperature(name):
     with pytest.raises(ValueError, match="temperature is needed"):
         nmm.Material.from_library(name, library="nmm").openmc_material
+
+
+@pytest.mark.parametrize(
+    "name, density", [("Pb-17Li", 9.84), ("FLiNaK", 2.1), ("FLiNaBe", 2.05)]
+)
+def test_linear_densities_with_a_default(name, density):
+    """The pressure makes no difference to them"""
+    for pressure in (None, 5e6):
+        material = nmm.Material.from_library(name, library="nmm", pressure=pressure)
+        assert material.openmc_material.density == density
+
+
+BREEDERS = [
+    name
+    for name, entry in nmm.AvailableMaterials("nmm").items()
+    if entry.get("enrichment_target") == "Li6"
+]
+
+
+@pytest.mark.parametrize("name", BREEDERS)
+def test_enrichment_changes_the_mass_but_not_the_number_of_atoms(name):
+    """Li6 and Li7 atoms take up the same space"""
+    natural, enriched = [
+        nmm.Material.from_library(
+            name, library="nmm", temperature=900, enrichment=enrichment
+        ).openmc_material
+        for enrichment in (None, 90)
+    ]
+    assert enriched.density < natural.density
+    atoms, enriched_atoms = [
+        sum(material.get_nuclide_atom_densities().values())
+        for material in (natural, enriched)
+    ]
+    assert enriched_atoms == pytest.approx(atoms, rel=1e-6)
+
+
+def test_every_lithium_breeder_is_enrichable():
+    assert len(BREEDERS) == 12
+
+
+def test_density_of_enriched_lithium():
+    """Pure Li6 has 6.015 / 6.94 of the density of natural lithium"""
+    densities = [
+        nmm.Material.from_library(
+            "Li", library="nmm", temperature=600, enrichment=enrichment
+        ).openmc_material.density
+        for enrichment in (None, 100)
+    ]
+    assert densities[1] / densities[0] == pytest.approx(6.0151 / 6.94, rel=1e-3)
+
+
+def test_enrichment_is_only_applied_to_the_density_once():
+    material = nmm.Material.from_library(
+        "FLiBe", library="nmm", temperature=900, enrichment=90
+    )
+    assert material.openmc_material.density == material.openmc_material.density
+
+
+def test_a_density_that_is_given_is_not_changed_by_enrichment():
+    material = nmm.Material.from_library(
+        "FLiBe", library="nmm", density=1.9, enrichment=90
+    )
+    assert material.openmc_material.density == 1.9
 
 
 @pytest.mark.parametrize(
@@ -184,6 +254,9 @@ def test_linear_densities(name, density):
         ("lithium-lead", 513.15, 623.15),
         ("FLiBe", 731.15, 1073.15),
         ("Li", 473.15, 1873.15),
+        ("Pb-17Li", 508, 880),
+        ("FLiNaK", 933, 1170),
+        ("FLiNaBe", 800, 1025),
     ],
 )
 def test_linear_densities_warn_outside_their_range(name, lowest, highest):

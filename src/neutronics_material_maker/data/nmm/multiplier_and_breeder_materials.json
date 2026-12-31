@@ -38,18 +38,36 @@
     },
     "FLiNaBe": {
         "chemical_equation": "Li31Na31Be38F138",
-        "density": 2.05,
+        "density": {
+            "default": 2.05,
+            "linear": {
+                "density": 2.43585,
+                "temperature": 0,
+                "slope": -0.00045,
+                "min_temperature": 800,
+                "max_temperature": 1025
+            }
+        },
         "density_unit":"g/cm3",
-        "comment": "Based on chemical formula, source 10.13182/FST14-975 using LiF-31%/NaF-31%/BeF2-38% from table 1",
+        "comment": "density equation of Williams et al., as recommended in table 2 of https://doi.org/10.1016/j.cep.2013.07.008. Composition of LiF-31%/NaF-31%/BeF2-38% and the density without a temperature, 2.05, from table 1 of https://doi.org/10.13182/FST14-975",
         "percent_type": "ao",
         "enrichment_target":"Li6",
         "enrichment_type":"ao"
     },
     "Pb-17Li": {
         "chemical_equation": "Pb83Li17",
-        "density": 9.84,
+        "density": {
+            "default": 9.84,
+            "linear": {
+                "density": 10.52035,
+                "temperature": 0,
+                "slope": -0.00119051,
+                "min_temperature": 508,
+                "max_temperature": 880
+            }
+        },
         "density_unit": "g/cm3",
-        "comment": "eutectic Pb-17at.%Li with natural lithium; density at 300 C from Mas de les Valls et al., J. Nucl. Mater. 376 (2008) 353",
+        "comment": "eutectic Pb-17at.%Li, density equation of Mas de les Valls et al. https://doi.org/10.1016/j.jnucmat.2008.02.016. Without a temperature the density is that at 300 C",
         "percent_type": "ao",
         "enrichment_target": "Li6",
         "enrichment_type": "ao"
