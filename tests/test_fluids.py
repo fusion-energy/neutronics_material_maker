@@ -107,35 +107,51 @@ def test_coolants_do_not_need_coolprop(monkeypatch):
     monkeypatch.setitem(sys.modules, "CoolProp", None)
     monkeypatch.setitem(sys.modules, "CoolProp.CoolProp", None)
     for name in COOLANTS:
-        material = nmm.Material.from_library(name, temperature=573.15, pressure=8e6)
+        material = nmm.Material.from_library(
+            name, library="nmm", temperature=573.15, pressure=8e6
+        )
         assert material.openmc_material.density > 0
 
 
 def test_density_units():
     """Helium is in kg/m3 and the other coolants in g/cm3"""
-    helium = nmm.Material.from_library("He", temperature=673.15, pressure=8e6)
+    helium = nmm.Material.from_library(
+        "He", library="nmm", temperature=673.15, pressure=8e6
+    )
     assert helium.openmc_material.density_units == "kg/m3"
     assert helium.openmc_material.density == pytest.approx(5.64, abs=0.01)
 
-    water = nmm.Material.from_library("H2O", temperature=573.15, pressure=15.5e6)
+    water = nmm.Material.from_library(
+        "H2O", library="nmm", temperature=573.15, pressure=15.5e6
+    )
     assert water.openmc_material.density_units == "g/cm3"
     assert water.openmc_material.density == pytest.approx(0.7265, abs=0.0005)
 
     with pytest.raises(ValueError, match="density_unit"):
         nmm.Material.from_library(
-            "H2O", temperature=573.15, pressure=15.5e6, density_unit="atom/b-cm"
+            "H2O",
+            library="nmm",
+            temperature=573.15,
+            pressure=15.5e6,
+            density_unit="atom/b-cm",
         ).openmc_material
 
 
 def test_heavy_water_density():
     """1.1 unless the temperature and pressure are given"""
-    assert nmm.Material.from_library("D2O").openmc_material.density == 1.1
+    assert (
+        nmm.Material.from_library("D2O", library="nmm").openmc_material.density == 1.1
+    )
 
-    hot = nmm.Material.from_library("D2O", temperature=573.15, pressure=15.5e6)
+    hot = nmm.Material.from_library(
+        "D2O", library="nmm", temperature=573.15, pressure=15.5e6
+    )
     assert hot.openmc_material.density == pytest.approx(0.801, abs=0.001)
 
     with pytest.raises(ValueError, match="pressure is needed"):
-        nmm.Material.from_library("D2O", temperature=573.15).openmc_material
+        nmm.Material.from_library(
+            "D2O", library="nmm", temperature=573.15
+        ).openmc_material
 
 
 @pytest.mark.parametrize(
@@ -150,12 +166,14 @@ def test_heavy_water_density():
 )
 def test_linear_densities(name, density):
     for temperature in (500, 600, 800):
-        material = nmm.Material.from_library(name, temperature=temperature)
+        material = nmm.Material.from_library(
+            name, library="nmm", temperature=temperature
+        )
         assert material.openmc_material.density == pytest.approx(
             density(temperature), rel=1e-12
         )
     with pytest.raises(ValueError, match="temperature is needed"):
-        nmm.Material.from_library(name).openmc_material
+        nmm.Material.from_library(name, library="nmm").openmc_material
 
 
 @pytest.mark.parametrize(
@@ -172,10 +190,14 @@ def test_linear_densities_warn_outside_their_range(name, lowest, highest):
     with warnings.catch_warnings():
         warnings.simplefilter("error", UserWarning)
         for temperature in (lowest, highest):
-            nmm.Material.from_library(name, temperature=temperature).openmc_material
+            nmm.Material.from_library(
+                name, library="nmm", temperature=temperature
+            ).openmc_material
     for temperature in (lowest - 1, highest + 1):
         with pytest.warns(UserWarning, match=f"{name} is made for {lowest} to"):
-            nmm.Material.from_library(name, temperature=temperature).openmc_material
+            nmm.Material.from_library(
+                name, library="nmm", temperature=temperature
+            ).openmc_material
 
 
 def test_density_dictionary_needs_one_kind_of_density():

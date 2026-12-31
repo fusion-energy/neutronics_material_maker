@@ -14,7 +14,7 @@ class test_object_properties(unittest.TestCase):
     def test_error_raised_when_enrichment_and_enrichment_target(self):
         def error_raised_correctly():
             test_material = nmm.Material.from_library(
-                name="WC", enrichment=90, enrichment_target=None
+                name="WC", library="nmm", enrichment=90, enrichment_target=None
             )
             test_material.openmc_material
 
@@ -25,13 +25,16 @@ class test_object_properties(unittest.TestCase):
         selectivly propagated to the openmc_material and that the density
         remains unchanged"""
 
-        test_mat = nmm.Material.from_library("FLiBe", temperature=80, pressure=1)
+        test_mat = nmm.Material.from_library(
+            "FLiBe", library="nmm", temperature=80, pressure=1
+        )
 
         assert test_mat.temperature == 80
         assert test_mat.openmc_material.temperature == 80
 
         test_mat_2 = nmm.Material.from_library(
             name="FLiBe",
+            library="nmm",
             temperature=80,
             pressure=1,
             temperature_to_neutronics_code=False,
@@ -46,7 +49,9 @@ class test_object_properties(unittest.TestCase):
         selectivly propagated to the serpent_material and that the density
         remains unchanged"""
 
-        test_mat = nmm.Material.from_library(name="FLiBe", temperature=180, pressure=2)
+        test_mat = nmm.Material.from_library(
+            name="FLiBe", library="nmm", temperature=180, pressure=2
+        )
 
         assert test_mat.temperature == 180
         assert test_mat.openmc_material.temperature == 180
@@ -54,6 +59,7 @@ class test_object_properties(unittest.TestCase):
 
         test_mat_2 = nmm.Material.from_library(
             name="FLiBe",
+            library="nmm",
             temperature=180,
             pressure=1,
             temperature_to_neutronics_code=False,
@@ -65,15 +71,17 @@ class test_object_properties(unittest.TestCase):
         assert test_mat.openmc_material.density == test_mat_2.openmc_material.density
 
     def test_density_of_material_is_set_from_equation(self):
-        test_mat = nmm.Material.from_library("FLiBe", temperature=80, pressure=1)
+        test_mat = nmm.Material.from_library(
+            "FLiBe", library="nmm", temperature=80, pressure=1
+        )
         assert test_mat.density is not None
 
     def test_density_of_material_is_set_from_crystal(self):
-        test_mat = nmm.Material.from_library("Li4SiO4")
+        test_mat = nmm.Material.from_library("Li4SiO4", library="nmm")
         assert test_mat.density is not None
 
     def test_density_of_material_is_set(self):
-        test_mat = nmm.Material.from_library("eurofer")
+        test_mat = nmm.Material.from_library("eurofer", library="nmm")
         assert test_mat.density is not None
 
     def test_material_from_elements(self):
@@ -124,23 +132,25 @@ class test_object_properties(unittest.TestCase):
         assert "Li7" in test_mat.openmc_material.get_nuclides()
 
     def test_iron_density(self):
-        test_mat = nmm.Material.from_library("Iron")
+        test_mat = nmm.Material.from_library("Iron", library="pnnl")
         assert test_mat.openmc_material.density == 7.874
 
-        test_mat = nmm.Material.from_library("Iron")
+        test_mat = nmm.Material.from_library("Iron", library="pnnl")
         serpent_density = test_mat.serpent_material.split("\n")[0].split()[2]
         assert float(serpent_density) == pytest.approx(-7.874)
 
-        test_mat = nmm.Material.from_library("Iron", material_id=45)
+        test_mat = nmm.Material.from_library("Iron", library="pnnl", material_id=45)
         mcnp_density = test_mat.mcnp_material.split("\n")[0].split()[3]
         assert float(mcnp_density) == pytest.approx(7.874)
 
-        test_mat = nmm.Material.from_library("Iron", volume_in_cm3=100)
+        test_mat = nmm.Material.from_library("Iron", library="pnnl", volume_in_cm3=100)
         fispact_density = test_mat.fispact_material.split("\n")[0].split()[1]
         assert float(fispact_density) == pytest.approx(7.874)
 
     def test_fispact_material(self):
-        test_mat = nmm.Material.from_library("Li4SiO4", volume_in_cm3=1.0)
+        test_mat = nmm.Material.from_library(
+            "Li4SiO4", library="nmm", volume_in_cm3=1.0
+        )
         line_by_line_material = test_mat.fispact_material.split("\n")
 
         assert len(line_by_line_material) == 10
@@ -164,7 +174,9 @@ class test_object_properties(unittest.TestCase):
         assert dict_of_fispact_mats["O18"] == pytest.approx(9.324307302413e19)
 
     def test_fispact_material_with_volume(self):
-        test_mat = nmm.Material.from_library("Li4SiO4", volume_in_cm3=2.0)
+        test_mat = nmm.Material.from_library(
+            "Li4SiO4", library="nmm", volume_in_cm3=2.0
+        )
         line_by_line_material = test_mat.fispact_material.split("\n")
 
         assert len(line_by_line_material) == 10
@@ -189,14 +201,16 @@ class test_object_properties(unittest.TestCase):
 
     def test_mcnp_material_suffix(self):
         test_material1 = nmm.Material.from_library(
-            name="Nb3Sn", zaid_suffix=".21c", material_id=27
+            name="Nb3Sn", library="nmm", zaid_suffix=".21c", material_id=27
         )
         mcnp_material1 = test_material1.mcnp_material
         test_material2 = nmm.Material.from_library(
-            name="Nb3Sn", zaid_suffix=".30c", material_id=27
+            name="Nb3Sn", library="nmm", zaid_suffix=".30c", material_id=27
         )
         mcnp_material2 = test_material2.mcnp_material
-        test_material3 = nmm.Material.from_library(name="Nb3Sn", material_id=27)
+        test_material3 = nmm.Material.from_library(
+            name="Nb3Sn", library="nmm", material_id=27
+        )
         mcnp_material3 = test_material3.mcnp_material
 
         assert len(mcnp_material3) < len(mcnp_material2)
@@ -206,6 +220,7 @@ class test_object_properties(unittest.TestCase):
     def test_mcnp_material_lines(self):
         test_material = nmm.Material.from_library(
             name="Nb3Sn",
+            library="nmm",
             density=3,
             zaid_suffix=".30c",
             decimal_places=6,
@@ -237,6 +252,7 @@ class test_object_properties(unittest.TestCase):
     def test_mcnp_material_lines_with_decimal_places(self):
         test_material = nmm.Material.from_library(
             name="Nb3Sn",
+            library="nmm",
             density=3,
             zaid_suffix=".30c",
             material_id=27,
@@ -300,7 +316,7 @@ class test_object_properties(unittest.TestCase):
         """Serpent reads a negative density as g/cm3 and a positive density as
         atoms/barn-cm, so the mass density needs a minus sign whichever units
         or method were used to make the material"""
-        iron = nmm.Material.from_library("Iron")
+        iron = nmm.Material.from_library("Iron", library="pnnl")
         iron_in_kg_m3 = nmm.Material(
             name="iron_kg_m3",
             elements={"Fe": 1.0},
@@ -315,10 +331,12 @@ class test_object_properties(unittest.TestCase):
             density=0.0849,
             density_unit="atom/b-cm",
         )
-        hot_water = nmm.Material.from_library("H2O", temperature=573, pressure=15e6)
+        hot_water = nmm.Material.from_library(
+            "H2O", library="nmm", temperature=573, pressure=15e6
+        )
         mixture = nmm.Material.from_mixture(
             name="mixture",
-            materials=[iron, nmm.Material.from_library("eurofer")],
+            materials=[iron, nmm.Material.from_library("eurofer", library="nmm")],
             fracs=[0.4, 0.6],
             percent_type="vo",
         )
@@ -360,13 +378,17 @@ class test_object_properties(unittest.TestCase):
         assert "-" in line_by_line_material[11]
 
     def test_serpent_material_suffix(self):
-        test_material1 = nmm.Material.from_library(name="Nb3Sn", zaid_suffix=".21c")
+        test_material1 = nmm.Material.from_library(
+            name="Nb3Sn", library="nmm", zaid_suffix=".21c"
+        )
         serpent_material1 = test_material1.serpent_material
 
-        test_material2 = nmm.Material.from_library(name="Nb3Sn", zaid_suffix=".30c")
+        test_material2 = nmm.Material.from_library(
+            name="Nb3Sn", library="nmm", zaid_suffix=".30c"
+        )
         serpent_material2 = test_material2.serpent_material
 
-        test_material3 = nmm.Material.from_library(name="Nb3Sn")
+        test_material3 = nmm.Material.from_library(name="Nb3Sn", library="nmm")
         serpent_material3 = test_material3.serpent_material
 
         assert len(serpent_material3) < len(serpent_material2)
@@ -375,7 +397,7 @@ class test_object_properties(unittest.TestCase):
 
     def test_serpent_material_lines(self):
         test_material = nmm.Material.from_library(
-            name="Nb3Sn", density=3, zaid_suffix=".30c"
+            name="Nb3Sn", library="nmm", density=3, zaid_suffix=".30c"
         )
         line_by_line_material = test_material.serpent_material.split("\n")
 
@@ -398,6 +420,7 @@ class test_object_properties(unittest.TestCase):
     def test_serpent_material_lines_with_decimal_places(self):
         test_material = nmm.Material.from_library(
             name="Nb3Sn",
+            library="nmm",
             density=3.3333,
             zaid_suffix=".30c",
             decimal_places=4,
@@ -428,6 +451,7 @@ class test_object_properties(unittest.TestCase):
         lithium_lead_elements = "Li" + str(li_fraction) + "Pb" + str(pb_fraction)
         test_material = nmm.Material.from_library(
             "lithium-lead",
+            library="nmm",
             enrichment=enrichment,
             enrichment_target="Li6",
             enrichment_type="ao",
@@ -470,6 +494,7 @@ class test_object_properties(unittest.TestCase):
         lithium_lead_elements = "Li" + str(li_fraction) + "Pb" + str(pb_fraction)
         test_material = nmm.Material.from_library(
             "lithium-lead",
+            library="nmm",
             enrichment=enrichment,
             enrichment_target="Li6",
             enrichment_type="ao",
@@ -505,42 +530,43 @@ class test_object_properties(unittest.TestCase):
         # these tests fail because the density value is too far away from calculated value
         # however, this could be becuase the density values are rounded to 2 dp
 
-        test_mat = nmm.Material.from_library(name="Li4SiO4")
+        test_mat = nmm.Material.from_library(name="Li4SiO4", library="nmm")
         assert test_mat.openmc_material.density == pytest.approx(2.32, rel=0.01)
 
-        test_mat = nmm.Material.from_library(name="Li2SiO3")
+        test_mat = nmm.Material.from_library(name="Li2SiO3", library="nmm")
         assert test_mat.openmc_material.density == pytest.approx(2.44, rel=0.01)
 
-        test_mat = nmm.Material.from_library(name="Li2ZrO3")
+        test_mat = nmm.Material.from_library(name="Li2ZrO3", library="nmm")
         assert test_mat.openmc_material.density == pytest.approx(4.03, rel=0.01)
 
-        test_mat = nmm.Material.from_library(name="Li2TiO3")
+        test_mat = nmm.Material.from_library(name="Li2TiO3", library="nmm")
         assert test_mat.openmc_material.density == pytest.approx(3.34, rel=0.01)
 
-        test_mat = nmm.Material.from_library(name="Li8PbO6")
+        test_mat = nmm.Material.from_library(name="Li8PbO6", library="nmm")
         assert test_mat.openmc_material.density == pytest.approx(4.14, rel=0.01)
 
-        test_mat = nmm.Material.from_library(name="Be")
+        test_mat = nmm.Material.from_library(name="Be", library="nmm")
         assert test_mat.openmc_material.density == pytest.approx(1.88, rel=0.01)
 
-        test_mat = nmm.Material.from_library(name="Be12Ti")
+        test_mat = nmm.Material.from_library(name="Be12Ti", library="nmm")
         assert test_mat.openmc_material.density == pytest.approx(2.28, rel=0.01)
 
-        test_mat = nmm.Material.from_library(name="Ba5Pb3")
+        test_mat = nmm.Material.from_library(name="Ba5Pb3", library="nmm")
         assert test_mat.openmc_material.density == pytest.approx(5.84, rel=0.01)
 
-        test_mat = nmm.Material.from_library(name="Nd5Pb4")
+        test_mat = nmm.Material.from_library(name="Nd5Pb4", library="nmm")
         assert test_mat.openmc_material.density == pytest.approx(8.79, rel=0.01)
 
-        test_mat = nmm.Material.from_library(name="Zr5Pb3")
+        test_mat = nmm.Material.from_library(name="Zr5Pb3", library="nmm")
         assert test_mat.openmc_material.density == pytest.approx(9.71, rel=0.01)
 
         #  TODO extra checks for all the crystals needed here
 
     def test_density_of_enriched_crystals(self):
-        test_mat = nmm.Material.from_library(name="Li4SiO4")
+        test_mat = nmm.Material.from_library(name="Li4SiO4", library="nmm")
         test_mat_enriched = nmm.Material.from_library(
             name="Li4SiO4",
+            library="nmm",
             enrichment=50.0,
             enrichment_target="Li6",
             enrichment_type="ao",
@@ -550,9 +576,9 @@ class test_object_properties(unittest.TestCase):
         )
 
     def test_density_of_packed_crystals(self):
-        test_mat = nmm.Material.from_library(name="Li4SiO4")
+        test_mat = nmm.Material.from_library(name="Li4SiO4", library="nmm")
         test_mat_packed = nmm.Material.from_library(
-            name="Li4SiO4", packing_fraction=0.35
+            name="Li4SiO4", library="nmm", packing_fraction=0.35
         )
         assert (
             test_mat.openmc_material.density * 0.35
@@ -566,6 +592,7 @@ class test_object_properties(unittest.TestCase):
         lithium_lead_elements = "Li" + str(li_fraction) + "Pb" + str(pb_fraction)
         test_material = nmm.Material.from_library(
             "lithium-lead",
+            library="nmm",
             chemical_equation=lithium_lead_elements,
             temperature=450,
         )
@@ -584,42 +611,48 @@ class test_object_properties(unittest.TestCase):
         def enrichment_too_high():
             """checks a ValueError is raised when enrichment is over 100"""
 
-            nmm.Material.from_library("Li4SiO4", enrichment=200)
+            nmm.Material.from_library("Li4SiO4", library="nmm", enrichment=200)
 
         self.assertRaises(ValueError, enrichment_too_high)
 
         def enrichment_too_low():
             """checks a ValueError is raised when enrichment is under 0"""
 
-            nmm.Material.from_library("Li4SiO4", enrichment=-10)
+            nmm.Material.from_library("Li4SiO4", library="nmm", enrichment=-10)
 
         self.assertRaises(ValueError, enrichment_too_low)
 
         def incorrect_pressure():
             """checks a ValueError is raised when pressure is below 0"""
 
-            nmm.Material.from_library("H2O", temperature=283, pressure=-1e6)
+            nmm.Material.from_library(
+                "H2O", library="nmm", temperature=283, pressure=-1e6
+            )
 
         self.assertRaises(ValueError, incorrect_pressure)
 
         def incorrect_temperature():
             """checks a ValueError is raised when temperature is below 0"""
 
-            nmm.Material.from_library("H2O", temperature=-10, pressure=1e6)
+            nmm.Material.from_library(
+                "H2O", library="nmm", temperature=-10, pressure=1e6
+            )
 
         self.assertRaises(ValueError, incorrect_temperature)
 
         def incorrect_temperature_too_low():
             """checks a ValueError is raised when temperature is below absolute zero"""
 
-            nmm.Material.from_library("H2O", temperature=-1, pressure=1e6)
+            nmm.Material.from_library(
+                "H2O", library="nmm", temperature=-1, pressure=1e6
+            )
 
         self.assertRaises(ValueError, incorrect_temperature_too_low)
 
         def incorrect_elements_chemical_equation_usage():
             """checks a ValueError is raised when the both chemical_equation and elements are used"""
 
-            nmm.Material.from_library(
+            nmm.Material(
                 name="my_mat",
                 enrichment=50.0,
                 chemical_equation="Li4SiO4",
@@ -634,6 +667,7 @@ class test_object_properties(unittest.TestCase):
 
             nmm.Material.from_library(
                 name="Li4SiO4",
+                library="nmm",
                 enrichment=50.0,
                 enrichment_target="Li9",
                 enrichment_type="ao",
@@ -646,6 +680,7 @@ class test_object_properties(unittest.TestCase):
 
             nmm.Material.from_library(
                 name="He",
+                library="nmm",
                 pressure=1e6,
             )
 
@@ -656,6 +691,7 @@ class test_object_properties(unittest.TestCase):
 
             nmm.Material.from_library(
                 name="H2O",
+                library="nmm",
                 pressure=1e6,
             )
 
@@ -666,6 +702,7 @@ class test_object_properties(unittest.TestCase):
 
             nmm.Material.from_library(
                 name="CO2",
+                library="nmm",
                 pressure=1e6,
             )
 
@@ -675,7 +712,7 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the temperature is not set"""
 
             test_material = nmm.Material.from_library(
-                "H2O", temperature=283, pressure=-1e6
+                "H2O", library="nmm", temperature=283, pressure=-1e6
             )
             test_material.name = 1
 
@@ -685,7 +722,7 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the temperature is not set"""
 
             nmm.Material.from_library(
-                "eurofer", density=1.0, density_unit="grams per cm3"
+                "eurofer", library="nmm", density=1.0, density_unit="grams per cm3"
             )
 
         self.assertRaises(ValueError, test_incorrect_density_unit_type)
@@ -694,7 +731,7 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the temperature is not set"""
 
             nmm.Material.from_library(
-                "eurofer", density=1.0, percent_type="weight percent"
+                "eurofer", library="nmm", density=1.0, percent_type="weight percent"
             )
 
         self.assertRaises(ValueError, test_incorrect_percent_type_type)
@@ -703,7 +740,7 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the temperature is not set"""
 
             nmm.Material.from_library(
-                "eurofer", density=1.0, enrichment_type="weight percent"
+                "eurofer", library="nmm", density=1.0, enrichment_type="weight percent"
             )
 
         self.assertRaises(ValueError, test_incorrect_enrichment_type_type)
@@ -711,28 +748,32 @@ class test_object_properties(unittest.TestCase):
         def test_incorrect_atoms_per_unit_cell():
             """checks a ValueError is raised when the temperature is not set"""
 
-            nmm.Material.from_library("eurofer", atoms_per_unit_cell=-1.0)
+            nmm.Material.from_library(
+                "eurofer", library="nmm", atoms_per_unit_cell=-1.0
+            )
 
         self.assertRaises(ValueError, test_incorrect_atoms_per_unit_cell)
 
         def test_incorrect_volume_of_unit_cell_cm3():
             """checks a ValueError is raised when the temperature is not set"""
 
-            nmm.Material.from_library("eurofer", volume_of_unit_cell_cm3=-1.0)
+            nmm.Material.from_library(
+                "eurofer", library="nmm", volume_of_unit_cell_cm3=-1.0
+            )
 
         self.assertRaises(ValueError, test_incorrect_volume_of_unit_cell_cm3)
 
         def test_incorrect_temperature():
             """checks a ValueError is raised when the temperature is not set"""
 
-            nmm.Material.from_library("eurofer", temperature=-1.0)
+            nmm.Material.from_library("eurofer", library="nmm", temperature=-1.0)
 
         self.assertRaises(ValueError, test_incorrect_temperature)
 
         def test_incorrect_zaid_suffix_type():
             """checks a ValueError is raised when the temperature is not set"""
 
-            nmm.Material.from_library("eurofer", zaid_suffix=0.80)
+            nmm.Material.from_library("eurofer", library="nmm", zaid_suffix=0.80)
 
         self.assertRaises(ValueError, test_incorrect_zaid_suffix_type)
 
@@ -740,7 +781,7 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the packing_fraction is the
             wrong type"""
 
-            nmm.Material.from_library("eurofer", packing_fraction="1")
+            nmm.Material.from_library("eurofer", library="nmm", packing_fraction="1")
 
         self.assertRaises(ValueError, test_incorrect_packing_fraction)
 
@@ -748,7 +789,7 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the packing_fraction is the
             too large"""
 
-            nmm.Material.from_library("eurofer", packing_fraction=1.1)
+            nmm.Material.from_library("eurofer", library="nmm", packing_fraction=1.1)
 
         self.assertRaises(ValueError, test_too_large_packing_fraction)
 
@@ -756,7 +797,7 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the packing_fraction is the
             too large"""
 
-            nmm.Material.from_library("eurofer", packing_fraction=-0.1)
+            nmm.Material.from_library("eurofer", library="nmm", packing_fraction=-0.1)
 
         self.assertRaises(ValueError, test_too_small_packing_fraction)
 
@@ -764,7 +805,7 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the chemical_equation is the
             not a str"""
 
-            nmm.Material.from_library("eurofer", chemical_equation=-0.1)
+            nmm.Material.from_library("eurofer", library="nmm", chemical_equation=-0.1)
 
         self.assertRaises(ValueError, test_chemical_equation_wrong_type)
 
@@ -773,7 +814,7 @@ class test_object_properties(unittest.TestCase):
             too large"""
 
             nmm.Material.from_library(
-                "Li4SiO4", enrichment=101, enrichment_target="Li6"
+                "Li4SiO4", library="nmm", enrichment=101, enrichment_target="Li6"
             )
 
         self.assertRaises(ValueError, test_enrichment_too_high)
@@ -782,7 +823,9 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the enrichment is the
             too small"""
 
-            nmm.Material.from_library("Li4SiO4", enrichment=-1, enrichment_target="Li6")
+            nmm.Material.from_library(
+                "Li4SiO4", library="nmm", enrichment=-1, enrichment_target="Li6"
+            )
 
         self.assertRaises(ValueError, test_enrichment_too_low)
 
@@ -790,7 +833,7 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the pressure is the
             too small"""
 
-            nmm.Material.from_library("Li4SiO4", pressure=-1)
+            nmm.Material.from_library("Li4SiO4", library="nmm", pressure=-1)
 
         self.assertRaises(ValueError, test_pressure_too_low)
 
@@ -798,7 +841,7 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the comment is the
             not a string"""
 
-            nmm.Material.from_library("Li4SiO4", comment=-1)
+            nmm.Material.from_library("Li4SiO4", library="nmm", comment=-1)
 
         self.assertRaises(ValueError, test_comment_wrong_type)
 
@@ -806,7 +849,7 @@ class test_object_properties(unittest.TestCase):
             """checks a ValueError is raised when the material_id is the
             not an int"""
 
-            nmm.Material.from_library("Li4SiO4", material_id="one")
+            nmm.Material.from_library("Li4SiO4", library="nmm", material_id="one")
 
         self.assertRaises(ValueError, test_material_id_wrong_type)
 
@@ -828,6 +871,7 @@ class test_object_properties(unittest.TestCase):
 
             nmm.Material.from_library(
                 name="Li4SiO4",
+                library="nmm",
                 enrichment=50.0,
                 enrichment_target="Li6",
                 enrichment_type="ao",
@@ -842,6 +886,7 @@ class test_object_properties(unittest.TestCase):
 
             test_material = nmm.Material.from_library(
                 name="Li4SiO4",
+                library="nmm",
                 enrichment=50.0,
                 enrichment_target="Li6",
                 enrichment_type="ao",
@@ -858,6 +903,7 @@ class test_object_properties(unittest.TestCase):
 
             test_material = nmm.Material.from_library(
                 name="Li4SiO4",
+                library="nmm",
                 enrichment=50.0,
                 enrichment_target="Li6",
                 enrichment_type="ao",
@@ -873,6 +919,7 @@ class test_object_properties(unittest.TestCase):
 
             test_material = nmm.Material.from_library(
                 name="Li4SiO4",
+                library="nmm",
                 enrichment=50.0,
                 enrichment_target="Li6",
                 enrichment_type="ao",
@@ -889,6 +936,7 @@ class test_object_properties(unittest.TestCase):
 
             test_material = nmm.Material.from_library(
                 name="Li4SiO4",
+                library="nmm",
                 enrichment=50.0,
                 enrichment_target="Li6",
                 enrichment_type="ao",
@@ -904,6 +952,7 @@ class test_object_properties(unittest.TestCase):
 
         nmm.Material.from_library(
             name="Li4SiO4",
+            library="nmm",
             enrichment=50.0,
             enrichment_target="Li6",
             enrichment_type="ao",
@@ -915,6 +964,7 @@ class test_object_properties(unittest.TestCase):
 
         nmm.Material.from_library(
             name="Li4SiO4",
+            library="nmm",
             enrichment=50.0,
             enrichment_target="Li6",
             enrichment_type="ao",
@@ -923,13 +973,13 @@ class test_object_properties(unittest.TestCase):
 
     def test_json_dump_works(self):
         test_material = nmm.Material.from_library(
-            name="H2O", temperature=373, pressure=1e6
+            name="H2O", library="nmm", temperature=373, pressure=1e6
         )
         assert isinstance(json.dumps(test_material), str)
 
     def test_json_dump_contains_correct_keys(self):
         test_material = nmm.Material.from_library(
-            name="H2O", temperature=373, pressure=1e6, comment="test"
+            name="H2O", library="nmm", temperature=373, pressure=1e6, comment="test"
         )
         test_material_in_json_form = test_material.to_json()
 
@@ -943,7 +993,9 @@ class test_object_properties(unittest.TestCase):
         assert "temperature" in test_material_in_json_form["H2O"].keys()
 
     def test_json_dump_contains_correct_keys_2(self):
-        test_material = nmm.Material.from_library(name="Li4SiO4", enrichment=90)
+        test_material = nmm.Material.from_library(
+            name="Li4SiO4", library="nmm", enrichment=90
+        )
         test_material_in_json_form = test_material.to_json()
 
         assert "atoms_per_unit_cell" in test_material_in_json_form["Li4SiO4"].keys()
@@ -959,7 +1011,9 @@ class test_object_properties(unittest.TestCase):
         assert "volume_of_unit_cell_cm3" in test_material_in_json_form["Li4SiO4"].keys()
 
     def test_json_dump_contains_correct_values(self):
-        test_material = nmm.Material.from_library("H2O", temperature=373, pressure=1e6)
+        test_material = nmm.Material.from_library(
+            "H2O", library="nmm", temperature=373, pressure=1e6
+        )
         test_material_in_json_form = test_material.to_json()
 
         assert test_material_in_json_form["H2O"]["pressure"] == 1e6
@@ -971,7 +1025,7 @@ class test_object_properties(unittest.TestCase):
         attribute of the openmc materials"""
 
         test_material = nmm.Material.from_library(
-            "H2O", temperature=383, pressure=15.5e6
+            "H2O", library="nmm", temperature=383, pressure=15.5e6
         )
 
         assert test_material.temperature == 383
@@ -987,7 +1041,7 @@ class test_object_properties(unittest.TestCase):
         attribute of the openmc materials"""
 
         test_material = nmm.Material.from_library(
-            "H2O", temperature=300, pressure=15.5e6
+            "H2O", library="nmm", temperature=300, pressure=15.5e6
         )
 
         assert test_material.temperature == 300
@@ -1002,7 +1056,7 @@ class test_object_properties(unittest.TestCase):
         """checks that the temperature set in K ends up in the temperature
         attribute of the openmc materials"""
 
-        test_material = nmm.Material.from_library("WC")
+        test_material = nmm.Material.from_library("WC", library="nmm")
         assert test_material.openmc_material.temperature is None
 
         line_by_line_material = test_material.serpent_material.split("\n")
@@ -1017,7 +1071,11 @@ class test_object_properties(unittest.TestCase):
         # the asteval sandbox, which must reject it.  os.system is never called.
         with pytest.raises(NameError):
             nmm.Material.from_library(
-                name="Nb3Sn", temperature=373, pressure=1e6, density="os.system('ls')"
+                name="Nb3Sn",
+                library="nmm",
+                temperature=373,
+                pressure=1e6,
+                density="os.system('ls')",
             )
 
 
@@ -1059,7 +1117,7 @@ def test_coolprop_missing_gives_helpful_error():
 def test_cucrzr_is_within_the_iter_grade():
     """ITER grade CuCrZr has 0.6-0.9 wt% Cr and 0.07-0.15 wt% Zr"""
     for name in ["CuCrZr", "CuCrZr_with_impurities"]:
-        elements = nmm.material_dict[name]["elements"]
+        elements = nmm.material_dict["nmm"][name]["elements"]
         assert 0.006 <= elements["Cr"] <= 0.009
         assert 0.0007 <= elements["Zr"] <= 0.0015
         assert sum(elements.values()) == pytest.approx(1.0, abs=1e-6)

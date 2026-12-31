@@ -10,13 +10,14 @@ HEADER = """\
 Available materials
 ===================
 
-These are all the materials that ``Material.from_library`` can make, by their name.
+These are all the materials that ``Material.from_library`` can make, by the name of
+their library and their own name.
 
 .. code-block:: python
 
     import neutronics_material_maker as nmm
 
-    my_mat = nmm.Material.from_library(name='eurofer')
+    my_mat = nmm.Material.from_library(name='eurofer', library='nmm')
 
 Some of the densities depend on the temperature, or on the temperature and the
 pressure, which are then needed as well.
@@ -39,9 +40,15 @@ pressure, which are then needed as well.
     });
     </script>
 
-.. contents:: Collections
+.. contents:: Libraries
    :local:
 """
+
+
+LIBRARIES = {
+    "nmm": "This package's own collection of fusion materials.",
+    "pnnl": "The compendium of material compositions PNNL-15870 Rev. 2.",
+}
 
 
 def composition(entry: dict) -> str:
@@ -71,11 +78,14 @@ def escape(text: str) -> str:
 
 def write_material_list(app=None) -> None:
     page = [HEADER]
-    # the largest collection is last, so that the others are easy to find
-    for path in sorted(DATA.rglob("*.json"), key=lambda path: path.stat().st_size):
+    for path in sorted(DATA.glob("*/*.json")):
+        library = path.parent.name
+        if library in LIBRARIES:
+            title = f"Library {library}"
+            page.append(f"\n{title}\n{'-' * len(title)}\n\n{LIBRARIES.pop(library)}")
         title = path.stem.replace("_", " ").capitalize().replace("Pnnl", "PNNL")
         page += [
-            f"\n{title}\n{'-' * len(title)}\n",
+            f"\n{title}\n{'^' * len(title)}\n",
             ".. list-table::",
             "   :class: materials",
             "   :header-rows: 1",

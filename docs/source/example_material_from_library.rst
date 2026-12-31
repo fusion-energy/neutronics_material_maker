@@ -4,15 +4,19 @@ Example Material.from_library() usage
 Usage - finding available materials
 -----------------------------------
 
-Each of the materials available is stored in an internal dictionary that can be
-accessed using the AvailableMaterials() command. They are also listed in
-:doc:`material_list`.
+The materials are in libraries. Two come with the package: 'nmm' is this
+package's own collection of fusion materials and 'pnnl' is the PNNL-15870 Rev. 2
+compendium. The same material can have different values in different libraries,
+so the library always has to be named.
+
+The materials in a library can be found with the AvailableMaterials() command.
+They are also listed in :doc:`material_list`.
 
 .. code-block:: python
 
     import neutronics_material_maker as nmm
-    all_materials = nmm.AvailableMaterials()
-    print(all_materials.keys())
+    print(nmm.AvailableLibraries())
+    print(nmm.AvailableMaterials('nmm').keys())
 
 
 Usage - making materials from libraries
@@ -25,7 +29,7 @@ eurofer which has about 60 isotopes and a density of 7.78g/cm3.
 
     import neutronics_material_maker as nmm
 
-    my_mat = nmm.Material.from_library(name='eurofer')
+    my_mat = nmm.Material.from_library(name='eurofer', library='nmm')
 
 Once the object has been initiated the OpenMC or Serpent material card can be accessed.
 
@@ -38,14 +42,14 @@ To access MCNP material it is necessary to also provide an id.
 
 .. code-block:: python
 
-    my_mat = nmm.Material.from_library(name='eurofer', material_id=1)
+    my_mat = nmm.Material.from_library(name='eurofer', library='nmm', material_id=1)
     my_mat.mcnp_material
 
 To access the Fispact material it is necessary to also provide a volume.
 
 .. code-block:: python
 
-    my_mat = nmm.Material.from_library(name='eurofer', volume_in_cm3=10)
+    my_mat = nmm.Material.from_library(name='eurofer', library='nmm', volume_in_cm3=10)
     my_mat.fispact_material
 
 To access the Shift material it is necessary to also provide a temperature and
@@ -53,7 +57,7 @@ a material id
 
 .. code-block:: python
 
-    my_mat = nmm.Material.from_library(name='eurofer', temperature=293, material_id=1)
+    my_mat = nmm.Material.from_library(name='eurofer', library='nmm', temperature=293, material_id=1)
     my_mat.shift_material
 
 Usage - customising materials from libraries
@@ -75,7 +79,7 @@ the fluid boils, as its density could then be that of either.
 
     import neutronics_material_maker as nmm
 
-    my_mat1 = nmm.Material.from_library('H2O', temperature=300, pressure=15e6)
+    my_mat1 = nmm.Material.from_library('H2O', library='nmm', temperature=300, pressure=15e6)
 
     my_mat1.openmc_material
 
@@ -85,7 +89,7 @@ Temperature must be provided in Kelvin.
 
     import neutronics_material_maker as nmm
 
-    my_mat1 = nmm.Material.from_library('H2O', temperature=573.15, pressure=15e6)
+    my_mat1 = nmm.Material.from_library('H2O', library='nmm', temperature=573.15, pressure=15e6)
 
     my_mat1.openmc_material
 
@@ -111,7 +115,7 @@ neutronics_material_maker.
 
     import neutronics_material_maker as nmm
 
-    my_mat2 = nmm.Material.from_library('Li4SiO4', enrichment=60)
+    my_mat2 = nmm.Material.from_library('Li4SiO4', library='nmm', enrichment=60)
 
     my_mat2.openmc_material
 
@@ -122,7 +126,7 @@ The default enrichment target for 'Li4SiO4' is Li6 but this can be changed if re
 
     import neutronics_material_maker as nmm
 
-    my_mat2 = nmm.Material.from_library('Li4SiO4', enrichment_target='Li7', enrichment=40)
+    my_mat2 = nmm.Material.from_library('Li4SiO4', library='nmm', enrichment_target='Li7', enrichment=40)
 
     my_mat2.openmc_material
 
@@ -146,6 +150,7 @@ string.
 
     my_mat2 = nmm.Material.from_library(
         name='H2O',
+        library='nmm',
         material_id=24,
         temperature=573.15,
         pressure=15e6,
@@ -182,7 +187,7 @@ Usage - importing your own library from a file
 ----------------------------------------------
 
 A correctly formated JSON file that contains materials defined in the same
-format as the `exisiting materials <https://github.com/fusion-energy/neutronics_material_maker/tree/main/neutronics_material_maker/data>`_ can be added to the material library.
+format as the `exisiting materials <https://github.com/fusion-energy/neutronics_material_maker/tree/main/src/neutronics_material_maker/data>`_ can be added to the material library.
 
 Assuming you have a JSON file saved as mat_lib.json with the following contents
 then this can be added to the material library in the the following manner. 
@@ -204,13 +209,15 @@ then this can be added to the material library in the the following manner.
 This example file only contains one material but it could contain a list of
 several materials.
 
-You can import this file into the package using AddMaterialFromFile().
+You can import this file into the package using AddMaterialFromFile(), with a
+name for your library. It can not be the name of a library that comes with the
+package.
 
 .. code-block:: python
 
     import neutronics_material_maker as nmm
-    nmm.AddMaterialFromFile('mat_lib.json')
-    my_new_material = nmm.Material.from_library(name='my_secret_material')
+    nmm.AddMaterialFromFile('mat_lib.json', library='my_library')
+    my_new_material = nmm.Material.from_library(name='my_secret_material', library='my_library')
 
 Another option is to use AddMaterialFromDir() to import a directory of JSON files.
 
@@ -225,8 +232,8 @@ AddMaterialFromFile utility functions.
 
     import neutronics_material_maker as nmm
 
-    my_mat1 = nmm.Material.from_library(name='eurofer', material_id=1)
-    my_mat2 = nmm.Material.from_library(name='Li4SiO4', material_id=1)
+    my_mat1 = nmm.Material.from_library(name='eurofer', library='nmm', material_id=1)
+    my_mat2 = nmm.Material.from_library(name='Li4SiO4', library='nmm', material_id=1)
 
     nmm.SaveMaterialsToFile(
         filename='my_materials.json',
