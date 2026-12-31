@@ -121,15 +121,31 @@
     },
     "P91": {
         "elements": {
-            "Fe": 89,
-            "Cr": 9.1,
-            "Mo": 1,
-            "Mn": 0.5,
-            "Si": 0.4
+            "Fe": 89.1541,
+            "C": 0.11,
+            "Mn": 0.44,
+            "Si": 0.29,
+            "S": 0.001,
+            "P": 0.019,
+            "Nb": 0.063,
+            "Cr": 8.52,
+            "Ni": 0.15,
+            "Al": 0.009,
+            "V": 0.2,
+            "Mo": 0.94,
+            "W": 0.001,
+            "Cu": 0.03,
+            "N": 0.0533,
+            "Ti": 0.003,
+            "Sn": 0.004,
+            "B": 0.0006,
+            "Sb": 0.001,
+            "As": 0.01,
+            "Zr": 0.001
         },
-        "density": 7.96,
+        "density": 7.73,
         "density_unit": "g/cm3",
-        "comment": "source not known, the main elements of grade 91 steel only, SST91 has the others",
+        "comment": "measured composition of a P91 pipe, table 1 of https://doi.org/10.3390/met16101121, density at 20 C from section 2.3.1 of https://drum.lib.umd.edu/bitstreams/39d3029f-fb4b-490b-b9ef-81cd665d750d/download",
         "percent_type": "wo"
     },
     "SST91": {
