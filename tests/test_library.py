@@ -1,5 +1,10 @@
+import json
+from pathlib import Path
+
 import neutronics_material_maker as nmm
 import pytest
+
+DATA = Path(nmm.__file__).parent / "data"
 
 
 def test_every_material_says_where_it_is_from():
@@ -69,3 +74,22 @@ def test_grade_91_steels_are_within_the_grade(name):
         ]
         grams = sum(steel.get_mass_density(isotope) for isotope in isotopes)
         assert low <= 100 * grams / steel.density <= high, element
+
+
+def test_names_have_no_stray_spaces():
+    names = [
+        name for path in DATA.rglob("*.json") for name in json.loads(path.read_text())
+    ]
+    assert len(names) > 411
+    assert [name for name in names if name != " ".join(name.split())] == []
+
+
+def test_pnnl_lyso_is_doped_with_cerium():
+    """density and atom fractions of entry 206 of PNNL-15870 Rev. 2"""
+    (path,) = DATA.rglob("pnnl_materials.json")
+    pnnl = json.loads(path.read_text())
+    assert len(pnnl) == 411
+    lyso = pnnl["Lutetium Yttrium OxyorthoSilicate: 0.5 atom% Cerium (LYSO)"]
+    assert lyso["density"] == 7.25
+    assert lyso["elements"]["Ce"] == 0.005
+    assert sum(lyso["elements"].values()) == pytest.approx(1, abs=1e-4)
