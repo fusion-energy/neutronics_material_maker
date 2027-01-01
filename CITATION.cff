@@ -21,6 +21,6 @@ authors:
 - family-names: "Ariful"
   given-names: "Islam Pranto"
 title: "Neutronics Material Maker: A tool for making reproducible materials and standardizing use across several neutronics codes "
-version: 1.0.2
-date-released: 2021-9-13
+version: 2.0.0
+date-released: 2026-12-31
 url: "https://github.com/fusion-energy/neutronics_material_maker"

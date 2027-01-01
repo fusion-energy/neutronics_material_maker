@@ -14,6 +14,9 @@ materials or from your own material library.
 Material densities can be made to account for temperature, pressure and
 isotopic enrichment.
 
+There is a Python package and a :doc:`Rust crate <rust>`, which have the same
+materials and densities.
+
 .. toctree::
    :maxdepth: 1
 
@@ -24,13 +27,14 @@ isotopic enrichment.
    example_material
    example_material_from_library
    example_material_from_mixture
+   rust
 
 
 History
 -------
 
 The package was originally created by Jonathan Shimwell as a method of
-reducing the effort required to the same materials across different neutronics
+reducing the effort required to use the same materials across different neutronics
 codes. The current version can be considered a materials library and translator
 between material types. The original version contained methods of mixing
 materials and building materials from chemical equations. These aspects of the
@@ -43,16 +47,17 @@ material maker and brought on OpenMC as a major dependency.
 Features
 --------
 
-There is just one user class called
-`Material() <https://neutronics-material-maker.readthedocs.io/en/latest/material.html>`_ 
+The Python package has just one user class called :doc:`Material() <material>`.
 
 
 Example Scripts
 ---------------
 
-There are several examples in the relevant example webpages; `example Material usage <https://neutronics-material-maker.readthedocs.io/en/latest/example_material.html>`_ .
+There are examples of a :doc:`custom material <example_material>`, a
+:doc:`material from a library <example_material_from_library>`, a
+:doc:`mixture <example_material_from_mixture>` and the :doc:`Rust crate <rust>`.
 
-Additionally there are more examples in the `Neutronics workshop <https://github.com/fusion-energy/neutronics-workshop/tree/main/tasks/task_02_making_materials>`_ .
+Additionally there are more examples in the `Neutronics workshop <https://github.com/fusion-energy/neutronics-workshop/tree/main/tasks/task_02_making_materials>`_.
 
 
 Source code

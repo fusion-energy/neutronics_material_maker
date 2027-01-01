@@ -14,6 +14,7 @@
 #
 import os
 import sys
+from importlib.metadata import version as package_version
 
 sys.path.insert(0, os.path.abspath("."))
 
@@ -22,13 +23,13 @@ from material_list import write_material_list
 # -- Project information -----------------------------------------------------
 
 project = "NeutronicsMaterialMaker"
-copyright = "2020-2021 neutronics-material-maker contributors"
+copyright = "2020-2026 neutronics-material-maker contributors"
 author = "neutronics-material-maker development team"
 
 # The short X.Y version
-version = ""
+version = package_version("neutronics_material_maker")
 # The full version, including alpha/beta/rc tags
-release = "1.0"
+release = version
 
 # -- General configuration ---------------------------------------------------
 
