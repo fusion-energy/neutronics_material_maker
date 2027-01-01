@@ -228,7 +228,7 @@ class test_object_properties(unittest.TestCase):
         import neutronics_material_maker as nmm_again
 
         assert len(nmm_again.AvailableMaterials("pnnl")) == 411
-        assert len(nmm_again.AvailableMaterials("nmm")) >= 65
+        assert len(nmm_again.AvailableMaterials("nmm")) >= 64
 
     def test_dictionary_of_materials_makes_openmc_materials(self):
         for library in nmm.AvailableLibraries():

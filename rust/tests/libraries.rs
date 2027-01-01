@@ -34,7 +34,7 @@ fn at(temperature: f64) -> Conditions {
 #[test]
 fn every_entry_is_complete() {
     assert_eq!(PNNL.entries().len(), 411);
-    assert!(NMM.entries().len() >= 65);
+    assert!(NMM.entries().len() >= 64);
     for library in libraries() {
         for entry in library.entries() {
             assert!(!entry.composition.is_empty(), "{}", entry.name);

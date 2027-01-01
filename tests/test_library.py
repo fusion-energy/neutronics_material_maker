@@ -9,14 +9,24 @@ DATA = Path(nmm.__file__).parent / "data"
 
 
 def test_every_material_says_where_it_is_from():
-    """Or says that this is not known"""
     without = [
         (library, name)
         for library in nmm.AvailableLibraries()
         for name, entry in nmm.AvailableMaterials(library).items()
-        if not entry.get("comment")
+        if not entry.get("comment") or "not known" in entry["comment"]
     ]
     assert without == []
+
+
+def test_borated_heavy_concrete():
+    """3.6 g/cm3 with 0.42 wt% boron and the traces that decide the activation"""
+    concrete = nmm.Material.from_library("concrete_boronated_heavy", library="nmm")
+    material = concrete.openmc_material
+    assert material.get_mass_density() == pytest.approx(3.6)
+    assert material.get_mass_density("B10") + material.get_mass_density(
+        "B11"
+    ) == pytest.approx(3.6 * 0.00418, rel=1e-3)
+    assert {"Co59", "Ta181", "Eu151"} <= set(material.get_nuclides())
 
 
 def test_polyethylene_has_no_boron():
