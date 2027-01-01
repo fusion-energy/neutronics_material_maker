@@ -4,49 +4,69 @@
 [![codecov](https://codecov.io/gh/fusion-energy/neutronics_material_maker/branch/main/graph/badge.svg)](https://codecov.io/gh/fusion-energy/neutronics_material_maker)
 [![PyPI version](https://badge.fury.io/py/neutronics-material-maker.svg)](https://badge.fury.io/py/neutronics-material-maker)
 [![Documentation Status](https://readthedocs.org/projects/neutronics-material-maker/badge/?version=latest)](https://neutronics-material-maker.readthedocs.io/en/latest/?badge=latest)
-[![Code Quality Score](https://www.code-inspector.com/project/13383/score/svg)](https://frontend.code-inspector.com/public/project/13383/neutronics_material_maker/dashboard)
-[![Code Grade](https://www.code-inspector.com/project/13383/status/svg)](https://frontend.code-inspector.com/public/project/13383/neutronics_material_maker/dashboard)
+[![crates.io](https://img.shields.io/crates/v/neutronics-material-maker.svg)](https://crates.io/crates/neutronics-material-maker)
+[![docs.rs](https://img.shields.io/docsrs/neutronics-material-maker)](https://docs.rs/neutronics-material-maker)
 
 
 # **Neutronics Material Maker**
 
 The aim of this project is to facilitate the creation of materials for use in
-neutronics codes such as OpenMC, Serpent, MCNP and Fispact.
+neutronics codes such as OpenMC, Serpent, MCNP, Shift and Fispact.
 
 The hope is that by having this collection of materials it is easier to reuse
 materials across projects, use a common source with less room for user error.
 
 One nice aspect of this material maker is the ability to change the density of
-a material based on isotope enrichment (e.g. inbuild lithium ceramics),
+a material based on isotope enrichment (e.g. the built-in lithium ceramics),
 temperature and pressure.
 
-:point_right: [Documentation](https://neutronics-material-maker.readthedocs.io/en/latest/)
+The materials are available from two languages, which read the same data files
+and give the same densities:
 
-:point_right: [Video presentation]()
+| | Python package | Rust crate |
+| --- | --- | --- |
+| Materials of the `nmm` and `pnnl` libraries | yes | yes |
+| Densities that follow temperature, pressure and enrichment | yes | yes |
+| Your own materials and libraries | yes | |
+| Mixing materials | yes | |
+| Material cards for OpenMC, Serpent, MCNP, Shift and Fispact | yes | |
+| Works without OpenMC and Python | | yes |
+
+:point_right: [Python documentation](https://neutronics-material-maker.readthedocs.io/en/latest/)
+
+:point_right: [Rust documentation](https://docs.rs/neutronics-material-maker)
 
 ## Installation
 
 ### Conda
 
-To use the code you will need to have OpenMC installed
-[OpenMC](https://docs.openmc.org/en/latest/quickinstall.html).
-
-The recommended method is to install from
+The recommended method for the Python package is to install from
 [Conda Forge](https://conda-forge.org) which also installs all the dependencies
 including OpenMC.
 
 ```bash
-conda create --name new_env python=3.8
+conda create --name new_env python=3.13
 conda activate new_env
 conda install neutronics_material_maker -c conda-forge
 ```
+
 ### Pip
-Alternatively the code can be easily installed using pip. This method doesn't
-currently include OpenMC so that will have to be installed separately using
-Conda or compiled.
+
+The Python package can also be installed with pip. This does not install
+[OpenMC](https://docs.openmc.org/en/latest/quickinstall.html), which has to be
+installed separately. OpenMC is needed to make the material cards of every code.
 
 ```bash
 pip install neutronics_material_maker
+```
+
+### Cargo
+
+The Rust crate is on [crates.io](https://crates.io/crates/neutronics-material-maker)
+and needs neither Python nor OpenMC.
+
+```bash
+cargo add neutronics-material-maker
 ```
 
 ## Features
@@ -56,7 +76,7 @@ isotopes along with their abundance and the material density.
 
 This code contains an internal collection of materials with their isotope
 abundances and densities (sometimes temperature, pressure and enrichment
-dependant), but you may also import your own materials collection.
+dependent), but you may also import your own materials collection.
 
 
 ## Usage - Finding Available Materials
@@ -112,11 +132,6 @@ my_mat1 = nmm.Material.from_library(name='H2O', library='nmm', temperature=600, 
 my_mat1.openmc_material
 ```
 
-For several materials within the collection the density is adjusted when the
-material is enriched. For breeder blankets in fusion it is common to enrich the
-lithium 6 content.
-
-
 ## Usage - Enriched Material
 
 Fusion breeder blankets often use lithium enriched in lithium-6. This makes the
@@ -154,7 +169,7 @@ my_mat3.openmc_material
 
 Assuming you have a JSON file saved as ```mat_lib.json``` containing materials
 defined in the same format as the
-[exisiting materials](https://github.com/fusion-energy/neutronics_material_maker/tree/main/src/neutronics_material_maker/data)
+[existing materials](https://github.com/fusion-energy/neutronics_material_maker/tree/main/src/neutronics_material_maker/data)
 then you can import this file into the package using
 ```AddMaterialFromFile()```. Another option is to use ```AddMaterialFromDir()```
 to import a directory of json files. Both need a name for your library, which
@@ -168,7 +183,7 @@ nmm.AvailableMaterials('my_library') # this will print the materials in your lib
 
 ## Usage - Exporting To Different Neutronics Codes
 
-You can export to OpenMC, Serpent, MCNP and Fispact with the appropiate
+You can export to OpenMC, Serpent, MCNP, Shift and Fispact with the appropriate
 arguments.
 
 ```python
@@ -192,15 +207,40 @@ my_mat.fispact_material
 
 ## Usage - Rust
 
-The same materials can be used from Rust, without Python or OpenMC. The crate
-reads the same data files and calculates the same densities. See its
-[README](https://github.com/fusion-energy/neutronics_material_maker/blob/main/rust/README.md)
-for an example.
+The `NMM` and `PNNL` libraries of the crate have the same materials as the `nmm`
+and `pnnl` libraries above. This example makes lithium orthosilicate enriched to
+60% lithium-6:
+
+```rust
+use neutronics_material_maker::{Conditions, NMM};
+
+fn main() -> Result<(), neutronics_material_maker::Error> {
+    // the atomic masses are only used for densities that follow the enrichment
+    let masses = |name: &str| match name {
+        "Li" => Some(6.94),
+        "Li6" => Some(6.0151),
+        "Li7" => Some(7.016),
+        "Si" => Some(28.085),
+        "O" => Some(15.999),
+        _ => None,
+    };
+    let conditions = Conditions { enrichment: Some(60.0), ..Default::default() };
+    let ceramic = NMM.lookup("Li4SiO4")?.material(&conditions, &masses)?;
+    println!("{:.3} g/cm3 {:?}", ceramic.density, ceramic.composition);
+    Ok(())
+}
+```
+
+It prints `2.351 g/cm3 [("Li6", 2.4), ("Li7", 1.6), ("Si", 1.0), ("O", 4.0)]`.
+The crate does not write material cards, it gives the composition and the
+density for you to use in your own code. There are more examples in the
+[README of the crate](https://github.com/fusion-energy/neutronics_material_maker/blob/main/rust/README.md)
+and in its [documentation](https://docs.rs/neutronics-material-maker).
 
 ## Further Examples
 
 Further examples can be found in the
-[neutronics workshop task 11](https://github.com/fusion-energy/openmc_workshop/tree/master/tasks/task_11)
+[neutronics workshop](https://github.com/fusion-energy/neutronics-workshop/tree/main/tasks/task_02_making_materials)
 and in the [Documentation](https://neutronics-material-maker.readthedocs.io/en/latest/)
 
 
@@ -209,5 +249,5 @@ and in the [Documentation](https://neutronics-material-maker.readthedocs.io/en/l
 Inspired by software projects [Pyne](https://pyne.io/) and making use of
 [OpenMC](https://docs.openmc.org/en/stable/) functionality and the
 [JSON](https://www.json.org/json-en.html) file format and
-[PNNL](https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-15870Rev1.pdf)
+[PNNL](https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-15870Rev2.pdf)
 for many definitions.

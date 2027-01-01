@@ -65,17 +65,14 @@ a material id
     my_mat = nmm.Material.from_library(name='eurofer', library='nmm', temperature=293, material_id=1)
     my_mat.shift_material
 
-Usage - customising materials from libraries
---------------------------------------------
-
 Usage - hot pressurised  Material()
 -----------------------------------
 
 For several materials within the collection the temperature and the pressure
 impacts the density of the material. The neutronics_material_maker adjusts the
-density to take temperature (in C or K) and the pressure into account when
+density to take the temperature (in K) and the pressure (in Pa) into account when
 appropriate. Densities are calculated either by a material specific formula
-(for example FLiBe which has an temperature dependent equation for calculating the density https://github.com/fusion-energy/neutronics_material_maker/blob/a166ccebdb4949c987df75a404eaf8f63853e2c4/neutronics_material_maker/data/multiplier_and_breeder_materials.json#L32)
+(for example `FLiBe <https://github.com/fusion-energy/neutronics_material_maker/blob/main/src/neutronics_material_maker/data/nmm/multiplier_and_breeder_materials.json>`_)
 or from the published equation of state of the fluid, which needs both a temperature and a pressure (for example coolants such as H2O).
 These cover helium, water, heavy water, carbon dioxide, nitrogen, argon and xenon, as a liquid or a gas. An error is raised where
 the fluid boils, as its density could then be that of either.
@@ -88,29 +85,15 @@ the fluid boils, as its density could then be that of either.
 
     my_mat1.openmc_material
 
-Temperature must be provided in Kelvin.
-
-.. code-block:: python
-
-    import neutronics_material_maker as nmm
-
-    my_mat1 = nmm.Material.from_library('H2O', library='nmm', temperature=573.15, pressure=15e6)
-
-    my_mat1.openmc_material
-
 The temperature is automatically sent to the openmc_material and
 serpent_material cards. However if this causes difficulties for you (perhaps
-due to not having cross sections at that temperature) this automatic propagate
-of temperature information can be disabled by setting the 
+due to not having cross sections at that temperature) this automatic use
+of the temperature can be disabled by setting the 
 temperature_to_neutronics_code to False.
 
 
 Usage - enriched Material()
 ---------------------------
-
-For several materials within the collection the density is adjusted when the
-material is enriched. For breeder blankets in fusion it is common to enrich the
-lithium 6 content.
 
 Fusion breeder blankets often use lithium enriched in lithium-6. This makes the
 material lighter, as lithium-6 takes up the same space as lithium-7. The density
@@ -143,11 +126,11 @@ Usage - adding extra lines to a material card
 ---------------------------------------------
 
 If you require additional lines at the end of the MCNP, Serpent, Fispact or
-Shift materia card then the additional_end_lines argument can be used. This
+Shift material card then the additional_end_lines argument can be used. This
 will add specific line(s) to the end of a material card. Multiple lines can be
 added by creating a list with multiple entries.
 
-In this example and additional line can be added to allow the S(α,β) treatment
+In this example an additional line can be added to allow the S(α,β) treatment
 of water to be correctly modeled in MCNP. But this could also be used to add
 comments to the material card or other text at the end of the material card
 string.
@@ -194,11 +177,11 @@ appended to the material card as demonstrated in this video on the feature.
 Usage - importing your own library from a file
 ----------------------------------------------
 
-A correctly formated JSON file that contains materials defined in the same
-format as the `exisiting materials <https://github.com/fusion-energy/neutronics_material_maker/tree/main/src/neutronics_material_maker/data>`_ can be added to the material library.
+A correctly formatted JSON file that contains materials defined in the same
+format as the `existing materials <https://github.com/fusion-energy/neutronics_material_maker/tree/main/src/neutronics_material_maker/data>`_ can be added to the material library.
 
 Assuming you have a JSON file saved as mat_lib.json with the following contents
-then this can be added to the material library in the the following manner. 
+then this can be added to the material library in the following manner. 
 
 ::
 
@@ -210,7 +193,7 @@ then this can be added to the material library in the the following manner.
             "elements": {
                 "H": 0.2,
                 "C": 0.8
-            },
+            }
         }
     }
 

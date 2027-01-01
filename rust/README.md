@@ -3,7 +3,13 @@
 Materials for neutronics simulations: what they are made of, their density and
 where the values come from. This crate has the same materials as the
 [Python package](https://github.com/fusion-energy/neutronics_material_maker) of
-the same name, and reads them from the same files.
+the same name, and reads them from the same files. It needs neither Python nor
+OpenMC. The Python package can also mix materials and write the material cards of
+OpenMC, Serpent, MCNP, Shift and Fispact.
+
+```bash
+cargo add neutronics-material-maker
+```
 
 There are two libraries. `NMM` has fusion materials such as structural steels,
 breeders and coolants. `PNNL` is the PNNL-15870 Rev. 2 compendium.
@@ -37,4 +43,10 @@ assert_eq!(ceramic.composition[0], ("Li6".to_string(), 4.0 * 0.6));
 ```
 
 Temperatures are in K, pressures in Pa, densities in g/cm3 and the enrichment is
-the atom percent of the isotope in `Entry::enrichment_target`.
+the atom percent of the isotope in `Entry::enrichment_target`. A material that
+needs a temperature or a pressure gives an error without it.
+
+`Library::search` finds materials by a part of their name, and `Entry` has the
+source of the values in its comment. `fluid_density` gives the density of water,
+heavy water, helium, carbon dioxide, nitrogen, argon and xenon from their
+equations of state.
